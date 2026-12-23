@@ -1,4 +1,4 @@
-const CACHE = 'voj-work-demo-v2.0.1'
+const CACHE = 'voj-work-demo-v3.1.0'
 const root = new URL('./', self.location.href)
 const shell = ['', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png']
 self.addEventListener('install', event=>{
