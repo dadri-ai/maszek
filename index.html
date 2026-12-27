@@ -1309,6 +1309,11 @@ dialog.welcome::backdrop{background:linear-gradient(160deg,#f4f0ffcb,#d6d1f883 6
  @keyframes newsAppear{from{opacity:.12;transform:translateY(6px)}to{opacity:1;transform:none}}
  @keyframes paintBar{from{transform:scaleX(.73)}to{transform:scaleX(1)}}
 }
+@media(max-width:575px){
+ .newsWords .sameTown{display:none}
+ .newsWords small{text-wrap:balance}
+ .newsTop h3{text-wrap:balance}
+}
 
 </style></head><body>
 <header></header>
@@ -4151,20 +4156,25 @@ function kindBadge(x){
   return `<span class="localLabel ${x.localKind}">${icon(x.localKind==='workshop'?'Hammer':'HandHeart',15)}${localKindName(x.localKind)}</span>`
 }
 function communitySamples(state){
-  if(state.sampleGroups===2)return false
+  if(state.sampleGroups===3)return false
   // The sample tasks are always visibly marked. They do not overwrite existing members or bookings.
   const names=['Marika','Piroska','Erzsi','Rozi','Vera'],teachers=['Feri','Gábor','Ákos','Pál','Milan']
+  const requests=[
+    ['Segítenél hazavinni a bevásárlást?','Pomoć oko nošenja namirnica','A piac bejáratánál találkoznánk. Két szatyrot kellene hazavinni, pár utcányira lakom.','Možemo se naći na ulazu u pijacu. Treba mi pomoć da odnesem dve torbe do kuće, nekoliko ulica dalje.',20,'10:00'],
+    ['Elhoznál egy kenyeret?','Možeš li mi doneti hleb?','Ha amúgy is a pékség felé jársz, elhoznád a már kifizetett rendelésem? A sarki padnál várnálak.','Ako već ideš do pekare, možeš li preuzeti moju plaćenu porudžbinu? Čekam te kod klupe na uglu.',10,'09:30'],
+    ['Jönnél velem a piacra?','Ideš sa mnom na pijacu?','A hazafelé úton jó lenne egy kis segítség a cipekedésben. A virágosnál találkozhatnánk.','U povratku bi mi dobro došla pomoć oko torbi. Možemo se naći kod cvećare.',30,'08:30'],
+    ['Elvinnél egy csomag adományt?','Možeš li odneti paket za donaciju?','Egy szatyor téli ruha várja, hogy eljusson a gyűjtőpontra. Biciklivel is elfér.','Treba odneti torbu zimske odeće do mesta za prikupljanje. Može se poneti i biciklom.',15,'15:00'],
+    ['Segítenél a piaci kosárral?','Pomoć oko korpe s pijace','A buszmegállótól a kapuig kellene elvinni a kosaram. Öt perc séta az egész.','Treba mi pomoć da prenesem korpu od stanice do kapije. To je pet minuta hoda.',10,'11:00']
+  ]
   for(const z of regions.keys()){
     const town=zoneOf.indexOf(z)
     const make=(owner,name,o)=>{
+      if(state.listings.some(x=>x.id===o.id)){const x=state.listings.find(x=>x.id===o.id);if(state.sampleGroups===2&&hand(x)&&x.communitySample&&!state.offers.some(m=>m.listing===x.id))Object.assign(x,o);return}
       state.people[owner]={...member(name),homeZone:z,blocked:[],pins:[],alarmRead:''}
       state.listings.push({owner,name,town,demo:true,communitySample:true,photos:[],price:0,created:Date.now()-3600000,slots:[],...o})
     }
-    make('client'+(300+z),names[z],{
-      id:'neighbor'+z,kind:'request',localKind:'neighbor',cat:11,minutes:20,deadline:datePlus(1),meet:slot(1,'10:00'),
-      title:'Segítenél hazavinni a bevásárlást?',sr:'Pomoć oko nošenja namirnica',
-      desc:'A piac bejáratánál találkoznánk. Két szatyrot kellene hazavinni, pár utcányira lakom.',
-      descSr:'Možemo se naći na ulazu u pijacu. Treba mi pomoć da odnesem dve torbe do kuće, nekoliko ulica dalje.'})
+    const [title,sr,desc,descSr,minutes,time]=requests[z]
+    make('client'+(300+z),names[z],{id:'neighbor'+z,kind:'request',localKind:'neighbor',cat:11,minutes,deadline:datePlus(1),meet:slot(1,time),title,sr,desc,descSr})
     make('demo'+(300+z),teachers[z],{
       id:'workshop'+z,kind:'service',localKind:'workshop',cat:3,minutes:90,capacity:4,free:true,slots:[slot(3,'16:00')],
       title:'Készíts madárodút egy asztalossal',sr:'Napravi kućicu za ptice sa stolarom',
@@ -4174,14 +4184,14 @@ function communitySamples(state){
       state.needs.push({id:'chess'+z,town,topic:'Sakk gyerekeknek',cat:7,members:['demo1','demo2','demo3','demo4','demo5'],goal:6,sample:true})
     }
   }
-  state.sampleGroups=2
+  state.sampleGroups=3
   return true
 }
 function renewCommunity(state){
   let changed=false
   for(const x of state.listings.filter(x=>x.communitySample&&!x.hidden&&!x.closed)){
     if(hand(x)&&x.meet<=now()&&!state.offers.some(o=>o.listing===x.id)){
-      x.meet=slot(1,'10:00');x.deadline=x.meet.slice(0,10);changed=true
+      x.meet=slot(1,x.meet.slice(11));x.deadline=x.meet.slice(0,10);changed=true
     }
     if(x.localKind==='workshop'&&!x.slots.some(s=>s>now())){
       x.slots=[slot(3,'16:00')];changed=true
@@ -4212,7 +4222,7 @@ const leadArt=(x,k,cls='')=>`<div class="newsPrint ${cls}">${x?.photos&&photo(x)
 const ghost=(act,label,ic,k='')=>button(act,label,ic,'btn newsGhost',k)
 const mainBtn=(act,label,ic,k='')=>button(act,label,ic,'btn primary wide',k)
 const smallGo=(a,label,i='')=>button(a,label+icon('ChevronRight',15),'','link inlineGo',i)
-const compactTime=x=>when(x.meet)+' · '+timeLabel(x)
+const compactTime=x=>when(x.meet)+' · '+timeLabel(x).replace(' ','\u00a0')
 function localStrip(){
   const asks=liveNeighbors(),w=workHere(),gs=needsHere(true)
   const active=asks[0]
@@ -4221,10 +4231,12 @@ function localStrip(){
   const cap=showTask?own(x)?t('Saját kérésem','Moja molba'):offered(x)?t('Jelentkeztél','Prijava poslata'):t('Segíts a közelben','Pomozi u kraju'):k==='workshop'?t('Tanulj egy mestertől','Uči od majstora'):k==='need'?demandTitle():localTitle()
   const head=x?k==='need'?topicLabel(g):title(x):t('Kérj vagy ajánlj fel segítséget','Zatraži ili ponudi pomoć')
   const sub=showTask?compactTime(x):k==='need'?wantCount(g):x?txt(x.name)+' · '+listingCost(x):t('Szívességek és műhelyek','Pomoć i radionice')
+  const currentTown=showTask&&filters.zone>=0&&x.town===(filters.area<0?zoneOf.indexOf(filters.zone):filters.area)
+  const where=x?'<span class="'+(currentTown?'sameTown':'otherTown')+'">'+txt(plainTown(x.town))+' · </span>':''
   return `<section class="newsShelf" aria-label="${localTitle()}"><button type="button" class="newsSpot" data-action="localTab" data-id="${k}">
     ${leadArt(k==='need'?null:x,k==='need'?artOf(g.topic):k==='workshop'?'tools':'plant')}
     <span class="newsWords"><span class="newsBrow">${icon(k==='help'?'HandHeart':k==='workshop'?'Hammer':'UsersRound',15)} ${cap} ${stampSample(x)}</span>
-    <strong>${txt(head)}</strong><small>${x?txt(plainTown(x.town))+' · ':''}${sub}</small></span>
+    <strong>${txt(head)}</strong><small>${where}${sub}</small></span>
     <span class="spotArrow">${icon('ChevronRight',20)}</span></button>
     ${newsShortcuts(asks,w,gs,k)}
   </section>`
@@ -4260,7 +4272,7 @@ function showLocal(tab='help'){
   const isGroup=tab==='need',isWorkshop=tab==='workshop'
   const data=isGroup?needsHere().sort((a,b)=>Number(!!a.sample)-Number(!!b.sample)):isWorkshop?workHere():liveNeighbors()
   const add=isGroup?ghost('newNeed',t('Csoportot indítok','Pokreni grupu'),'Plus'):isWorkshop?ghost('localOffer',t('Műhelyt tartok','Vodim radionicu'),'Plus','workshop'):ghost('neighborNew',t('Segítséget kérek','Tražim pomoć'),'Plus')+ghost('localOffer',t('Felajánlom az időm','Nudim pomoć'),'HandHeart','help')
-  const label=isGroup?t('Gyűjtsünk össze egy csoportot','Okupimo grupu'):isWorkshop?t('Tanulj helyi mesterektől','Uči od lokalnih majstora'):t('Kinek segíthetsz?','Kome možeš pomoći?')
+  const label=isGroup?t('Csatlakoznál?','Želiš da se priključiš?'):isWorkshop?t('Tanulj helyi mesterektől','Uči od lokalnih majstora'):t('Kinek segíthetsz?','Kome možeš pomoći?')
   const emptyLabel=isGroup?t('Milyen foglalkozás hiányzik?','Koja aktivnost nedostaje?'):isWorkshop?t('Mutasd meg a szakmád!','Predstavi svoj zanat!'):t('Itt még senki sem kért segítséget.','Ovde još nema molbi.')
   const rows=data.map(x=>isGroup?groupStory(x):hand(x)?helpStory(x):workStory(x))
   openPanel('localHub',localTitle(),newsTabs(tab)+`<div class="newsPane">
@@ -4305,10 +4317,11 @@ function groupProgress(g){
 }
 function groupStory(g,expanded=false){
   const linked=linkedListings(g),on=participating(g),met=g.goal&&g.members.length>=g.goal
-  const heading=linked.length?t('Már meghirdették','Već je objavljeno'):met?t('Oktatót keresünk','Tražimo predavača'):t('Érdeklődőket keresünk','Tražimo zainteresovane')
-  const state=on?`<div class="groupState">${icon('BellRing',16)}${t('Értesítést kérsz az új időpontokról','Pratiš nove objave')}</div>`:''
+  const lesson=[2,3,7].includes(g.cat)
+  const heading=linked.length?t('Már meghirdették','Već je objavljeno'):met?(lesson?t('Oktatót keresünk','Tražimo predavača'):t('Szolgáltatót keresünk','Tražimo pružaoca usluge')):t('Érdeklődőket keresünk','Tražimo zainteresovane')
+  const state=on?`<div class="groupState">${icon('BellRing',16)}${linked.length?t('Követed a csoportot','Pratiš grupu'):t('Szólunk, ha meghirdetik.','Javićemo ti kad se objavi.')}</div>`:''
   const action=linked.length?linked.map(x=>rowAction('detail','CalendarCheck',txt(title(x)),txt(x.name)+' · '+listingCost(x),x.id)).join(''):
-    `${!on?mainBtn('joinNeed',t('Engem is érdekel','I mene zanima'),'UsersRound',g.id):mainBtn('inviteGroup',met?t('Meghívok egy oktatót','Pozovi predavača'):t('Meghívok valakit','Pozovi nekoga'),'Share2',g.id)}
+    `${!on?mainBtn('joinNeed',t('Engem is érdekel','I mene zanima'),'UsersRound',g.id):mainBtn('inviteGroup',met?(lesson?t('Meghívok egy oktatót','Pozovi predavača'):t('Meghívok egy szolgáltatót','Pozovi pružaoca usluge')):t('Meghívok valakit','Pozovi nekoga'),'Share2',g.id)}
     ${!on?ib('inviteGroup',t('Meghívás','Poziv'),'Share2',g.id):''}`
   return `<article class="newsStory groupScene">${leadArt(g,artOf(g.topic),expanded?'shortArt':'')}<div class="newsBody">
     ${spot(g,heading)}<h3>${txt(topicLabel(g))}</h3>
@@ -4339,7 +4352,7 @@ function groupShare(g){
   const fragment=g.sample?'csoport='+g.id:new URLSearchParams({meghivo:g.topic,telepules:g.town,cel:g.goal||0}).toString()
   const link=base+'?kozseg='+vistaName(zoneOf[g.town])+'#'+fragment
   const met=g.goal&&g.members.length>=g.goal
-  const call=met?t('Ki vállalná a foglalkozást?','Ko bi vodio ovu aktivnost?'):t('Te is csatlakoznál?','Želiš li da se pridružiš?')
+  const call=met?t('Ki tudná vállalni?','Ko može da preuzme?'):t('Te is csatlakoznál?','Želiš li da se pridružiš?')
   return shareText([topicLabel(g)+' · '+townName(g.town),call,localMode?t('Voj.work · próbaverzió, helyi mintaadatok','Voj.work · primer sa lokalnim podacima'):'Voj.work',link].join('\n'),true)
 }
 function invitation(params){
@@ -4477,7 +4490,7 @@ function runChange(state,who,a){
 }
 const waitOf=(i,who=uid)=>db.waiting.find(w=>w.uid===who&&w.listing===i&&visibleWait(db,w,find(i)))
 const partName=v=>[t('Bármikor','Bilo kada'),t('Délelőtt','Pre podne'),t('Délután','Popodne'),t('Este','Uveče')][v||0]
-const waitSummary=w=>w.at?when(w.at):partName(w.part)+' · '+(w.until?t('Eddig: ','Do ')+dateLabel(w.until):t('Bármely nap','Bilo koji dan'))
+const waitSummary=w=>w.at?when(w.at):partName(w.part)+' · '+(w.until?t('Lejár ','Do ')+dateLabel(w.until):t('Bármely nap','Bilo koji dan'))
 function waitButton(x){
   const w=waitOf(x.id)
   return `<button type="button" data-action="wait" data-id="${x.id}" class="waitLink">
@@ -4562,7 +4575,7 @@ function waitDesk(){
    }).join('')}`:''}
    ${ownWatch.length?`<h3>${t('Ezeket figyelem','Pratim')}</h3>${ownWatch.map(w=>rowAction('wait','Bell',txt(title(find(w.listing))),waitSummary(w),w.listing)).join('')}`:''}
    ${!ownWatch.length&&!items.length&&!matched.length?`<p>${t('Egy hirdetésnél a csengővel kérhetsz új időpontot.','Na oglasu izaberi zvonce za nove termine.')}</p>${mainBtn('home',t('Szolgáltatást keresek','Tražim uslugu'),'Search')}`:''}
-   ${waitPreview?button('exitSample',t('Kilépés a mintából','Izađi iz primera'),'','link center'):''}</div>`)
+   ${waitPreview?button('exitSample',t('Kilépés a mintából','Izađi iz primera'),'','link center'):localMode&&!matched.length?`<a class="waitLink" target="_blank" rel="noopener" href="./?minta=varolista"><span class="printThumb">${painting('wait')}</span><span class="grow">${t('Mi történik lemondáskor?','Šta se dešava posle otkazivanja?')}<small>${t('Kipróbálom fodrászként','Isprobaj kao frizer')}</small></span>${icon('ChevronRight',18)}</a>`:''}</div>`)
 }
 function offerSlot(i){
   const x=find(i),queue=db.waiting.filter(w=>w.listing===i)
