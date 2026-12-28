@@ -1315,6 +1315,246 @@ dialog.welcome::backdrop{background:linear-gradient(160deg,#f4f0ffcb,#d6d1f883 6
  .newsTop h3{text-wrap:balance}
 }
 
+
+
+/* First visit */
+dialog.intro{width:min(calc(100% - 24px),476px);margin:auto;border-radius:30px;box-shadow:0 30px 90px #21165c40;background:linear-gradient(160deg,#fbf9ff 0%,#f0ecff 32%,white 66%);max-height:94dvh}
+dialog.intro::backdrop{background:linear-gradient(160deg,#f0efffad,#c7c1eb8c 60%,#726c9878);backdrop-filter:blur(14px)}
+.intro .dialoghead{padding:11px 20px 0;gap:6px;border:0}
+.intro .dialoghead h2{outline:0}
+.intro .dialoghead .row{gap:12px}
+.intro .link{min-height:44px;font-size:.9rem;color:#51496e;gap:5px}
+.intro .tourLanguage{color:#4b30af}
+.intro .inside{padding:3px 0 max(21px,env(safe-area-inset-bottom))}
+.tourFrame{--second:#f0ebff;--mark:#5233b7}
+.tourFrame.scene1,.tourFrame.scene2{--second:#d9f6e9;--mark:#086553}
+.tourProgress,.tourFoot,.tourTicket{display:flex;align-items:center}
+.tourProgress{gap:5px;margin:5px 22px 0}
+.tourProgress i{height:4px;flex:1;background:#e5dff7;border-radius:20px}
+.tourProgress .lit{background:#6945e8}
+.tourVista{height:clamp(158px,30dvh,280px);position:relative;margin-top:8px;isolation:isolate}
+.tourVista .newsPrint{height:100%;width:100%;border-radius:0;mask-image:linear-gradient(180deg,transparent,#000 22%,#000 74%,transparent 99%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 74%,transparent 99%)}
+.scene0 .newsPrint{background:transparent}
+.scene0 .tourVista{height:clamp(158px,min(59vw,30dvh),260px)}
+.tourVista .newsArt.town{background-size:100% auto;background-position:center 57%;background-repeat:no-repeat;mask-image:linear-gradient(transparent 9%,#000 35%,#000 77%,transparent 99%);-webkit-mask-image:linear-gradient(transparent 9%,#000 35%,#000 77%,transparent 99%)}
+.tourBird{position:absolute;top:9%;right:13%;width:clamp(40px,12vw,62px);transform:rotate(-12deg);filter:drop-shadow(0 3px 6px #564f9620)}
+.tourBird svg{display:block;width:100%;height:auto}
+.scene1 .tourBird,.scene2 .tourBird{width:39px;right:10%}
+.scene1 .tourBird svg,.scene2 .tourBird svg{fill:#fff;filter:drop-shadow(0 2px 6px #36215b55)}
+.tourTicket{position:absolute;bottom:5%;left:5%;width:90%;background:#fffffff5;box-shadow:0 6px 26px #2410521a,0 1px 4px #341d6a0c;border:1px solid #fff;border-radius:18px;padding:12px 13px;min-height:58px;gap:9px;backdrop-filter:blur(8px);letter-spacing:-.025em;line-height:1.2}
+.tourTicket>.icon{color:#5736c9}
+.tourTicket strong{font-size:clamp(.93rem,3.9vw,1.04rem);font-weight:730;text-wrap:balance}
+.tourTicket span{background:var(--second);color:var(--mark);border-radius:12px;padding:7px 9px;margin-left:auto;font-size:.86rem;font-weight:700;display:grid;align-items:center;justify-items:center}
+.tourTicket>span b,.tourTicket>span em{display:flex;align-items:center;gap:5px;font-weight:690;font-style:normal;grid-area:1/1}
+.tourTicket>span em{opacity:0}
+.tourCaption{text-align:center;padding:10px 22px 13px;min-height:147px;text-wrap:balance}
+.tourCaption h2{font-size:clamp(1.45rem,6vw,1.78rem);line-height:1.1;font-weight:810;letter-spacing:-.047em}
+.tourCaption p{font-size:1rem;line-height:1.42;margin-top:11px;color:#5e5a73}
+.tourFoot{padding:0 22px;gap:10px}
+.tourFoot .btn{flex:1;min-height:52px;font-size:1.04rem;gap:12px}
+.tourFoot .iconbtn{background:#f3f0fd;border-radius:15px;min-width:52px;height:52px;color:#5339b5}
+@media(max-width:365px){
+ .intro .welcomeBrand{font-size:1.25rem}
+ .intro .dialoghead{padding-inline:14px}
+ .intro .dialoghead .row{gap:8px}
+ .tourTicket{padding:9px;gap:6px}
+ .tourTicket span{font-size:.79rem;padding:6px}
+ .tourTicket strong{font-size:.87rem}
+ .tourCaption{padding-inline:15px}
+}
+@media(max-height:660px){
+ .tourCaption{min-height:auto;padding:6px 15px 15px}
+ .tourCaption p{font-size:.93rem;margin-top:8px}
+ .tourCaption h2{font-size:1.39rem}
+ .tourVista{height:clamp(106px,28dvh,180px)}
+ .tourFoot .btn{min-height:46px}
+ .tourTicket{min-height:46px;padding-block:7px}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes tourSoar{0%{opacity:0;transform:translate3d(-60vw,80px,0) scale(.45) rotate(14deg)}40%{opacity:1;transform:translate3d(-28vw,-2px,0) rotate(2deg) scale(.8)}75%{transform:translate3d(-6vw,9px,0) scale(1.02) rotate(-10deg)}100%{transform:rotate(-12deg)}}
+ @keyframes tourArrive{from{opacity:0;transform:translate3d(0,12px,0) scale(.977)}}
+ @keyframes tourDraw{from{opacity:.4;transform:translate(-50%,-49%) scale(1.1)}}
+ @keyframes tourStamp{from{opacity:0;transform:translateX(-7px) scale(.85)}}
+ .tourBird{animation:tourSoar 1.65s cubic-bezier(.17,.58,.29,1) both}
+ .tourVista .newsArt{animation:tourDraw 1.7s var(--ease) both}
+ .tourTicket{animation:tourArrive .53s .26s var(--ease) both}
+ .tourTicket span{animation:tourStamp .51s .88s var(--ease) both}
+ .tourCaption{animation:tourArrive .38s ease-out}
+ .tourProgress i.lit:last-of-type{animation:tourStamp .33s ease-out}
+ .scene1 .tourTicket>span{animation:tourConfirm 2.45s ease both}
+ .scene1 .tourTicket em{animation:tourOut 2.45s ease both}
+ .scene1 .tourTicket b{animation:tourIn 2.45s ease both}
+ @keyframes tourConfirm{0%,53%{background:#f0edff;color:#5837b9}75%,100%{background:var(--second);color:var(--mark)}}
+ @keyframes tourOut{0%,54%{opacity:1}66%,100%{opacity:0}}
+ @keyframes tourIn{0%,62%{opacity:0;transform:translateY(4px)}78%,100%{opacity:1;transform:translateY(0)}}
+}
+/* Community */
+.newsShelf,.localHub,.helpForm,.neighborForm,.newsStory,.groupScene,.needDetail,.communityGeo,.editor:has([data-mode=help]),.editor:has([data-mode=workshop]),.detail:has(.localLabel),.proposeTime,.needForm{
+ --sea:#086859;--accent:#087361;--pale:#e2f6f0;--hover:#075b4c;
+}
+.newsShelf{background:radial-gradient(ellipse at 34% -10%,#fff6d8,transparent 37%),linear-gradient(115deg,#edfbf6,#e2f6ef);border-color:#cce9df;box-shadow:0 4px 15px #144c3e07}
+.newsShelf .newsBrow{color:#096454;font-weight:760;letter-spacing:-.021em;flex-wrap:wrap}
+.newsShelf .tryLabel{background:#fff9;color:#44625d}
+.newsShelf .newsWords strong{color:#123a38}
+.newsShelf .newsWords small{color:#42655e}
+.newsShelf .spotArrow{background:#fffd;color:var(--sea);border:1px solid #cee8dc}
+.newsShelf .newsAlong{border-color:#c6e5d9}
+.newsShelf .newsNav{color:#095e53;min-height:46px}
+.newsNav:hover,.newsTab:hover{background:#d7f0e5;color:#096256}
+.kindHead,.tradeTasks>div,.scheduleLine,.needsOK,.onlyAlert,.privacyLine,.contactBar,.ratingWho,.directDate span{display:flex;align-items:center;gap:8px}
+.kindHead{line-height:1.1;color:#104b42;letter-spacing:-.036em}
+.kindHead>.icon{color:#087361}
+.localHub .dialoghead{border-bottom:none;padding-bottom:7px}
+.localHub .dialoghead .close,.newsStory .newsButtons .iconbtn{background:#edf9f5;color:#0a6657}
+.localHub .inside{padding-top:4px}
+.newsTabs{background:#ecf7f3}
+.newsTab.picked{color:#076453;box-shadow:0 2px 8px #204d4214}
+.newsTab{color:#48645f;line-height:1.14}
+.newsStory,.newsBlank{background:linear-gradient(180deg,#eafaf5,#fff 67%);border-color:#d8ece5}
+.newsStory>.newsPrint:after,.newsBlank>.newsPrint:after{background:linear-gradient(0deg,#f2fcf9,transparent)}
+.newsStory .newsPlace,.localHub .newsTop .link{color:#0c6557}
+.newsStory .newsTime,.localLabel,.localLabel.workshop{background:#e5f6ef;color:#0b6556}
+.newsStory .newsTime:last-child{background:#fff3d5;color:#79531a}
+.localHub .newsAdd{gap:8px;margin-bottom:2px}
+.localHub .newsGhost.btn{color:#086454;background:#f4fcf9;border-color:#bee3d6;min-height:44px}
+.localHub .newsButtons .btn.primary,.newsStory .newsButtons .btn.primary,.helpForm #helperForm .primary,dialog.editor #editor:is([data-mode=help],[data-mode=workshop]) .primary,.detail:has(.localLabel) .btn.primary{
+ background:linear-gradient(116deg,#087762,#056456);border-color:transparent;box-shadow:0 5px 12px #03635618;color:white
+}
+.newsStory .newsPrint{height:clamp(116px,20dvh,180px)}
+.newsStory .newsBody{gap:9px}
+.newsStory .newsButtons{margin-top:2px}
+.tradeTasks{display:grid;gap:10px;overflow-wrap:anywhere}
+.tradeTasks>div{align-items:flex-start;gap:10px}
+.tradeTasks .icon{color:#0b7765;margin-top:1px}
+.tradeTasks>div+div .icon{color:#ae681f}
+.tradeTasks strong{font-size:.95rem;font-weight:730}
+.tradeTasks p{margin-top:3px;font-size:.94rem;line-height:1.4;color:#505269;white-space:pre-line}
+.localHub .newsTabs{position:sticky;top:0;z-index:3;box-shadow:0 -5px 0 0 white,0 5px 0 white}
+@media(max-width:460px){
+ .newsSpot .newsPrint{width:32%}
+ .newsWords{margin-left:31%}
+ .newsSpot .spotArrow{width:26px;height:26px;margin-right:6px}
+ .newsShelf .newsBrow{font-size:.77rem;gap:4px}
+ .newsWords .tryLabel{font-size:.65rem}
+ .newsSpot .newsWords strong{font-size:1rem}
+ .localHub .newsAdd .btn{font-size:.86rem;padding-inline:5px}
+ .localHub .dialoghead h2{font-size:1.21rem}
+ .newsShelf .newsNav{font-size:.83rem}
+}
+@media(max-width:365px){
+ .newsNav .icon{width:15px;height:15px}
+ .newsNav{gap:3px}
+ .newsShelf .newsNav{font-size:.77rem}
+ .newsShelf .newsBrow{font-size:.75rem}
+ .newsSpot .newsWords strong{font-size:.96rem}
+ .newsTab{font-size:.8rem}
+ .localHub .dialoghead h2{font-size:1.1rem}
+ .newsPane .newsAdd{grid-template-columns:1fr 1fr}
+}
+
+/* Publishing and booking */
+.bookingStyle,.pointStars{border:0;min-inline-size:0;margin:0;padding:0}
+.bookingStyle legend,.pointStars legend{padding:0;font-weight:700;margin-bottom:8px}
+.modePairs{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.modePairs label{position:relative;min-width:0;cursor:pointer}
+.modePairs input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+.modePairs span{display:flex;flex-direction:column;align-items:flex-start;text-wrap:balance;line-height:1.23;gap:7px;background:#fcfcff;border:1.5px solid #dbdbe8;border-radius:15px;padding:12px;font-weight:655;font-size:.96rem;color:#514f6b;height:100%;transition:background .2s,border-color .2s}
+.modePairs span>.icon:last-child{position:absolute;top:12px;right:12px;opacity:0}
+.modePairs :checked+span{color:var(--hover);background:var(--pale);border-color:var(--accent);box-shadow:inset 0 0 0 .5px var(--accent)}
+.modePairs :checked+span>.icon:last-child{opacity:1}
+.modePairs :focus-visible+span,.directDate:focus-within span{outline:3px solid #8165f5;outline-offset:2px;border-radius:12px}
+.modePairs b{font-weight:inherit}
+@media(max-width:510px){.modePairs b{max-width:9em}}
+.costFields:has(>.field[hidden]){grid-template-columns:minmax(0,1fr)}
+#fixedFields{margin-top:11px;padding:13px;background:#f8f8fc;border:1px solid #e8e7ef;border-radius:17px}
+#fixedFields,#fixedFields .stack{gap:12px}
+#fixedFields .field input,.proposeTime input{width:100%;max-width:100%;min-width:0}
+#fixedFields>.field{display:grid;grid-template-columns:1fr 72px;align-items:center}
+#fixedFields .btn{padding-inline:9px;white-space:normal}
+#fixedFields .check{font-size:.92rem}
+#editor .cols,.proposeTime .cols{gap:11px}
+#slots{display:flex;flex-wrap:wrap;gap:6px}
+#slots .pill{min-height:42px;background:white;color:var(--hover);border-color:#dbdce8;font-size:.91rem}
+#editor .field:has([name=practice]) textarea{min-height:72px}
+#editor:is([data-mode=workshop],[data-mode=help]) .formMeter{color:#087661}
+#editor:is([data-mode=workshop],[data-mode=help]) .formMeter:after{background:linear-gradient(110deg,#056254,#2eac85)}
+#editor:is([data-mode=workshop],[data-mode=help]) .contactFields{background:#f6fcfa;border-color:#d9eee7}
+#editor:is([data-mode=workshop],[data-mode=help]) .contactFields summary{color:#1b564e}
+#editor .contactFields summary{min-height:46px}
+#editor>.formMeter{min-height:35px}
+#editor,#editor [data-step-panel]{gap:13px}
+#editor .field>span:first-child{line-height:1.3}
+.editor .dialoghead,.detail .dialoghead{padding-block:11px}
+.contactBar{gap:10px}
+.contactBar .btn{flex:1;white-space:normal;padding-inline:12px}
+.contactBar .iconbtn{background:var(--soft);width:46px;height:46px;border-radius:15px}
+.scheduleLine{font-size:.96rem;color:var(--hover);font-weight:680}
+.detail .stack{gap:12px}
+.detail .cover{aspect-ratio:2.4}
+.detail .description{line-height:1.45}
+#book{gap:10px}
+#book summary{display:flex;align-items:center;gap:7px;list-style:none;color:var(--hover);padding:6px 0;min-height:42px;font-weight:640;font-size:.94rem}
+#book summary:after{content:"";width:8px;height:8px;border-bottom:2px solid;border-right:2px solid;transform:rotate(45deg);margin-left:auto;margin-right:6px}
+#book summary::-webkit-details-marker{display:none}
+#book [open] summary:after{transform:rotate(225deg)}
+#book textarea{width:100%;border:1px solid var(--line);border-radius:14px;padding:12px 13px;font-size:1rem}
+#book .timeslot span{min-height:58px;padding-block:7px;line-height:1.25}
+#book .slotlist{max-height:none}
+#book .moreDates .slotlist{max-height:214px}
+#book .btn.primary{min-height:49px}
+.needsOK,.privacyLine{justify-content:center;text-align:center;font-size:.85rem;color:#605f73;line-height:1.35;gap:6px}
+.noTime{color:var(--muted);font-size:.95rem}
+.quickReplies .chip.propose{display:inline-flex;align-items:center;gap:6px;color:#4930ba;background:#efebff}
+.onlyAlert{font-size:.92rem;line-height:1.38;padding:11px 13px;border-radius:14px;background:#f3f0ff;color:#493490}
+#watchSlot .rangeFields{margin-block:3px}
+#watchSlot .rangeFields h3{font-size:1rem}
+#watchSlot .rangeFields .preference+h3{margin-top:4px}
+#watchSlot .newsPlace{margin-top:-7px}
+.directDate{display:inline-flex;align-items:center;position:relative;min-width:0;max-width:100%;min-height:44px;font-size:inherit;cursor:pointer;vertical-align:middle}
+.directDate span{line-height:1.15;justify-content:center;gap:6px}
+.calhead .directDate{font-size:1.05rem;font-weight:730;letter-spacing:-.022em}
+.directDate .icon{color:#6a54bb}
+.directDate input{cursor:pointer;position:absolute;inset:0;display:block;width:100%;height:100%;opacity:0;padding:0;border:0;min-width:0;max-width:100%;font-size:16px;margin:0;appearance:auto}
+.directDate input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;padding:0;margin:0;cursor:pointer}
+.dayheader h2{min-width:0}
+.dayheader h2 .directDate{display:flex}
+.pointStars{text-align:center;padding:17px 10px 12px;border-radius:20px;background:linear-gradient(130deg,#faf9ff,#fff8ed)}
+.pointStars legend{float:left;width:100%;margin:0 0 5px;font-size:1.09rem}
+.pointStars .starsinput{justify-content:center;gap:3px;clear:both;color:#c9c8d7;margin:0}
+.starsinput label span{display:grid;place-items:center;width:clamp(42px,12vw,54px);height:50px}
+.starsinput label:has(:checked),.starsinput label:has(~ label :checked){color:#e99512}
+.ratingWho{gap:14px}
+.ratingWho>span{width:69px;height:69px;border-radius:18px;overflow:hidden;flex:none}
+.ratingWho img{width:100%;height:100%;object-fit:cover}
+.ratingWho p{font-size:.96rem;line-height:1.35;margin-block:3px}
+.feedbackText{white-space:pre-wrap;overflow-wrap:anywhere;font-weight:530;line-height:1.45;padding:18px;background:var(--soft);border-radius:18px}
+#feedback .preference{display:flex}
+#feedback .preference span{min-height:44px}
+dialog :focus:not(:focus-visible){outline:none}
+.chatStatus>div:nth-of-type(2){padding-top:8px;border-top:1px solid #efedf4}
+.chatStatus>.openBooking{justify-self:start;margin-top:5px;color:#5136be;background:#f3f0ff;border-color:transparent;min-height:44px}
+.bookList .tabs{display:grid;grid-template-columns:auto auto auto auto;gap:5px}
+.bookList .tabs .tab{padding-inline:8px;letter-spacing:-.015em}
+@media(max-width:480px){
+ #editor .cols input[type=date],#editor .cols input[type=time],.proposeTime .cols input{padding-inline:6px}
+ .calhead .directDate{font-size:1rem}
+ .dayheader h2 .directDate{font-size:1.06rem}
+}
+@media(max-width:430px){.bookList .tabs .tab{font-size:.88rem;padding-inline:5px}}
+@media(max-width:365px){
+ .modePairs span{font-size:.88rem;padding:10px}
+ #fixedFields{padding:10px}
+ #fixedFields .cols,.proposeTime .cols{grid-template-columns:1.25fr 1fr;gap:7px}
+ #watchSlot .rangeFields .preference{grid-template-columns:1fr 1fr}
+}
+@media(max-width:355px){.bookList .tabs{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:no-preference){
+ .pointStars .starsinput label{transition:color .15s}
+ .pointStars .starsinput input:checked+span svg{animation:starTap .29s var(--ease)}
+ @keyframes starTap{50%{transform:scale(1.16) rotate(-7deg)}}
+ #fixedFields,.addNote[open] textarea{animation:softIn .22s ease-out}
+}
+
 </style></head><body>
 <header></header>
 <main class="wrap"><noscript>Voj.work · Kapcsold be a JavaScriptet a böngészőben.</noscript></main>
@@ -1330,7 +1570,8 @@ const localMode=true
 const visitPreview=typeof location!=='undefined'&&new URLSearchParams(location.search).get('minta')==='vendegek'
 const chessPreview=typeof location!=='undefined'&&new URLSearchParams(location.search).get('minta')==='sakk'
 const waitPreview=new URLSearchParams(location.search).get('minta')==='varolista'
-const isolated=visitPreview||chessPreview||waitPreview
+const ratingPreview=new URLSearchParams(location.search).get('minta')==='pontozas'
+const isolated=visitPreview||chessPreview||waitPreview||ratingPreview
 
 // Shared business rules. Dates are wall-clock times in Europe/Belgrade.
 const towns = [
@@ -1390,7 +1631,8 @@ function pickPlace(){
 }
 function firstRegion(replay=false){
   if(panel||isSample()||(!replay&&user.homeZone!==undefined))return
-  startCard()
+  if(replay||!pref('intro40'))intro(0)
+  else startCard()
 }
 function loadHome(){
   homeZone=user.homeZone??0
@@ -1500,6 +1742,13 @@ function upgrade(state){
 }
 const isOpen=r=>r.status==='pending'&&r.at>now()
 const requestStatus=r=>r.status==='pending'&&r.at<=now()?'expired':r.status
+const flexible=x=>x.scheduleMode?x.scheduleMode==='flex':!x.slots?.length
+const allowsTime=(x,at,proposal)=>proposal?flexible(x):!flexible(x)&&x.slots.includes(at)
+const byAgreement=()=>t('Megbeszélés szerint','Po dogovoru')
+const training=x=>x?.localKind==='workshop'
+const trainingLabel=()=>t('Betanítás','Obuka')
+const mentorPost=()=>t('Tanulót keresek','Tražim učenika')
+const bookingSearch=()=>t('Keresés a foglalások és teendők között','Pretraži termine i zadatke')
 const conflict=(db,person,at,minutes)=>db.plans?.some(p=>p.owner===person&&p.busy&&p.day&&
     overlap(at,minutes,p.day+'T'+(p.start||'00:00'),p.start?p.minutes:1440))
 function available(db,x,at,except){
@@ -1576,7 +1825,7 @@ function updateQueue(db){
     if(r.status!=='pending')continue
     const x=db.listings.find(x=>x.id===r.listing)
     const prev=r.prev&&db.bookings.find(b=>b.id===r.prev)
-    const unavailable=!x||x.closed||x.hidden||!x.slots.includes(r.at)||r.price!==x.price||r.minutes!==x.minutes||
+    const unavailable=!x||x.closed||x.hidden||!allowsTime(x,r.at,r.proposal)||r.price!==x.price||r.minutes!==x.minutes||
       r.prev&&(!prev||!active(prev)||prev.at<=now()||prev.at!==r.old)
     const status=r.at<=now()?'expired':unavailable?'closed':available(db,x,r.at,r.prev)<=0?'full':
       db.bookings.some(b=>active(b)&&b.id!==r.prev&&(b.client===r.client||b.provider===r.client)&&overlap(b.at,b.minutes,r.at,r.minutes))||conflict(db,r.client,r.at,r.minutes)?'clash':''
@@ -1639,8 +1888,8 @@ function apply(db,uid,a){
 
 
 
-  function checkTime(x,at,client,except){
-    ensure(x.slots.includes(at)&&at>now()&&validDate(at),'expired')
+  function checkTime(x,at,client,except,proposal=false){
+    ensure(allowsTime(x,at,proposal)&&at>now()&&validDate(at),'expired')
     ensure(available(db,x,at,except)>0,'full')
     ensure(!db.bookings.some(b=>b.id!==except&&active(b)&&b.listing===x.id&&b.client===client&&b.at===at),'duplicate')
     const collision=db.bookings.some(b=>b.id!==except&&active(b)&&
@@ -1660,6 +1909,7 @@ function apply(db,uid,a){
     case 'backHelp':case 'refuseHelp':case 'neighborNew':return communityChange(db,uid,a,item)
     case 'addOpening':{
       ensure(mine&&item.kind==='service'&&!item.hidden&&!item.closed)
+      ensure(!flexible(item))
       ensure(validDate(a.at)&&a.at>now(),'expired')
       ensure(available(db,item,a.at)>0&&!item.slots.some(at=>at>now()&&overlap(at,item.minutes,a.at,item.minutes)),'collision')
       const slots=item.slots.filter(at=>at>now())
@@ -1712,12 +1962,16 @@ function apply(db,uid,a){
         listing.capacity=num(a.capacity,1,50)
         ensure(Array.isArray(a.slots)&&a.slots.length<=90,'slots')
         listing.slots=[...new Set(a.slots)].sort()
+        listing.scheduleMode=a.scheduleMode||(listing.slots.length?'fixed':'flex')
+        ensure(['flex','fixed'].includes(listing.scheduleMode))
+        if(flexible(listing)){ensure(!listing.slots.length);listing.capacity=1}
+        else ensure(listing.slots.some(at=>at>now()),'expired')
         for(const at of listing.slots){
           ensure(validDate(at)&&(at>now()||item?.slots.includes(at)),'expired')
           ensure(db.bookings.filter(b=>active(b)&&b.listing===listing.id&&b.at===at).length<=listing.capacity,'occupied')
         }
         for(const b of db.bookings.filter(b=>b.listing===listing.id&&active(b)&&b.at>now())){
-          ensure(listing.slots.includes(b.at)&&listing.minutes===b.minutes,'occupied')
+          ensure((flexible(listing)||listing.slots.includes(b.at))&&listing.minutes===b.minutes,'occupied')
         }
         const near=listing.slots.filter(at=>at>now())
         ensure(!near.some((t,i)=>i&&overlap(near[i-1],listing.minutes,t,listing.minutes)),'collision')
@@ -1727,6 +1981,7 @@ function apply(db,uid,a){
       }
       connectOffer(db,listing,item,a)
       user.name=listing.name
+      if(flexible(listing))db.waiting=db.waiting.filter(w=>w.listing!==listing.id)
       db.listings.filter(x=>x.owner===uid).forEach(x=>x.name=user.name)
       if(!item)db.listings.unshift(listing)
       else db.listings[db.listings.indexOf(item)]=listing
@@ -1774,14 +2029,15 @@ function apply(db,uid,a){
       ensure(!db.people[provider].blocked.includes(uid)&&!user.blocked.includes(provider),'blocked')
       if(a.type==='move')ensure(book&&active(book)&&book.at>now()&&book.at!==a.at&&book.client===uid&&book.listing===item.id)
       const prev=a.type==='move'?book.id:''
-      checkTime(item,a.at,uid,prev)
+      const proposal=!!a.proposal;checkTime(item,a.at,uid,prev,proposal)
       const sent=db.asks.filter(r=>r.client===uid&&r.provider===provider)
       const open=sent.filter(isOpen)
       ensure(!open.some(r=>r.at===a.at||prev&&prev===r.prev),'duplicate')
       ensure(open.length<2&&sent.filter(r=>stamp-r.created<600000).length<6,'limit')
       const r={id:id(),listing:item.id,client:uid,provider,at:a.at,prev,old:prev?book.at:'',created:stamp,
-         price:item.price,minutes:item.minutes,note:clean(a.note||'',320,0),status:'pending'}
+         proposal,price:item.price,minutes:item.minutes,note:clean(a.note||'',320,0),status:'pending'}
       if(a.fromWait){
+        ensure(!proposal)
         const w=db.waiting.find(w=>w.uid===uid&&w.listing===item.id)
         const match=w?.matches?.find(m=>m.at===a.at)
         ensure(match&&visibleWait(db,w,item)&&slotAvailable(db,w,item,a.at),'full')
@@ -1799,7 +2055,7 @@ function apply(db,uid,a){
       ensure((incoming?r.provider:r.client)===uid&&x&&x.owner===r.provider)
       if(a.type==='approve'){
         ensure(!x.hidden&&!x.closed&&x.price===r.price&&x.minutes===r.minutes&&!user.blocked.includes(r.client),'expired')
-        checkTime(x,r.at,r.client,r.prev)
+        checkTime(x,r.at,r.client,r.prev,r.proposal)
         if(r.prev){
           const b=db.bookings.find(b=>b.id===r.prev)
           ensure(b&&active(b)&&b.client===r.client&&b.provider===uid&&b.listing===x.id&&b.at===r.old&&b.at>now(),'expired')
@@ -1853,10 +2109,19 @@ function apply(db,uid,a){
 
     case 'review':
       ensure(book&&book.client===uid&&book.status==='done'&&!db.reviews.some(r=>r.booking===book.id))
-      db.reviews.unshift({listing:book.listing,client:uid,provider:book.provider,booking:book.id,name:user.name,
-        score:num(a.score,1,5),value:num(a.value,1,5),body:clean(a.body,500,0),stamp})
+      db.reviews.unshift({listing:book.listing,client:uid,provider:book.provider,booking:book.id,score:num(a.score,1,5),stamp})
+
       event(book.provider,'review',find(book.listing))
       break
+    case 'appFeedback':{
+      ensure(['idea','bug','other'].includes(a.category))
+      const note=clean(a.note||'',800,0)
+      const score=a.score?num(a.score,1,5):0
+      ensure(note||score,'feedback')
+      user.appFeedback={category:a.category,note,score,stamp}
+      break
+    }
+    case 'dropFeedback':delete user.appFeedback;break
     case 'wait':return waitSave(db,item,uid,a)
 
 
@@ -1978,6 +2243,7 @@ function toast(message){
 }
 function problem(error){
   const reasons={
+    feedback:t('Válassz csillagot vagy írj néhány szót.','Izaberi ocenu ili napiši nekoliko reči.'),
     topic:t('Csak a tevékenységet írd be, név és elérhetőség nélkül.','Upiši samo aktivnost, bez imena ili kontakta.'),
     private:t('Ne írj elérhetőséget a nyilvános kérésbe.','Izostavi kontakt podatke iz javne molbe.'),
     location:t('Ez az ötlet már nem elérhető. Ellenőrizd a települést.','Predlog nije dostupan. Proveri mesto.'),
@@ -2090,6 +2356,7 @@ function header(){
   if(visitPreview)$('header').innerHTML+='<a class="sampleBar guestSample" href="./">'+t('Mintanaptár · Kilépés a mintából','Primer kalendara · Izađi iz primera')+icon('X',17)+'</a>'
   if(chessPreview)$('header').innerHTML+='<a class="sampleBar" href="./">'+t('Sakk · mintaadatok · Kilépés','Šah · probni podaci · Izađi')+icon('X',16)+'</a>'
   if(waitPreview)$('header').innerHTML+='<a class="sampleBar" href="./">'+t('Várólista · Próba · Kilépés','Lista čekanja · Primer · Izađi')+icon('X',16)+'</a>'
+  if(ratingPreview)$('header').innerHTML+='<a class="sampleBar" href="./">'+t('Pontozás · Kilépés a mintából','Ocena · Izađi iz primera')+icon('X',17)+'</a>'
   $('#bottom').innerHTML=nav[0]+nav[1]+ib(page==='bookings'?'quickNewTask':page==='messages'?'write':'post',page==='bookings'?t('Új teendő','Novi zadatak'):page==='messages'?t('Új üzenet','Nova poruka'):t('Hirdetésfeladás','Dodaj oglas'),'Plus','','fab')+nav[2]+nav[3]
 }
 function searchForm(){
@@ -2261,7 +2528,7 @@ function heart(x){
 }
 function card(x){
   let start=freeTimes(x).find(v=>!filters.day||v.startsWith(filters.day))
-  const note=start?when(start):x.slots.some(v=>v>now())?t('Várólista','Lista čekanja'):t('Egyeztetés','Po dogovoru')
+  const note=start?when(start):flexible(x)?byAgreement():t('Várólista','Lista čekanja')
   return `<article class="card" data-action="detail" data-id="${x.id}">
     <div class="photo">${photoMarkup(x)}${heart(x)}<span class="available">${icon('Clock',14)}${note}</span></div>
     <div class="cardbody">${tag(x)}${kindBadge(x)}
@@ -2284,12 +2551,12 @@ function filtered(kind){
   const words=normalize(f.q.trim()).split(/\s+/)
   const results=db.listings.filter(x=>{
     if(x.kind!==kind||!openItem(x)||((page==='favorites'||f.onlyFav)&&!isFav(x)))return false
-    if(x.communitySample&&page==='home'&&!f.cat&&!f.q&&!f.day&&f.mine==='all'&&!f.onlyFav&&!f.group&&!f.max)return false
+    if(x.localKind&&page==='home'&&!f.cat&&!f.q&&!f.day&&f.mine==='all'&&!f.onlyFav&&!f.group&&!f.max&&!coachSearch)return false
     if(x.communitySample&&!showSample(x)&&!relation(x)&&!isFav(x))return false
     if(f.cat&&x.cat!==f.cat||f.area>=0&&x.town!==f.area||f.max&&x.price>f.max)return false
     if(!inZone(x,f.zone)||f.mine!=='all'&&relation(x)?.[0]!==f.mine)return false
     if(f.group&&!(x.capacity>1)||f.day&&!(x.kind==='service'&&freeTimes(x).some(v=>v.startsWith(f.day))))return false
-    const desc=normalize([x.name,x.title,x.sr,x.desc,x.descSr,x.keywords,...categories[x.cat].slice(1,3),...towns[x.town],...regions[zoneOf[x.town]].slice(0,2)].filter(Boolean).join(' '))
+    const desc=normalize([x.name,x.title,x.sr,x.desc,x.descSr,x.practice,x.practiceSr,training(x)?'betanítás szakma tanuló mester obuka zanat majstor':'',x.keywords,...categories[x.cat].slice(1,3),...towns[x.town],...regions[zoneOf[x.town]].slice(0,2)].filter(Boolean).join(' '))
     return matchTopic(x,f.q)||words.every(w=>desc.includes(w))
   })
   if(f.sort==='price')results.sort((a,b)=>(a.price||Infinity)-(b.price||Infinity))
@@ -2316,7 +2583,7 @@ function results(){
   if(!hasFilter&&page==='favorites')none=empty('Heart',t('Itt lesznek a kedvenceid','Ovde će biti omiljeni oglasi'),t('Koppints a szívre egy hirdetésen, hogy később könnyen megtaláld.','Dodirni srce na oglasu da ga sačuvaš.'),'home',t('Felfedezés','Istraži'))
   const wish=!numHits?wishCallout():''
   if(wish)none=wish
-  return `${(isReq||page==='home')&&!filters.q&&!filters.cat&&filters.mine==='all'&&!filters.onlyFav&&!filters.group&&!filters.day&&!filters.max&&!coachSearch?localStrip():''}<div class="sectionhead"><h2>${heading}${hasFilter?' <small>('+numHits+')</small>':''}</h2>
+  return `${page==='home'&&!filters.q&&!filters.cat&&filters.mine==='all'&&!filters.onlyFav&&!filters.group&&!filters.day&&!filters.max&&!coachSearch?localStrip():''}<div class="sectionhead"><h2>${heading}${hasFilter?' <small>('+numHits+')</small>':''}</h2>
      <div class="tools">${isReq?button('createRequest',t('Kérés feladása','Dodaj zahtev'),'Plus','btn primary sm'):button('today',t('Ma elérhető','Danas slobodno'),'CalendarCheck','btn sm today '+(today?'selected':''))}
        ${button('filters',t('Szűrők','Filteri'),'SlidersHorizontal','btn sm '+(filterLabels.length?'selected':''))}
        <label class="sort">${icon('ArrowUpDown',17)}${select('sort',choices,filters.sort)}</label>
@@ -2388,7 +2655,7 @@ function openPanel(name,heading,body,k='',more=''){
   dialog.scrollTop=0
   $('#window').scrollTop=0
   $('.inside').scrollTop=0
-  if(name==='welcome'){
+  if(name==='welcome'||name==='intro'){
     const label=$('.dialoghead h2')
     label.tabIndex=-1
     label.focus({preventScroll:true})
@@ -2423,27 +2690,29 @@ function showPost(){
     ${rowAction('createService','Store',t('Szolgáltatást kínálok','Nudim uslugu'),t('Tedd közzé az áraidat és a szabad időpontjaidat.','Objavi cene i slobodne termine.'))}
     ${rowAction('createRequest','Megaphone',t('Munkát adok','Nudim posao'),t('Írd le a feladatot és fogadj ajánlatokat.','Opiši zadatak i primi ponude.'))}
     ${rowAction('neighborNew','HandHeart',t('Szívességet kérek','Molim za pomoć'),t('Ingyenes szomszédi segítség','Besplatna pomoć u komšiluku'))}
-    ${rowAction('localOffer','Hammer',t('Műhelyt tartok','Vodim radionicu'),t('Gyakorlati foglalkozás','Praktična radionica'),'workshop')}
-  </div>${smallGo('localHub',localTitle())}`)
+    ${rowAction('localOffer','Hammer',mentorPost(),t('Segítőt keresek, akit betanítok','Tražim pomoćnika za obuku'),'workshop')}
+  </div>`)
 }
 function demoHint(){
   return `<span class="demoTag">${icon('MonitorSmartphone',16)}${t('Próba · csak ezen az eszközön','Proba · samo na ovom uređaju')}</span>`
 }
 function editor(kind,x,seed){
   const service=kind==='service'
+  const apprentice=training(x)||seed?.mode==='workshop'
   const heading=x?t('Hirdetés szerkesztése','Izmeni oglas'):service?t('Új szolgáltatás','Nova usluga'):t('Új kérés','Novi zahtev')
   const categoryId=x?.cat||seed?.cat||filters.cat||''
   photoList=(x||seed)?.photos.slice()||[]
   draftSlots=(x||seed)?.slots.filter(v=>v>now())||[]
-  const priceLabel=service?t('Ár alkalmanként (RSD)','Cena po terminu (RSD)'):t('Keret (RSD)','Budžet (RSD)')
-  openPanel('editor',seed?.mode?localKindName(seed.mode):heading,`<form novalidate class="stack" id="editor" data-kind="${kind}">
+  const priceLabel=apprentice?t('Betanítás díja (RSD)','Cena obuke (RSD)'):service?t('Ár alkalmanként (RSD)','Cena po terminu (RSD)'):t('Keret (RSD)','Budžet (RSD)')
+  openPanel('editor',!x&&apprentice?mentorPost():seed?.mode?localKindName(seed.mode):heading,`<form novalidate class="stack" id="editor" data-kind="${kind}">
     <div class="formMeter"><span></span><span></span></div>
     <div class="stack" data-step-panel="0">
     <span class="activeNotice demandHint" hidden></span>
     ${field(t('Hirdetés címe','Naslov'),input('title',x?.title,'required maxlength="72" placeholder="'+(service?t('Pl. Női hajvágás','Npr. Žensko šišanje'):t('Pl. Segítség költözéshez','Npr. Pomoć pri selidbi'))+'"'))}
     ${field(t('Kategória','Kategorija'),select('cat',[['',t('Válassz','Izaberi')],...catOptions().slice(1)],categoryId).replace('<select','<select required'))}
 
-    ${field(t('Részletek','Opis'),`<textarea name="desc" required maxlength="900" rows="3" placeholder="${t('Írd le röviden a tudnivalókat…','Dodaj kratak opis…')}">${txt(x?.desc)}</textarea>`)}
+    ${field(apprentice?t('Mit tanítasz meg?','Čemu ćeš naučiti početnika?'):t('Részletek','Opis'),`<textarea name="desc" required maxlength="900" rows="3" placeholder="${t('Írd le röviden a tudnivalókat…','Dodaj kratak opis…')}">${txt(x?.desc)}</textarea>`)}
+    ${apprentice?field(t('Miben segít majd a tanuló?','Kako će učenik pomagati?'),`<textarea name="practice" rows="2" required maxlength="320" placeholder="${t('Pl. Velem együtt méretet vesz és összeállítja a polcot.','Npr. Zajedno merimo i sklapamo policu.')}">${txt(x?.practice)}</textarea>`):''}
     <div><div class="row split"><strong>${t('Képek','Slike')}</strong><small id="picCount"></small></div>
     <div class="thumbnails" id="thumbnails"></div>
     <input hidden type="file" multiple id="fileInput" accept="image/jpeg,image/png,image/webp,image/heic,image/heif">
@@ -2452,16 +2721,16 @@ function editor(kind,x,seed){
     <span class="whereFixed activeNotice" hidden></span>
         ${editorPlace(x||seed)}
     ${seed?.mode==='help'||x?.localKind==='help'?'<strong class="freeGift">'+t('Ingyenes segítség','Besplatna pomoć')+'</strong>':''}
-    ${seed?.mode==='workshop'||x?.localKind==='workshop'?check('free',t('Ingyenes részvétel','Besplatno učešće'),x?.free||seed?.free):''}
-    <div class="cols">${field(priceLabel,input('price',x?.price||'','type="number" min="0" max="9999999" placeholder="'+t('Megegyezéssel','Po dogovoru')+'"'))}
+    ${seed?.mode==='workshop'||x?.localKind==='workshop'?check('free',t('A betanítás díjmentes','Besplatna obuka'),x?.free||seed?.free):''}
+    <div class="cols costFields">${field(priceLabel,input('price',x?.price||'','type="number" min="0" max="9999999" placeholder="'+t('Megegyezéssel','Po dogovoru')+'"'))}
     ${service?field(t('Időtartam (perc)','Trajanje (min)'),input('minutes',x?.minutes||'','type="number" placeholder="'+t('Opcionális','Opciono')+'" min="1" max="720"')):field(t('Határidő','Rok'),input('deadline',x?.deadline||datePlus(7),'type="date" required min="'+datePlus(0)+'"'))}</div>
-    ${service?`<details class="chooseDates" ${seed?.mode==='workshop'?'open':''}><summary>${icon('CalendarPlus',18)} ${t('Foglalható időpontok','Slobodni termini')}</summary><div class="slotbox stack">
-    ${field(t('Férőhely időpontonként','Broj mesta po terminu'),input('capacity',x?.capacity||1,'type="number" required min="1" max="50"'))}
-    <div><div id="slots"></div></div>
-    <div class="cols">${field(t('Nap','Dan'),input('slotday',datePlus(1),'type="date" min="'+datePlus(0)+'"'))}${field(t('Kezdés','Početak'),input('time','10:00','type="time"'))}</div>
-    ${seed?.mode==='workshop'||x?.localKind==='workshop'?button('nextSaturday',t('Első szombat','Prva subota')+' · '+dateLabel(nextOpenDay(),true),'CalendarPlus','btn wide'):''}
-    ${check('repeat',t('Ismétlés hetente, 4 alkalommal','Ponavljaj nedeljno, 4 puta'),false)}
-    ${button('addSlot',t('Időpont hozzáadása','Dodaj termin'),'Plus','btn wide')}</div></details>`:''}
+    ${service?scheduleChoice(x||seed):''}
+
+
+
+
+
+
 
 
     <details class="contactFields" ${x?.phone||seed?.phone?'open':''}><summary>${icon('UserRound',18)} ${t('Elérhetőség','Kontakt')} · ${txt(x?.name||seed?.name||user.name)}</summary>    <div class="cols">${field(t('Megjelenő név','Ime'),input('name',user.name,'required maxlength="50"'))}
@@ -2475,10 +2744,53 @@ function editor(kind,x,seed){
   drawPhotos()
   setupSteps(kind,x,seed)
 }
-function drawSlots(){
-  if(!$('#slots'))return
-  $('#slots').innerHTML=draftSlots.length?draftSlots.map(at=>button('removeSlot',when(at),'X','pill',at)).join(''):`<small>${t('Ha üresen hagyod, üzenetben egyeztethettek.','Ako ostaviš prazno, dogovori se porukom.')}</small>`
+const selectedSlots=data=>data.scheduleMode==='fixed'?[...draftSlots]:[]
+function scheduleChoice(x){
+  const choice=x?.scheduleMode||(draftSlots.length?'fixed':'flex')
+  const entry=(v,ic,name)=>`<label><input type="radio" name="scheduleMode" value="${v}" ${choice===v?'checked':''}><span>${icon(ic,20)}<b>${name}</b>${icon('CircleCheck',19)}</span></label>`
+  return `<fieldset class="bookingStyle"><legend>${t('Időpont','Termin')}</legend><div class="modePairs">
+    ${entry('flex','MessageCircle',byAgreement())}
+    ${entry('fixed','CalendarDays',t('Foglalható időpontok','Slobodni termini'))}
+    </div>
+    <div id="fixedFields" class="stack" ${choice!=='fixed'?'hidden':''}>
+      <div id="slots"></div>
+      <div class="slotInputs stack">
+        <div class="cols">${field(t('Nap','Dan'),input('slotday',datePlus(1),'type="date" required min="'+datePlus(0)+'"'))}${field(t('Kezdés','Početak'),input('time','10:00','type="time" required'))}</div>
+        ${check('repeat',t('Hetente, 4 alkalommal','Svake nedelje, 4 puta'),false)}
+        <div class="row">${button('addSlot',t('Időpont hozzáadása','Dodaj termin'),'Plus','btn wide')}${button('stopAdding',t('Mégse','Odustani'),'','link')}</div>
+      </div>
+      ${button('startAdding',t('További időpont','Još jedan termin'),'Plus','btn wide')}
+      ${field(t('Férőhely időpontonként','Mesta po terminu'),input('capacity',x?.capacity||1,'type="number" required min="1" max="50"'))}
+    </div></fieldset>`
 }
+function drawSlots(add=false){
+  const list=$('#slots')
+  if(!list)return
+  const adding=!!add||!draftSlots.length
+  list.hidden=!draftSlots.length
+  list.innerHTML=draftSlots.map(at=>{
+    const used=key&&db.bookings.some(b=>active(b)&&b.listing===key&&b.at===at)
+    return used?'<span class="pill">'+icon('Lock',14)+when(at)+'</span>':button('removeSlot',when(at),'X','pill',at,'aria-label="'+t('Törlés','Ukloni')+' · '+when(at)+'"')
+  }).join('')
+  $('.slotInputs').hidden=!adding
+  $('[data-action=startAdding]').hidden=adding
+  $('[data-action=stopAdding]').hidden=!draftSlots.length
+}
+function addDate(){
+  const e=$('#editor').elements
+  const at=e.slotday.value+'T'+e.time.value
+  ensure(validDate(at)&&at>now(),'expired')
+  const adding=Array.from({length:e.repeat.checked?4:1},(_,n)=>datePlus(7*n,e.slotday.value)+'T'+e.time.value)
+  const next=[...new Set([...draftSlots,...adding])].sort()
+  ensure(next.length<=90,'slots')
+  ensure(next.length>draftSlots.length&&!next.some((v,n)=>n>0&&overlap(next[n-1],+e.minutes.value,v,+e.minutes.value)),'collision')
+  draftSlots=next
+  e.repeat.checked=false
+  drawSlots();scheduleWork()
+}
+
+
+
 function drawPhotos(){
   if(!$('#picCount'))return
   $('#picCount').textContent=photoList.length+' / 5'
@@ -2532,8 +2844,10 @@ function showAccount(){
     ${rowAction('favorites','Heart',t('Kedvenceim','Omiljeno'))}
     ${rowAction('waitDesk','CalendarHeart',t('Várólista','Lista čekanja'),t('Figyelt időpontok és havi eredmény','Praćenje termina i mesečni pregled'))}
     ${rowAction('watch','BellRing',t('Figyelt kategóriák','Praćene kategorije'))}
+    ${rowAction('feedback','MessageCircleMore',feedbackTitle(),t('Pontozás, ötlet vagy hiba','Ocena, predlog ili greška'))}
+    ${localMode?rowAction('testRatings','Star',t('Pontozás kipróbálása','Isprobaj ocenjivanje'),t('Egy lezárt mintafoglaláson','Na završenom probnom terminu')):''}
     ${rowAction('settings','Settings',t('Beállítások','Podešavanja'))}
-    ${rowAction('welcomeReplay','Compass',t('Első lépések','Prvi koraci'))}
+    ${rowAction('welcomeReplay','Compass',t('Bemutató újra','Pogledaj uvod'))}
     ${localMode?rowAction('switch','UsersRound',t('Tesztprofil váltása','Promeni probni profil'),t('Másik fél','Druga strana')+' · '+txt(nameFor(uid==='a'?'b':'a'))):''}
     ${rowAction('about','Info',t('A próbaverzióról','O probnoj verziji'))}</div>`)
 }
@@ -2566,22 +2880,65 @@ function showAlerts(){
   openPanel('alerts',t('Értesítések','Obaveštenja'),`<div class="menu">${rowAction('watch','Settings2',t('Kategóriák figyelése','Prati kategorije'))}${rows||empty('Bell',t('Nincs új értesítés','Nema novih obaveštenja'),t('Itt követheted a foglalásaidat és a figyelt kategóriákat.','Ovde prati rezervacije i odabrane kategorije.'))}</div>`)
 }
 function bookingForm(x,b){
-  const slots=x.slots.filter(v=>v>now()&&v!==b?.at)
-  const requested=at=>openAsks().some(r=>r.client===uid&&r.listing===x.id&&r.at===at)
-  const times=slots.filter(at=>!requested(at)&&available(db,x,at,b?.id)>0)
-
-  const disabled=times.length===0
-  const chosen=times.find(at=>filters.day&&at.startsWith(filters.day))||times[0]
-  const group=x.capacity>1
-  const form=slots.length?`<form id="book" data-booking="${b?.id||''}" class="stack">
-    <div class="slotlist">${slots.map(at=>{
-      const count=available(db,x,at,b?.id)
-      return `<label class="timeslot"><input type="radio" name="at" value="${at}" ${count<=0||requested(at)?'disabled':''} ${at===chosen?'checked':''}><span>${dateLabel(at)} <strong>${at.slice(11)}</strong>${requested(at)?'<small>'+requestLabel('pending')+'</small>':group||!count?'<small>'+(count?count+'/'+x.capacity+' '+t('hely','mesta'):t('Betelt','Popunjeno'))+'</small>':''}</span></label>`
-    }).join('')}</div>
-    ${!disabled?`<textarea rows="2" name="note" maxlength="320" aria-label="${t('Üzenet','Poruka')}" placeholder="${t('Üzenet a szolgáltatónak (opcionális)','Poruka pružaocu (opciono)')}"></textarea>`+formButton(b?t('Átfoglalás kérése','Zatraži promenu'):t('Időpont kérése','Zatraži termin'),'CalendarClock'):''}
-  </form>`:(b?'<p>'+t('Jelenleg nincs másik időpont.','Trenutno nema drugog termina.')+'</p>':'')
-  return form+(!b?waitButton(x):'')
+  const move=b?.id||'',trainingAd=training(x),thread=x.id+'|'+x.owner
+  const held=openAsks().filter(r=>r.client===uid&&r.listing===x.id)
+  const pending=held.find(r=>b?r.prev===b.id:!r.prev)
+  if(pending)return rowAction('chat','CalendarClock',t('Válaszra vár','Čeka odgovor')+' · '+when(pending.at),t('Kérés megnyitása','Otvori zahtev'),thread)
+  if(flexible(x))return b?proposalForm(x,b):''
+  const choices=x.slots.filter(at=>at>now()&&at!==b?.at&&!held.some(r=>r.at===at)&&available(db,x,at,move)>0)
+  const watch=b?'':waitButton(x)
+  if(!choices.length)return `<p class="noTime">${b?t('Most nincs másik szabad időpont.','Nema drugog slobodnog termina.'):t('Most nincs szabad időpont.','Trenutno nema slobodnih termina.')}</p>`+watch
+  const picked=choices.find(at=>filters.day&&at.startsWith(filters.day))||choices[0]
+  const entry=at=>`<label class="timeslot"><input type="radio" name="at" value="${at}" ${at===picked?'checked':''} required><span>${dateLabel(at)}<strong>${at.slice(11)}</strong>${x.capacity>1?'<small>'+available(db,x,at,move)+'/'+x.capacity+t(' hely',' mesta')+'</small>':''}</span></label>`
+  const primary=b?t('Átfoglalást kérek','Zatraži promenu'):trainingAd?t('Jelentkezem','Prijavi se'):t('Időpontot kérek','Zatraži termin')
+  const limit=6,expand=choices.indexOf(picked)>=limit
+  return `<form id="book" data-booking="${move}" class="stack">
+    <h3>${t('Válassz időpontot','Izaberi termin')}</h3>
+    <div class="slotlist">${choices.slice(0,limit).map(entry).join('')}</div>
+    ${choices.length>limit?`<details class="moreDates" ${expand?'open':''}><summary>${t('További időpontok','Ostali termini')} (${choices.length-limit})</summary><div class="slotlist">${choices.slice(limit).map(entry).join('')}</div></details>`:''}
+    ${bookingNote()}${formButton(primary,'CalendarClock')}
+    <small class="needsOK">${icon('Clock',15)}${t('A foglalás jóváhagyás után érvényes.','Rezervacija važi posle potvrde.')}</small>
+    </form>`+watch
 }
+function bookingNote(){
+  return `<details class="addNote"><summary>${icon('PencilLine',17)} ${t('Üzenetet is írok','Dodaj poruku')}</summary><textarea rows="2" name="note" maxlength="320" aria-label="${t('Üzenet','Poruka')}" placeholder="${t('Pl. Öt perccel korábban érkezem.','Npr. Dolazim pet minuta ranije.')}"></textarea></details>`
+}
+function chatAppointment(x,other,blocked){
+  if(blocked||own(x)||x.kind!=='service'||other!==x.owner||!openItem(x))return ''
+  if(openAsks().some(r=>r.client===uid&&r.listing===x.id))return ''
+  return flexible(x)?button('propose',t('Időpontot javaslok','Predloži termin'),'CalendarPlus','chip propose',x.id):button('detail',t('Szabad időpontok','Termini'),'CalendarDays','chip propose',x.id)
+}
+function proposalForm(x,b){
+  return `<form id="book" data-booking="${b?.id||''}" data-proposal="yes" class="stack">
+    <div><h3>${txt(title(x))}</h3><small>${txt(x.name)} · ${byAgreement()}</small></div>
+    <div class="cols">${field(t('Nap','Dan'),input('day',datePlus(1),'type="date" required min="'+datePlus(0)+'"'))}${field(t('Kezdés','Početak'),input('time','10:00','type="time" required'))}</div>
+    ${bookingNote()}${formButton(b?t('Átfoglalást kérek','Zatraži promenu'):t('Javaslat elküldése','Pošalji predlog'),'Send')}
+    <small class="needsOK">${b?t('Jóváhagyásig a régi időpontod marad.','Do potvrde važi stari termin.'):t('A foglalás jóváhagyás után érvényes.','Rezervacija važi posle potvrde.')}</small>
+    ${b?'':smallGo('chat',t('Vissza az üzenetekhez','Nazad na razgovor'),x.id+'|'+x.owner)}
+  </form>`
+}
+function contactBar(x,byMessage){
+  if(own(x))return manageActions(x)
+  const flex=byMessage&&openItem(x)&&!openAsks().some(r=>r.client===uid&&r.listing===x.id&&!r.prev)
+  const cta=flex?training(x)?t('Írok a mesternek','Piši majstoru'):t('Időpont egyeztetése','Dogovori termin'):t('Üzenet','Poruka')
+  return `<div class="contactBar">${button(flex?'discuss':'chat',cta,'MessageCircle',flex?'btn primary':'btn',x.id+'|'+x.owner)}${ib('share',t('Megosztás','Podeli'),'Share2',x.id)}</div>`
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function requestOffers(x){
   const offers=db.offers.filter(o=>o.listing===x.id&&(o.by===uid||own(x)))
   const status={accepted:t('Elfogadva','Prihvaćeno'),closed:t('Lezárva','Zatvoreno'),canceled:t('Lemondva','Otkazano'),open:t('Elküldve','Poslato')}
@@ -2607,8 +2964,8 @@ function detail(i){
   if(!x||x.hidden){toast(t('A hirdetés már nem elérhető.','Oglas više nije dostupan.'));return}
   if(hand(x))return neighborDetail(i)
   const req=x.kind==='request'
-  const reviews=db.reviews.filter(r=>r.listing===i)
-  const byMessage=!req&&!x.slots.some(at=>at>now())
+
+  const byMessage=!req&&flexible(x)
   openPanel('detail',category(x.cat),`<div class="stack">
     ${!req||photo(x)?`<div class="cover">${photoMarkup(x)}${req?'':heart(x)}</div>`:''}
     ${x.photos.length>1?`<div class="gallery">${x.photos.map((src,n)=>`<button type="button" data-action="pic" data-id="${n}">${photoMarkup(x,n)}</button>`).join('')}</div>`:''}
@@ -2616,23 +2973,67 @@ function detail(i){
     <div><div class="row split"><h2>${txt(title(x))}</h2>${req?heart(x):stars(x)}</div>
     <p class="meta">${txt(x.name)} · ${townName(x.town)}</p></div>
     <div class="row split"><strong class="price big">${listingCost(x)}</strong><span class="meta">${req?icon('Calendar',16)+' '+t('Határidő','Rok')+' · '+dateLabel(x.deadline):(x.minutes?icon('Clock',16)+' '+timeLabel(x):'')+(x.capacity>1?(x.minutes?' · ':'')+x.capacity+' '+t('fő','os.'):'')}</span></div>
-    <p class="description">${txt(description(x))}</p>
+    ${training(x)?tradeTasks(x):'<p class="description">'+txt(description(x))+'</p>'}
     ${x.demo||localMode?demoHint():''}
     ${x.phone?`<div class="row"><a class="btn" href="tel:${txt(x.phone.replace(/[^0-9+]/g,''))}">${icon('Phone',17)}${txt(x.phone)}</a>${ib('copyphone',t('Másolás','Kopiraj'),'Copy',x.id)}</div>`:''}
-    ${own(x)?manageActions(x):`<div class="dual">${button('chat',byMessage?t('Egyeztetés','Dogovor'):t('Üzenet','Poruka'),'MessageCircle',byMessage?'btn primary':'btn',i+'|'+x.owner)}${button('share',t('Megosztás','Podeli'),'Share2','btn',i)}</div>`}
+    ${byMessage&&openItem(x)?'<div class="scheduleLine">'+icon('MessageCircle',17)+t('Időpont','Termin')+' · '+byAgreement()+'</div>':''}
+    ${contactBar(x,byMessage)}
     ${!openItem(x)?'<p class="notice">'+t('Ez a hirdetés jelenleg inaktív.','Ovaj oglas trenutno nije aktivan.')+'</p>':''}
-    ${req?requestOffers(x):!own(x)&&openItem(x)?`${byMessage?'':'<h3>'+t('Válassz időpontot','Izaberi termin')+'</h3>'}${bookingForm(x)}`:''}
-    ${!req&&reviews.length?`<h3>${t('Vélemények','Utisci')}</h3>${reviews.map(r=>`<div class="review"><strong>${txt(r.name)}</strong> · ★ ${r.score}/5 · ${t('Ár-érték','Odnos cene i kvaliteta')} ${r.value}/5<p>${txt(r.body)}</p></div>`).join('')}`:''}
+    ${req?requestOffers(x):!own(x)&&openItem(x)?bookingForm(x):''}
+    ${x.localKind?smallGo('localTab',training(x)?trainingLabel():t('Szívességek','Pomoć'),training(x)?'workshop':'help'):''}
+
   </div>`,i)
+}
+function ratingStars(label,required,score=0){
+  return `<fieldset class="pointStars"><legend>${label}</legend><div class="starsinput">${[1,2,3,4,5].map(n=>`<label><input type="radio" ${required?'required':''} name="score" value="${n}" ${n===score?'checked':''} aria-label="${n}/5"><span>${icon('Star',30,'currentColor')}</span></label>`).join('')}</div></fieldset>`
 }
 function showReview(i){
   const b=byId(i)
-  const starsInput=(name,label)=>`<fieldset><legend>${label}</legend><div class="starsinput">${[1,2,3,4,5].map(n=>`<label><input type="radio" required name="${name}" value="${n}" aria-label="${n}/5"><span>${icon('Star',30,'currentColor')}</span></label>`).join('')}</div></fieldset>`
-  openPanel('reviewform',t('Értékelés','Ocena'),`<form class="stack" id="review"><h3>${txt(title(find(b.listing)))}</h3>
-    ${starsInput('score',t('Szolgáltatás','Usluga'))}${starsInput('value',t('Ár-érték arány','Odnos cene i kvaliteta'))}
-    ${field(t('Vélemény (opcionális)','Komentar (opciono)'),'<textarea name="body" maxlength="500" rows="3"></textarea>')}
-    ${formButton(t('Értékelés mentése','Sačuvaj ocenu'))}</form>`,i)
+  ensure(b&&b.client===uid&&b.status==='done'&&!db.reviews.some(r=>r.booking===b.id))
+  const x=find(b.listing)
+  openPanel('reviewform',t('Pontozás','Oceni'),`<form class="stack" id="review">
+    <div class="ratingWho"><span>${photoMarkup(x)}</span><div><h3>${txt(nameFor(b.provider))}</h3><p>${txt(title(x))}</p><small>${when(b.at)}</small></div></div>
+    ${ratingStars(t('Mennyire voltál elégedett?','Koliko si zadovoljan uslugom?'),true)}
+    ${formButton(t('Pontszám mentése','Sačuvaj ocenu'))}
+    ${ratingPreview?demoHint():''}</form>`,i)
 }
+function sampleRating(){
+  ensure(isolated&&memoryOnly&&ratingPreview)
+  const x=find('s0')
+  db.bookings.unshift({id:'finishedSample',listing:x.id,client:uid,provider:x.owner,at:slot(-1,'16:30'),price:x.price,minutes:x.minutes,status:'done',created:Date.now()-2*86400000})
+  go('bookings');bookingTab='manage';bookFilter='history';render();showReview('finishedSample')
+}
+const feedbackTitle=()=>t('Visszajelzés az appról','Utisci o aplikaciji')
+const feedbackKinds=()=>[['idea',t('Ötlet','Predlog')],['bug',t('Hiba','Greška')],['other',t('Egyéb','Ostalo')]]
+function feedbackText(a){
+  return ['voj.work · '+feedbackKinds().find(([k])=>k===a.category)?.[1],a.score?a.score+'/5':'',a.note].filter(Boolean).join('\n')
+}
+function feedbackForm(){
+  const a=user.appFeedback||{}
+  openPanel('feedback',feedbackTitle(),`<form id="feedback" class="stack">
+    ${ratingStars(t('Milyen volt használni?','Kako ti se dopada aplikacija?'),false,a.score)}
+    <div class="preference">${feedbackKinds().map(([k,v])=>`<label><input type="radio" name="category" value="${k}" ${(a.category||'idea')===k?'checked':''}><span>${v}</span></label>`).join('')}</div>
+    ${field(t('Min változtatnál?','Šta bi promenio/la?'),`<textarea name="note" maxlength="800" rows="4" placeholder="${t('Pl. Jó lenne a szombati időpontokra szűrni.','Npr. Filter za termine subotom.')}">${txt(a.note)}</textarea>`)}
+    <small class="privacyLine">${icon('Lock',16)}${t('Csak nálad marad, amíg meg nem osztod.','Ostaje kod tebe dok ne podeliš.')}</small>
+    ${formButton(t('Mentés és előnézet','Sačuvaj i pregledaj'),'Check')}
+    ${a.stamp?button('deleteFeedback',t('Mentett visszajelzés törlése','Obriši sačuvane utiske'),'Trash2','link danger'):''}
+    </form>`)
+}
+function feedbackPreview(){
+  const a=user.appFeedback
+  openPanel('feedbackView',t('Visszajelzésed','Tvoji utisci'),`<div class="stack"><div class="feedbackText">${txt(feedbackText(a))}</div>
+    <small>${memoryOnly?t('Ideiglenes minta. Bezárás előtt másold ki.','Privremeni primer. Kopiraj pre zatvaranja.'):t('Ezen az eszközön mentve. A fejlesztőnek te tudod továbbítani.','Sačuvano na uređaju. Možeš proslediti razvojnom timu.')}</small>
+    ${navigator.share?button('shareFeedback',t('Megosztás…','Podeli…'),'Share2','btn primary'):''}
+    ${button('copyFeedback',t('Szöveg másolása','Kopiraj tekst'),'Copy',navigator.share?'btn':'btn primary')}
+    ${smallGo('feedback',t('Szerkesztés','Izmeni'))}</div>`)
+}
+
+
+
+
+
+
+
 function relation(x){
   if(own(x))return ['own',x.kind==='request'?t('Saját kérésem','Moj zahtev'):t('Saját hirdetés','Moj oglas'),'Store']
   const o=db.offers.find(o=>o.by===uid&&o.listing===x.id&&['open','accepted'].includes(o.status))
@@ -2650,7 +3051,7 @@ function roleTabs(){
   if(filters.mine==='all'&&!db.listings.some(x=>openItem(x)&&inZone(x,filters.zone)&&(page==='favorites'?isFav(x):x.kind===(page==='home'?'service':'request'))&&['own','sent'].includes(relation(x)?.[0])))return ''
   return `<div class="roleTabs">${selectBar([['all',t('Összes','Sve')],['own',t('Saját','Moje')],['sent',t('Jelentkezéseim','Moje prijave')]],filters.mine,'scopeMine')}</div>`
 }
-const roleName=b=>b.provider===uid?(find(b.listing).kind==='request'?t('Megbízóm','Naručilac'):t('Vendégem','Moj klijent')):(find(b.listing).kind==='request'?t('Segítőm','Izvođač'):t('Én foglaltam','Moj termin'))
+const roleName=b=>training(find(b.listing))?(b.provider===uid?t('Tanulóm','Učenik'):t('Mesterem','Majstor')):b.provider===uid?(find(b.listing).kind==='request'?t('Megbízóm','Naručilac'):t('Vendégem','Moj klijent')):(find(b.listing).kind==='request'?t('Segítőm','Izvođač'):t('Én foglaltam','Moj termin'))
 function guestEntry(p,withDate){
   return `<button class="guestEntry ${own(find(p.listing))?'incoming':'outgoing'}" data-action="bookingInfo" data-id="${p.id}">
     <span class="clockCol"><b>${p.at.slice(11)}</b>${p.minutes?`<small>${addTime(p.at,p.minutes).slice(11)}</small>`:''}</span>
@@ -2664,10 +3065,13 @@ function chatStatus(m,day,time){
     approved:t('Elfogadás ideje','Vreme prihvatanja'),declined:t('Elutasítás ideje','Vreme odbijanja'),
     withdrawn:t('Visszavonás ideje','Vreme povlačenja'),canceled:t('Lemondás ideje','Vreme otkazivanja')
   })[m.kind]||t('Értesítés ideje','Vreme obaveštenja')
+  const r=m.ask&&askBy(m.ask),b=r?.booking&&byId(r.booking)
+  const canOpen=b&&active(b)&&b.at===at&&myBooking(b)
   return `<div class="chatStatus ${m.kind}">
     <strong>${icon(m.kind==='approved'?'CircleCheck':'Clock',17)} ${requestLabel(m.kind)}</strong>
     ${at?`<div><span>${t('Időpont','Termin')}</span><b>${dateLabel(at,true)} · ${at.slice(11)}</b></div>`:''}
     <div><span>${action}</span><span>${dateLabel(day)} · ${time}</span></div>
+    ${canOpen?button('bookingInfo',t('Foglalás megnyitása','Otvori rezervaciju'),'CalendarCheck','btn sm openBooking',b.id):''}
   </div>`
 }
 function pendingOffers(){
@@ -2696,7 +3100,7 @@ function bookingRow(b){
     <div class="personTitle"><span class="relation ${own(x)?'sent':'own'}">${roleName(b)}</span><h3>${txt(nameFor(other))}</h3></div><strong>${txt(title(x))}</strong><p class="meta">${townName(x.town)} · ${freeKind(x)?freeLabel():money(b.price)}${b.minutes?' · '+timeLabel(b):''}</p>
     <div class="row wraprow bookingActions">${button('chat',t('Üzenet','Poruka'),'MessageCircle','btn sm',x.id+'|'+other)}
     ${active(b)&&!isFuture?button('done',t('Teljesítve','Završeno'),'Check','btn sm primary',b.id):''}
-    ${client&&b.status==='done'&&!review?button('review',t('Értékelem','Oceni'),'Star','btn sm primary',b.id):''}
+    ${client&&b.status==='done'&&!review?button('review',t('Pontozás','Oceni'),'Star','btn sm primary',b.id):''}
     ${review?'<span class="rating">'+icon('Star',17,'currentColor')+review.score+'/5</span>':''}
     ${active(b)&&client&&x.kind==='service'&&isFuture&&openItem(x)?button('move',t('Átfoglalás','Izmeni termin'),'CalendarClock','btn sm',b.id):''}
     ${!active(b)&&client&&x.kind==='service'&&openItem(x)?button('detail',t('Újrafoglalás','Rezerviši ponovo'),'CalendarPlus','btn sm',x.id):''}
@@ -2750,7 +3154,7 @@ function agendaCalendar(rows,d){
   const weekdays=t(['H','K','Sze','Cs','P','Szo','V'],['Po','Ut','Sr','Če','Pe','Su','Ne'])
   return `<div class="calendar padbox ${monthOpen?'expanded':''}">
     <div class="row split calhead">
-      <button data-action="jumpDay" class="row">${dateText(d,{year:'numeric',month:'long'})}${icon('ChevronDown',17)}</button>
+      ${directDate(d,dateText(d,{year:'numeric',month:'long'}))}
       <div class="row">${ib('monthDelta',t('Előző hónap','Prethodni mesec'),'ChevronLeft','-1')}${ib('monthDelta',t('Következő hónap','Sledeći mesec'),'ChevronRight','1')}</div>
     </div>
     <div class="calgrid weekdays">${weekdays.map(w=>'<small>'+w+'</small>').join('')}</div>
@@ -2789,7 +3193,7 @@ function daily(rows,d){
   const times=today.filter(e=>e.kind!=='task')
   const onlyGuests=visitOnly(times)
   return `<div class="timeline" id="daylist">
-    <div class="row split"><h3>${onlyGuests?t('Vendégeim','Moji klijenti'):t('Programok','Raspored')}</h3>${ib('addEvent',t('Új program','Novi događaj'),'Plus',d,'iconbtn lilac')}</div>
+    <div class="row split"><h3>${onlyGuests?(times.every(p=>training(find(p.listing)))?t('Tanulóim','Moji učenici'):t('Vendégeim','Moji klijenti')):t('Programok','Raspored')}</h3>${ib('addEvent',t('Új program','Novi događaj'),'Plus',d,'iconbtn lilac')}</div>
     ${appointmentRun(times,onlyGuests)||`<button class="openDay" data-action="addEvent" data-id="${d}"><span>${icon('CalendarPlus',22)}</span><strong>${t('Szabad a napod','Dan ti je slobodan')}</strong><span>${t('Program hozzáadása','Dodaj događaj')}</span></button>`}
     <div class="row split todotitle"><div class="row"><h3>${taskTitle()}</h3>${taskMeter(tasks)}</div>${ib('addTask',t('Új teendő','Novi zadatak'),'Plus',d,'iconbtn lilac')}</div>
     ${tasks.map(p=>planRow(p)).join('')}${quickTask(d)}
@@ -2814,7 +3218,7 @@ function schedule(rows,d){
       ${todo.length?rowAction('backlog','ListChecks',t('Elmaradt és dátum nélküli','Zakasneli i bez datuma')+' · '+todo.length):''}
     </aside>
     <section class="padbox daypanel">
-      <div class="row split dayheader">${prev}<h2>${whenLabel}</h2>${next}</div>
+      <div class="row split dayheader">${prev}<h2>${directDate(d,whenLabel)}</h2>${next}</div>
       <div class="row split daytools">
         ${button('todayPlan',t('Ma','Danas'),'','btn sm')}
         ${selectBar([['day',t('Nap','Dan')],['week',t('Hét','Sedmica')]],viewMode,'changeView')}
@@ -2841,7 +3245,7 @@ const requestLabel=status=>({
   closed:t('Az ajánlat megváltozott','Ponuda je promenjena'),clash:t('Időpontütközés','Preklapanje termina'),
   canceled:t('Lemondva','Otkazano'),done:t('Teljesítve','Završeno')
 })[status]
-const requestSubject=r=>r.prev?t('Átfoglalási kérés','Promena termina'):t('Időpontkérés','Zahtev za termin')
+const requestSubject=r=>r.prev?t('Átfoglalási kérés','Promena termina'):training(find(r.listing))?t('Jelentkezés betanításra','Prijava za obuku'):r.proposal?t('Időpontjavaslat','Predlog termina'):t('Időpontkérés','Zahtev za termin')
 function requestCardMini(r,inChat=false){
   const x=find(r.listing),provider=r.provider===uid,other=provider?r.client:r.provider
   const b=byId(r.booking)
@@ -2864,21 +3268,21 @@ function requestCardMini(r,inChat=false){
   </article>`
 }
 function bookingLists(){
-  const scope=[['all',t('Aktív','Aktivno')],['send',t('Én jelentkeztem','Moje prijave')],['clients',t('Nálam jelentkeztek','Primljene prijave')],['history',t('Előzmények','Istorija')],['waiting',t('Várólista','Lista čekanja')]]
+  const scope=[['all',t('Aktív','Aktivno')],['send',t('Kimenő','Poslato')],['clients',t('Bejövő','Primljeno')],['history',t('Előzmények','Istorija')]]
   const myReq=db.asks.filter(myBooking).filter(r=>bookFilter==='history'?!isOpen(r)&&r.status!=='approved':isOpen(r)&&(bookFilter==='all'||(bookFilter==='clients'?r.provider===uid:r.client===uid)))
   const requests=pendingOffers()+myReq.map(r=>requestCardMini(r)).join('')
   const bookings=db.bookings.filter(myBooking).filter(b=>bookFilter==='history'?!active(b):active(b)&&(bookFilter==='all'||(bookFilter==='clients'?own(find(b.listing)):!own(find(b.listing))))).sort((a,b)=>a.at.localeCompare(b.at))
   if(bookFilter==='history')bookings.reverse()
-  const waiting=db.waiting.filter(w=>w.uid===uid).map(w=>find(w.listing)).filter(x=>x&&openItem(x))
-  const list=bookFilter==='waiting'?`<div class="narrow">${waiting.map(waitButton).join('')}</div>`:`<div class="narrow">${requests}${bookings.map(bookingRow).join('')}</div>`
-  return `<div class="bookList">${tabs(scope,bookFilter,'filterBookings')}${list}${(bookFilter==='waiting'?waiting.length:requests.length+bookings.length)?'':empty('CalendarDays',t('Itt még nincs időpont','Nema termina'),'','home',t('Szolgáltatások','Usluge'))}</div>`
+  const list=`<div class="narrow">${requests}${bookings.map(bookingRow).join('')}</div>`
+
+  return `<div class="bookList">${tabs(scope,bookFilter,'filterBookings')}${list}${(requests.length+bookings.length)?'':empty('CalendarDays',t('Itt még nincs időpont','Nema termina'),'','home',t('Szolgáltatások','Usluge'))}</div>`
 }
 function bookingsPage(){
   const d=chosenDay(),rows=dayEntries()
   const sent=openAsks().length-inbound().length,received=inbound().length
-  const sections=[['upcoming',t('Naptár','Kalendar'),'CalendarDays'],['tasks',taskTitle(),'ListChecks'],['manage',t('Foglalások','Termini'),'CalendarCheck']]
+  const sections=[['upcoming',t('Naptár','Kalendar'),'CalendarDays'],['tasks',taskTitle(),'ListChecks'],['manage',t('Lista','Lista'),'CalendarCheck']]
   return `<div class="planner">
-    <div class="pagehead"><h1>${t('Tervező','Planer')}</h1><div class="row">${ib('finder',t('Keresés a tervezőben','Pretraži planer'),'Search')}${button('addPlan',t('Új','Dodaj'),'Plus','btn primary')}</div></div>
+    <div class="pagehead"><h1>${t('Foglalások','Termini')}</h1><div class="row">${ib('finder',bookingSearch(),'Search')}${button('addPlan',t('Új','Dodaj'),'Plus','btn primary')}</div></div>
     <div class="sectbar">${selectBar(sections,bookingTab,'section')}</div>
     ${received||sent?`<button class="requestBar" data-action="openAsks"><span class="square">${icon('Inbox')}</span><strong class="grow">${[received?t('Beérkezett kérések','Primljeni zahtevi')+' · '+received:'',sent?t('Válaszra vár','Čeka odgovor')+' · '+sent:''].filter(Boolean).join('   /   ')}</strong>${icon('ChevronRight')}</button>`:''}
     ${bookingTab!=='tasks'?waitOverview():''}
@@ -2893,9 +3297,9 @@ function requestSuccess(r){
   const x=find(r.listing)
   openPanel('success',t('Kérés elküldve','Zahtev je poslat'),`<div class="successbox stack"><span>${icon('CalendarClock',38)}</span>
     <h2>${txt(title(x))}</h2><strong>${dateLabel(r.at,true)} · ${r.at.slice(11)}</strong>
-    <p>${r.prev?t('Az eredeti időpont a jóváhagyásig megmarad.','Prethodni termin važi do odobrenja.'):t('A szolgáltató válaszára vár.','Čeka odgovor pružaoca usluge.')}</p>
+    <p>${r.prev?t('Az eredeti időpont a jóváhagyásig megmarad.','Prethodni termin važi do odobrenja.'):t('Válaszra vársz','Čekaš odgovor')+' · '+txt(nameFor(r.provider))}</p>
     ${button('chat',t('Beszélgetés','Razgovor'),'MessageCircle','btn primary',x.id+'|'+r.provider)}
-    ${button('demoView',t('Próba szolgáltatóként','Probaj kao pružalac'),'UsersRound','btn',r.id)}
+    ${button('demoView',training(x)?t('Próba mesterként','Probaj kao majstor'):t('Próba szolgáltatóként','Probaj kao pružalac'),'UsersRound','btn',r.id)}
   </div>`,r.id)
 }
 function plannerMatches(q){
@@ -2953,7 +3357,7 @@ function updatePlanFields(){
 }
 function jumpForm(p){
   const d=p?p.day||datePlus(0):chosenDay()
-  openPanel('jump',p?t('Átütemezés','Promeni datum'):t('Ugrás dátumra','Izaberi datum'),`<form class="stack" id="jumpForm">
+  openPanel('jump',t('Átütemezés','Promeni datum'),`<form class="stack" id="jumpForm">
     ${p?'<strong>'+txt(p.title)+'</strong>':''}
     ${field(t('Dátum','Datum'),input('day',d,'type="date" min="1900-01-01" max="9998-12-31" required'))}
     <div class="row wraprow">${[0,1,7].map((n,j)=>button('datePreset',[t('Ma','Danas'),t('Holnap','Sutra'),t('Jövő hét','Sledeća sedmica')][j],'','btn sm',datePlus(n))).join('')}</div>
@@ -2998,6 +3402,7 @@ function calendarFile(b){
 
 // Conversation history. Keep unfinished text in this tab only.
 const drafts=new Map()
+const greetings=new Map()
 const draftKey=k=>uid+':'+k
 const threadRows=k=>db.messages.filter(m=>threadKey(m)===k&&(m.from===uid||m.to===uid))
 const msgSummary=m=>m.ask?(m.kind==='pending'?requestSubject(askBy(m.ask)):requestLabel(m.kind))+' · '+when(askBy(m.ask).at):m.kind==='canceled'?requestLabel(m.kind)+' · '+when(m.at):m.body
@@ -3033,13 +3438,18 @@ function conversation(k){
   const rows=threadRows(k),[listing,other]=k.split('|')
   const seen=db.people[other]?.seen?.[listing+'|'+uid]||0
   let date=''
+  const outcomes=new Set(rows.filter(m=>m.ask&&m.kind!=='pending').map(m=>m.ask))
   return rows.map(m=>{
+    if(m.kind==='pending'&&outcomes.has(m.ask)&&!m.body)return ''
     const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Belgrade'}).format(new Date(m.stamp))
     const time=new Date(m.stamp).toLocaleTimeString(locale(),{timeZone:'Europe/Belgrade',hour:'2-digit',minute:'2-digit'})
     const me=m.from===uid
     const line=date===day?'':`<div class="datebreak">${dateLabel(day)}</div>`
     date=day
-    if(m.kind==='pending')return line+requestCardMini(askBy(m.ask),true)
+    if(m.kind==='pending'){
+      if(outcomes.has(m.ask))return line+`<div class="bubble ${me?'out':''}"><span>${txt(m.body)}</span><small>${time}</small></div>`
+      return line+requestCardMini(askBy(m.ask),true)
+    }
     if(m.kind)return line+chatStatus(m,day,time)
     return line+`<div class="bubble ${me?'out':''}"><span>${txt(m.body)}</span><small>${time} ${me?`<span title="${seen>=m.stamp?t('Látta','Pročitano'):t('Elküldve','Poslato')}">${icon(seen>=m.stamp?'CheckCheck':'Check',15)}</span>`:''}</small></div>`
   }).join('')||`<div class="softEmpty">${icon('MessageCircle',24)} ${t('Írj egy üzenetet','Pošalji poruku')}</div>`
@@ -3062,14 +3472,14 @@ function chat(k){
   const x=find(listing)
   const blocked=user.blocked.includes(other)
   const pinned=user.pins.includes(k)
-  const chips=own(x)?[t('Megfelel ez az időpont?','Da li ti termin odgovara?'),t('Rendben, várlak!','U redu, čekam te!'),t('Köszönöm!','Hvala!')]:
+  const chips=training(x)?(own(x)?[t('Mikor tudnál kezdeni?','Kada možeš da počneš?'),t('Megbeszéltük!','Dogovoreno!')]:[t('Mikor kezdhetek?','Kada mogu da počnem?'),t('Mit vigyek magammal?','Šta da ponesem?')]):own(x)?[t('Megfelel ez az időpont?','Da li ti termin odgovara?'),t('Rendben, várlak!','U redu, čekam te!'),t('Köszönöm!','Hvala!')]:
     [t('Mikor van szabad időpontod?','Kada imaš slobodan termin?'),t('Mennyibe kerül?','Koliko košta?'),t('Köszönöm!','Hvala!')]
   openPanel('chat',`<span class="face">${initial(nameFor(other))}</span> ${txt(nameFor(other))}`,`<div class="chatwrap">
     <div class="row anchor"><button class="row grow" data-action="detail" data-id="${listing}"><span class="tinyphoto">${photoMarkup(x)}</span><span class="grow">${txt(title(x))}<small>${townName(x.town)} · ${listingCost(x)}</small></span></button>
     ${ib('pin',pinned?t('Rögzítés feloldása','Otkači'):t('Rögzítés','Zakači'),'Pin',k,'iconbtn '+(pinned?'purple':''),pinned?'currentColor':'none')}
     ${ib('chatOptions',t('Továbbiak','Više'),'MoreHorizontal',k)}</div>
     <div class="conversation" role="log" aria-live="polite">${conversation(k)}</div>
-    ${blocked?button('toggleBlock',t('Tiltás feloldása','Odblokiraj'),'Undo2','btn',k):`<div class="quickReplies">${chips.map(v=>button('quickReply',v,'','chip',v)).join('')}</div>
+    ${blocked?button('toggleBlock',t('Tiltás feloldása','Odblokiraj'),'Undo2','btn',k):`<div class="quickReplies">${chatAppointment(x,other,blocked)}${chips.map(v=>button('quickReply',v,'','chip',v)).join('')}</div>
     <form id="chat" class="row"><textarea name="body" rows="1" maxlength="1200" required autocomplete="off" placeholder="${t('Üzenet írása…','Napiši poruku…')}" aria-label="${t('Üzenet','Poruka')}">${txt(drafts.get(draftKey(k)))}</textarea>
       <button class="btn primary" aria-label="${t('Küldés','Pošalji')}">${icon('Send',20)}</button></form>`}
     </div>`,k)
@@ -3220,7 +3630,7 @@ async function extras(name,i,el){
     case 'monthDelta':plannerDay(addMonth(chosenDay(),+i));break
     case 'shiftDay':plannerDay(datePlus(+i*(viewMode==='day'?1:7),chosenDay()));break
     case 'todayPlan':plannerDay(datePlus(0));break
-    case 'jumpDay':jumpForm();break
+
     case 'datePreset':$('#jumpForm [name=day]').value=i;await extraSubmit($('#jumpForm'),{day:i});break
     case 'pickDay':monthOpen=false;plannerDay(i);break
     case 'weekDay':plannerDay(i,true);break
@@ -3233,7 +3643,7 @@ async function extras(name,i,el){
       break
     }
     case 'finder':
-      openPanel('finder',t('Keresés a tervezőben','Pretraga planera'),lookup('plannerQuery','',t('Cím, név, hely vagy jegyzet','Naslov, ime, mesto ili beleška'))+'<div id="matches">'+plannerMatches('')+'</div>')
+      openPanel('finder',bookingSearch(),lookup('plannerQuery','',t('Cím, név, hely vagy jegyzet','Naslov, ime, mesto ili beleška'))+'<div id="matches">'+plannerMatches('')+'</div>')
       $('#plannerQuery').focus();break
     case 'addEvent':case 'addTask':planEditor(name==='addTask'?'task':'event',null,i);break
     case 'addStep':
@@ -3359,13 +3769,34 @@ function finish(message){
 async function action(name,i,element){
   const x=find(i)
   switch(name){
-    case 'exit':if(panel==='welcome')await startWay('skip');else closePanel();break
+    case 'discuss':{
+      const ad=find(i.split('|')[0])
+      const thread=draftKey(i)
+      if(!drafts.get(thread)&&!threadRows(i).length){
+        const hello=training(ad)?t('Szia! Érdekel a betanítás. Mikor tudnék csatlakozni?','Zdravo! Zanima me obuka. Kada mogu da se priključim?'):t('Szia! Mikor lenne jó neked?','Zdravo! Kada ti odgovara?')
+        drafts.set(thread,hello);greetings.set(thread,hello)
+      }
+      return action('chat',i)
+    }
+    case 'propose':
+      ensure(x&&!own(x)&&openItem(x)&&flexible(x))
+      openPanel('proposeTime',t('Időpontjavaslat','Predlog termina'),proposalForm(x),x.id);break
+    case 'exit':if(panel==='intro'){introDone();break}if(panel==='welcome')await startWay('skip');else closePanel();break
     case 'home':case 'bookings':case 'messages':case 'favorites':case 'dashboard':case 'requests':go(name);break
     case 'language':openPanel('language','Magyar / Srpski',rowAction('lang','Languages','Magyar','','hu')+rowAction('lang','Languages','Srpski','','sr'));break
     case 'lang':language=i;pref('lang',i);finish();break
     case 'account':showAccount();break
+    case 'feedback':feedbackForm();break
+    case 'copyFeedback':case 'shareFeedback':await shareText(feedbackText(user.appFeedback),name==='shareFeedback');break
+    case 'deleteFeedback':openPanel('confirm',t('Törlöd a mentett visszajelzést?','Obrisati sačuvane utiske?'),`<div class="dual">${button('feedback',t('Mégse','Otkaži'))}${button('deleteNote',t('Törlés','Obriši'),'Trash2','btn danger')}</div>`);break
+    case 'deleteNote':await sync({type:'dropFeedback'});showAccount();break
+    case 'testRatings':location.assign('./?minta=pontozas');break
     case 'watch':showWatch();break
     case 'settings':showSettings();break
+    case 'tourNext':tourStep<2?intro(tourStep+1):introDone();break
+    case 'tourBack':if(tourStep>0)intro(tourStep-1);break
+    case 'tourLang':language=t('sr','hu');pref('lang',language);render();intro(tourStep);break
+    case 'tourSkip':introDone();break
     case 'about':showAbout();break
 
 
@@ -3431,18 +3862,20 @@ async function action(name,i,element){
     case 'edit':hand(x)?neighborForm(x):editor(x.kind,x);break
     case 'upload':$('#fileInput').click();break
     case 'removePhoto':photoList.splice(+i,1);drawPhotos();scheduleWork();break
-    case 'addSlot':{
-      const form=$('#editor').elements
-      const at=form.slotday.value+'T'+form.time.value
-      ensure(validDate(at)&&at>now(),'expired')
-      const slotsToAdd=Array.from({length:form.repeat.checked?4:1},(_,n)=>datePlus(7*n,form.slotday.value)+'T'+form.time.value)
-      const next=[...new Set([...draftSlots,...slotsToAdd])].sort()
-      ensure(next.length<=90,'slots')
-      ensure(next.length>draftSlots.length,'collision')
-      draftSlots=next
-      drawSlots();scheduleWork()
-      break
-    }
+    case 'startAdding':drawSlots(true);break
+    case 'stopAdding':drawSlots();break
+    case 'addSlot':addDate();break
+
+
+
+
+
+
+
+
+
+
+
     case 'removeSlot':draftSlots=draftSlots.filter(v=>v!==i);drawSlots();scheduleWork();break
     case 'toggle':await sync({type:'toggle',listing:i});finish();break
     case 'remove':confirmAction('close',i,t('Hirdetés törlése?','Ukloniti oglas?'),t('A hirdetést és képeit levesszük. A meglévő foglalásokat a Foglalások menüben kezelheted.','Uklanjamo oglas i slike. Postojeće termine možeš urediti u rezervacijama.'),t('Törlés','Ukloni'));break
@@ -3463,6 +3896,7 @@ async function action(name,i,element){
         await sync({type:what,booking:i})
         calendarDay=''
         finish(what==='cancel'?t('Foglalás lemondva','Rezervacija je otkazana'):t('Teljesítve','Završeno'))
+        if(what==='done'&&byId(i)?.client===uid)showReview(i)
       }
       break
     }
@@ -3535,9 +3969,9 @@ async function submit(form){
       const kind=form.dataset.kind
       const service=kind==='service'
       const payload={type:'publish',listing:key,kind,cat:+a.cat,zone:+a.zone,town:+a.town,title:a.title,desc:a.desc,phone:a.phone,price:+a.price,name:a.name,photos:photoList}
-      payload.localKind=form.dataset.mode;payload.need=form.dataset.need
+      payload.localKind=form.dataset.mode;payload.need=form.dataset.need;payload.practice=a.practice
       payload.free=!!a.free
-      if(service)Object.assign(payload,{capacity:+a.capacity,minutes:+a.minutes,slots:draftSlots})
+      if(service)Object.assign(payload,{scheduleMode:a.scheduleMode,capacity:a.scheduleMode==='flex'?1:+a.capacity,minutes:+a.minutes,slots:selectedSlots(a)})
       else payload.deadline=a.deadline
       const updated=!!key
       const saving=workDraft
@@ -3552,9 +3986,12 @@ async function submit(form){
     }
     case 'book':{
       const moving=form.dataset.booking
-      const booking=await sync({type:moving?'move':'booking',listing:key,booking:moving,at:a.at,note:a.note})
+      const booking=await sync({type:moving?'move':'booking',listing:key,booking:moving,at:a.at||a.day+'T'+a.time,note:a.note,proposal:form.dataset.proposal==='yes'})
+      const thread=draftKey(key+'|'+askBy(booking).provider)
+      if(greetings.has(thread)&&greetings.get(thread)===drafts.get(thread))drafts.delete(thread)
+      greetings.delete(thread)
       go('bookings')
-      plannerDay(a.at.slice(0,10),true)
+      plannerDay(askBy(booking).at.slice(0,10),true)
       requestSuccess(askBy(booking))
 
       break
@@ -3567,6 +4004,7 @@ async function submit(form){
       const [listing,to]=key.split('|')
       await sync({type:'message',listing,to,body:a.body})
       drafts.delete(draftKey(listing+'|'+to))
+      greetings.delete(draftKey(listing+'|'+to))
       if(panel==='chat'&&key===listing+'|'+to){
         $('#chat textarea').value=''
         composeState()
@@ -3578,9 +4016,15 @@ async function submit(form){
       break
     }
     case 'review':
-      await sync({type:'review',booking:key,score:+a.score,value:+a.value,body:a.body})
-      finish(t('Köszönjük az értékelést!','Hvala na oceni!'))
+      await sync({type:'review',booking:key,score:+a.score})
+      finish(t('Köszönjük!','Hvala!')+' · '+a.score+'/5')
       break
+    case 'feedback':
+      await sync({type:'appFeedback',category:a.category,score:+a.score,note:a.note})
+      feedbackPreview()
+      break
+
+
     default:return extraSubmit(form,a)
   }
 }
@@ -3601,6 +4045,8 @@ document.addEventListener('submit',e=>{e.preventDefault();perform(()=>submit(e.t
 document.addEventListener('input',e=>{if(e.target.name==='q')refreshSearch()})
 document.addEventListener('change',e=>{
   const el=e.target
+  if(el.matches('.directDate input')&&validDate(el.value+'T12:00')){monthOpen=false;plannerDay(el.value,true)}
+  if(el.name==='scheduleMode')$('#fixedFields').hidden=el.value!=='fixed'
   if(el.name==='sort'){filters.sort=el.value;refreshResults()}
   if(el.name==='area'&&el.closest('#search'))refreshSearch()
   if(el.id==='fileInput'){
@@ -3730,6 +4176,10 @@ function connectOffer(state,listing,old,a){
   ensure(['','help','workshop'].includes(mode))
   if(mode)listing.localKind=mode
   if(mode==='help')listing.price=0
+  if(mode==='workshop'){
+    listing.practice=clean(a.practice||'',320)
+    listing.keywords='betanítás tanuló szakma mester obuka zanat'
+  }
     if(mode==='workshop'&&a.free){listing.free=true;listing.price=0}
   const requested=old?.need||a.need
   const link=requested?state.needs.find(g=>g.id===requested):needAt(state,listing.town,listing.title)
@@ -3765,6 +4215,39 @@ function exampleNeeds(){
 // Region is selected in the same sheet as the first action; pre-existing profiles
 // can replay the introduction without resetting their listings or planner.
 let welcomeZone=0,coachSearch=false
+let tourStep=0,tourOrigin=null
+function introDone(){
+  pref('intro40','yes')
+  startCard()
+}
+function intro(index=0){
+  tourStep=index
+  const slides=[
+    [t('Kit keresel a közelben?','Koga tražiš u svom kraju?'),t('Keress szakembert, edzőt vagy tanárt a saját községedben.','Nađi majstora, trenera ili nastavnika u svojoj opštini.'),'town','Search',t('Fodrász','Frizer'),zoneName(homeZone)],
+    [t('Egy időpont. Két igen.','Jedan termin. Dva pristanka.'),t('Kérj időpontot, vagy hirdess szabad helyet. Elfogadás után mindketten látjátok a naptárban.','Zatraži termin ili ponudi slobodno mesto. Posle potvrde oboje ga vidite u kalendaru.'),'wait','CalendarCheck',t('Holnap · 16:30','Sutra · 16:30'),t('Elfogadva','Potvrđeno')],
+    [t('Ma te segítesz. Holnap neked segítenek.','Danas pomažeš ti. Sutra neko tebi.'),t('Kérj egy szívességet, vagy tanulj szakmát egy helyi mester mellett.','Zamoli za pomoć ili nauči zanat uz lokalnog majstora.'),'plant','HandHeart',t('Hazavinnéd a bevásárlást?','Pomoć oko kupovine?'),t('Segítek','Pomažem')]
+  ]
+  const [heading,body,art,ic,what,where]=slides[index]
+  const sample=`<div aria-hidden="true" class="tourTicket">${icon(ic,22)}<strong>${what}</strong><span>${index===1?'<em>'+icon('Send',15)+t('Elküldve','Poslato')+'</em>':''}<b>${icon(index===0?'MapPin':'Check',15)}${txt(where)}</b></span></div>`
+  openPanel('intro',`<span class="welcomeBrand">${swallow}voj.work</span>`,`<div class="tourFrame scene${index}">
+    <div class="tourProgress" aria-hidden="true">${slides.map((_,i)=>'<i class="'+(i<=index?'lit':'')+'"></i>').join('')}</div>
+    <div class="tourVista" aria-hidden="true">${leadArt(null,art)}<div class="tourBird">${swallow}</div>${sample}</div>
+    <div class="tourCaption" aria-live="polite"><h2>${heading}</h2><p>${body}</p></div>
+    <div class="tourFoot">${index?ib('tourBack',t('Vissza','Nazad'),'ChevronLeft'):''}${button('tourNext',(index===2?t('Kezdjük','Počnimo'):t('Tovább','Dalje'))+icon('MoveRight',20),'','btn primary')}</div>
+  </div>`)
+  const head=$('.intro .dialoghead')
+  head.querySelector('.close').outerHTML=`<div class="row">${button('tourLang',t('SR','HU'),'Languages','link tourLanguage')}${button('tourSkip',t('Kihagyom','Preskoči'),'','link skip')}</div>`
+  head.querySelector('h2').setAttribute('aria-label','voj.work · '+(index+1)+'/3 · '+heading)
+}
+document.addEventListener('touchstart',e=>{
+  tourOrigin=panel==='intro'&&e.touches.length===1&&e.target.closest('.tourVista,.tourCaption')?e.touches[0]:null
+},{passive:true})
+document.addEventListener('touchend',e=>{
+  if(panel!=='intro'||!tourOrigin||!e.changedTouches.length)return
+  const dx=e.changedTouches[0].clientX-tourOrigin.clientX,dy=e.changedTouches[0].clientY-tourOrigin.clientY
+  tourOrigin=null
+  if(Math.abs(dx)>55&&Math.abs(dx)>2*Math.abs(dy))perform(()=>action(dx>0?'tourBack':'tourNext'))
+},{passive:true})
 function startCard(z=homeZone){
   welcomeZone=z
   openPanel('welcome',`<span class="welcomeBrand">${swallow}voj.work</span>`,`
@@ -3844,7 +4327,7 @@ async function communityAction(action,item){
     }
     case 'inviteGroup':await groupShare(getNeed(item));break
     case 'acceptInvite':ensure(panel==='groupInvite');await interestAction({value:true,topic:key,town:extra.town,goal:extra.goal});break
-    case 'welcomeReplay': startCard();break
+    case 'welcomeReplay': intro(0);break
     case 'welcomePick': welcomePick();break
     case 'startBack': startCard(welcomeZone);break
     case 'welcomeLang': language=t('sr','hu');pref('lang',language);render();startCard(welcomeZone);break
@@ -3989,7 +4472,7 @@ async function openListing(kind,setup={},decision=''){
   const g=getNeed(opts.need)
   const mode=opts.mode||''
   const town=g?.town??opts.town??areaTown()
-  const seed={town,need:g?.id||'',mode,cat:g?.cat||(mode==='help'?11:mode==='workshop'?3:filters.cat||''),title:g?topicLabel(g):'',slots:[],photos:[],capacity:g?.goal||(mode==='workshop'?4:1),...old}
+  const seed={town,need:g?.id||'',mode,cat:g?.cat||(mode==='help'?11:mode==='workshop'?4:filters.cat||''),title:g?topicLabel(g):'',slots:[],photos:[],capacity:g?.goal||1,...old}
   if(!g)seed.need=''
   editor(kind,null,seed)
 }
@@ -3999,7 +4482,7 @@ function storeWork(){
   const w=workDraft
   if(!w||!w.dirty||w.sending||!f?.elements||!f.isConnected)return
   const entries=Object.fromEntries(new FormData(f))
-  const data={...entries,step:w.step,zone:+entries.zone,town:+entries.town,cat:+entries.cat,mode:w.mode,need:w.need,photos:[...photoList],slots:[...draftSlots],repeat:!!f.elements.repeat?.checked}
+  const data={...entries,adding:!!f.querySelector('.slotInputs:not([hidden])'),step:w.step,zone:+entries.zone,town:+entries.town,cat:+entries.cat,mode:w.mode,need:w.need,photos:[...photoList],slots:[...draftSlots],repeat:!!f.elements.repeat?.checked}
   w.dirty=false
   draftIO(w.key,'put',data).catch(()=>{w.dirty=true;problem(new Error('quota'))})
 }
@@ -4019,21 +4502,22 @@ function setupSteps(kind,x,seed){
   if(!f?.elements)return
   workDraft=x?null:{key:draftKeyFor(kind),dirty:false,mode:seed?.mode||'',need:seed?.need||'',step:0}
   if(seed){
-    for(const name of ['title','desc','capacity','phone','price','name','minutes','deadline','time','slotday']){
+    for(const name of ['title','desc','practice','capacity','phone','price','name','minutes','deadline','time','slotday']){
       if(f.elements[name]&&seed[name]!==undefined)f.elements[name].value=String(seed[name])
     }
     if(seed.repeat&&f.elements.repeat)f.elements.repeat.checked=true
   }
   if(f.elements.time){
-    const details=f.querySelector('.chooseDates')
-    if(details&&draftSlots.length)details.open=true
+    drawSlots(!!seed?.adding)
+
     if(seed?.slotday<datePlus(0))f.elements.slotday.value=datePlus(1)
   }
   f.dataset.mode=x?.localKind||seed?.mode||''
   f.dataset.need=x?.need||seed?.need||''
   if(f.dataset.mode==='workshop'){
-    f.elements.title.placeholder=t('Pl. Madárodú készítése','Npr. Pravljenje kućice za ptice')
-    f.elements.desc.placeholder=t('Mit tanulhatnak tőled? Mit hozzanak magukkal?','Šta će naučiti? Šta treba poneti?')
+    f.elements.title.placeholder=t('Pl. Asztalos mellé keresek tanulót','Npr. Stolar traži učenika')
+    f.elements.desc.placeholder=t('Pl. Megtanítalak pontosan mérni és polcot összerakni.','Npr. Naučiću te da precizno meriš i sklapaš police.')
+
     const priceMode=()=>{f.elements.price.closest('.field').hidden=f.elements.free.checked}
     f.elements.free.addEventListener('change',priceMode);priceMode()
   }
@@ -4068,8 +4552,8 @@ function reflectDemand(){
 }
 function currentData(form){
   const data=Object.fromEntries(new FormData(form))
-  return {...data,free:!!data.free,price:+data.price,minutes:+data.minutes,capacity:+data.capacity,town:+data.town,zone:+data.zone,
-    cat:+data.cat,kind:form.dataset.kind,localKind:form.dataset.mode,need:form.dataset.need,photos:photoList,slots:draftSlots}
+  return {...data,free:!!data.free,price:+data.price,minutes:+data.minutes,capacity:data.scheduleMode==='flex'?1:+data.capacity,town:+data.town,zone:+data.zone,
+    cat:+data.cat,kind:form.dataset.kind,localKind:form.dataset.mode,need:form.dataset.need,photos:photoList,slots:selectedSlots(data)}
 }
 function showStep(step){
   const f=$('#editor')
@@ -4094,8 +4578,8 @@ function showStep(step){
       <h2>${txt(x.title)}</h2>${kindBadge(x)}
       <p class="meta">${txt(x.name)}${x.phone?' · '+txt(x.phone):''}</p>
       <h3>${listingCost(x)}${x.minutes?' / '+timeLabel(x):''}</h3>
-      <p class="description">${txt(x.desc)}</p>
-      <div class="timePreview">${service?(x.capacity>1?'<strong>'+x.capacity+t(' férőhely',' mesta')+'</strong>':'')+(draftSlots.length?draftSlots.map(d=>`<span>${icon('Calendar',16)} ${when(d)}</span>`).join(''):t('Időpont üzenetben','Termin po dogovoru')):dateLabel(x.deadline,true)}</div>
+      ${training(x)?tradeTasks(x):'<p class="description">'+txt(x.desc)+'</p>'}
+      <div class="timePreview">${service?(x.capacity>1?'<strong>'+x.capacity+t(' férőhely',' mesta')+'</strong>':'')+(x.slots.length?x.slots.map(d=>`<span>${icon('Calendar',16)} ${when(d)}</span>`).join(''):icon('MessageCircle',16)+' '+t('Időpont','Termin')+' · '+byAgreement()):dateLabel(x.deadline,true)}</div>
       ${demoHint()}`
   }
   $('.inside').scrollTop=0
@@ -4103,13 +4587,16 @@ function showStep(step){
 function checkStep(n){
   const f=$('#editor')
   for(const el of f.querySelectorAll('[data-step-panel="'+n+'"] input,[data-step-panel="'+n+'"] select,[data-step-panel="'+n+'"] textarea')){
-    if(el.closest('.chooseDates')&&!el.closest('details').open)continue
+    if(el.closest('#fixedFields[hidden],.slotInputs[hidden],.field[hidden]')||el.disabled)continue
     if(el.required&&typeof el.value==='string')el.setCustomValidity(el.value.trim()?'':t('Töltsd ki ezt a mezőt.','Popuni ovo polje.'))
     if(!el.checkValidity()){
       showStep(n)
       el.reportValidity()
       return false
     }
+  }
+  if(n===1&&f.elements.scheduleMode?.value==='fixed'&&!f.querySelector('.slotInputs').hidden){
+    try{addDate()}catch(error){showStep(n);problem(error);return false}
   }
   return true
 }
@@ -4119,6 +4606,12 @@ function moveEditor(dir){
   showStep(Math.max(0,Math.min(2,step+dir)))
   if(workDraft){workDraft.dirty=true;storeWork()}
 }
+const directDate=(d,caption)=>`<label class="directDate"><span>${caption}${icon('ChevronDown',16)}</span><input type="date" min="1900-01-01" max="9998-12-31" value="${d}" aria-label="${t('Dátum kiválasztása','Izaberi datum')} · ${caption}"></label>`
+document.addEventListener('click',e=>{
+  if(e.target.matches('.directDate input')&&typeof e.target.showPicker==='function'){
+    try{e.target.showPicker()}catch{}
+  }
+})
 function addSaturday(){
   const f=$('#editor').elements
   f.slotday.value=nextOpenDay()
@@ -4149,14 +4642,22 @@ const demandTitle=()=>t('Csoportot szervezünk','Okupljamo grupu')
 const freeLabel=()=>t('Ingyenes','Besplatno')
 const hand=x=>x?.localKind==='neighbor'
 const freeKind=x=>hand(x)||x?.localKind==='help'||x?.localKind==='workshop'&&x.free
-const listingCost=x=>freeKind(x)?freeLabel():money(x.price)
-const localKindName=k=>k==='help'?t('Ingyen segítek','Nudim pomoć'):k==='neighbor'?t('Szívességet kérek','Molba za pomoć'):k==='workshop'?t('Nyitott műhely','Otvorena radionica'):t('Foglalkozást hirdetek','Nudim aktivnost')
+const listingCost=x=>training(x)?(x.free?t('Díjmentes betanítás','Besplatna obuka'):x.price?t('Betanítás · ','Obuka · ')+money(x.price):t('Feltételek egyeztetéssel','Uslovi po dogovoru')):freeKind(x)?freeLabel():money(x.price)
+const communityHead=()=>`<span class="kindHead">${icon('HandHeart',22)}${localTitle()}</span>`
+function tradeTasks(x){
+  const help=t(x.practice,x.practiceSr||x.practice)
+  return `<div class="tradeTasks">
+    <div>${icon('GraduationCap',21)}<div><strong>${t('Amit megtanulsz','Šta ćeš naučiti')}</strong><p>${txt(description(x))}</p></div></div>
+    ${help?`<div>${icon('Hammer',20)}<div><strong>${t('Amiben segítesz','Kako pomažeš')}</strong><p>${txt(help)}</p></div></div>`:''}
+  </div>`
+}
+const localKindName=k=>k==='help'?t('Ingyen segítek','Nudim pomoć'):k==='neighbor'?t('Szívességet kérek','Molba za pomoć'):k==='workshop'?trainingLabel():t('Foglalkozást hirdetek','Nudim aktivnost')
 function kindBadge(x){
   if(!x.localKind)return ''
   return `<span class="localLabel ${x.localKind}">${icon(x.localKind==='workshop'?'Hammer':'HandHeart',15)}${localKindName(x.localKind)}</span>`
 }
 function communitySamples(state){
-  if(state.sampleGroups===3)return false
+  if(state.sampleGroups===4)return false
   // The sample tasks are always visibly marked. They do not overwrite existing members or bookings.
   const names=['Marika','Piroska','Erzsi','Rozi','Vera'],teachers=['Feri','Gábor','Ákos','Pál','Milan']
   const requests=[
@@ -4169,22 +4670,27 @@ function communitySamples(state){
   for(const z of regions.keys()){
     const town=zoneOf.indexOf(z)
     const make=(owner,name,o)=>{
-      if(state.listings.some(x=>x.id===o.id)){const x=state.listings.find(x=>x.id===o.id);if(state.sampleGroups===2&&hand(x)&&x.communitySample&&!state.offers.some(m=>m.listing===x.id))Object.assign(x,o);return}
+      if(state.listings.some(x=>x.id===o.id)){const x=state.listings.find(x=>x.id===o.id);if(x.communitySample&&training(x)&&x.title==='Készíts madárodút egy asztalossal'&&!state.bookings.some(b=>b.listing===x.id)&&!state.asks.some(r=>r.listing===x.id)&&!state.waiting.some(w=>w.listing===x.id))Object.assign(x,o);if(state.sampleGroups===2&&hand(x)&&x.communitySample&&!state.offers.some(m=>m.listing===x.id))Object.assign(x,o);return}
       state.people[owner]={...member(name),homeZone:z,blocked:[],pins:[],alarmRead:''}
       state.listings.push({owner,name,town,demo:true,communitySample:true,photos:[],price:0,created:Date.now()-3600000,slots:[],...o})
     }
     const [title,sr,desc,descSr,minutes,time]=requests[z]
     make('client'+(300+z),names[z],{id:'neighbor'+z,kind:'request',localKind:'neighbor',cat:11,minutes,deadline:datePlus(1),meet:slot(1,time),title,sr,desc,descSr})
     make('demo'+(300+z),teachers[z],{
-      id:'workshop'+z,kind:'service',localKind:'workshop',cat:3,minutes:90,capacity:4,free:true,slots:[slot(3,'16:00')],
-      title:'Készíts madárodút egy asztalossal',sr:'Napravi kućicu za ptice sa stolarom',
-      desc:'Vágott deszkából együtt rakjuk össze az első madárodúdat. Az anyagot és a szerszámokat én adom. Kezdőket is várok.',
-      descSr:'Od pripremljenih dasaka sklapamo tvoju prvu kućicu za ptice. Materijal i alat su obezbeđeni. Početnici su dobrodošli.'})
+      id:'workshop'+z,kind:'service',localKind:'workshop',cat:4,minutes:90,capacity:1,scheduleMode:z===0?'flex':'fixed',free:true,slots:z===0?[]:[slot(3,'16:00')],
+      title:'Asztalos mellé keresek tanulót',sr:'Stolar traži učenika',
+      desc:'Megtanítalak pontosan mérni, jelölni és polcot összeállítani.',
+      descSr:'Naučiću te da precizno meriš, obeležavaš i sklapaš policu.',
+      practice:'Párban dolgozunk. Te illeszted a lapokat, én rögzítem őket. Utána cserélünk.',
+      practiceSr:'Radimo u paru. Ti poravnavaš ploče, ja ih učvršćujem. Onda se menjamo.'})
+
+
+
     if(!needAt(state,town,'Sakk gyerekeknek')){
       state.needs.push({id:'chess'+z,town,topic:'Sakk gyerekeknek',cat:7,members:['demo1','demo2','demo3','demo4','demo5'],goal:6,sample:true})
     }
   }
-  state.sampleGroups=3
+  state.sampleGroups=4
   return true
 }
 function renewCommunity(state){
@@ -4193,7 +4699,7 @@ function renewCommunity(state){
     if(hand(x)&&x.meet<=now()&&!state.offers.some(o=>o.listing===x.id)){
       x.meet=slot(1,x.meet.slice(11));x.deadline=x.meet.slice(0,10);changed=true
     }
-    if(x.localKind==='workshop'&&!x.slots.some(s=>s>now())){
+    if(x.localKind==='workshop'&&!flexible(x)&&!x.slots.some(s=>s>now())){
       x.slots=[slot(3,'16:00')];changed=true
     }
   }
@@ -4228,24 +4734,24 @@ function localStrip(){
   const active=asks[0]
   let k=active?'help':w.length?'workshop':gs.length?'need':'help'
   const g=gs[0],x=active||w[0]||g,showTask=hand(active)
-  const cap=showTask?own(x)?t('Saját kérésem','Moja molba'):offered(x)?t('Jelentkeztél','Prijava poslata'):t('Segíts a közelben','Pomozi u kraju'):k==='workshop'?t('Tanulj egy mestertől','Uči od majstora'):k==='need'?demandTitle():localTitle()
+
   const head=x?k==='need'?topicLabel(g):title(x):t('Kérj vagy ajánlj fel segítséget','Zatraži ili ponudi pomoć')
-  const sub=showTask?compactTime(x):k==='need'?wantCount(g):x?txt(x.name)+' · '+listingCost(x):t('Szívességek és műhelyek','Pomoć i radionice')
+  const sub=showTask?compactTime(x):k==='need'?wantCount(g):x?txt(x.name)+' · '+listingCost(x):t('Szívességek és betanítás','Pomoć i obuka')
   const currentTown=showTask&&filters.zone>=0&&x.town===(filters.area<0?zoneOf.indexOf(filters.zone):filters.area)
   const where=x?'<span class="'+(currentTown?'sameTown':'otherTown')+'">'+txt(plainTown(x.town))+' · </span>':''
   return `<section class="newsShelf" aria-label="${localTitle()}"><button type="button" class="newsSpot" data-action="localTab" data-id="${k}">
     ${leadArt(k==='need'?null:x,k==='need'?artOf(g.topic):k==='workshop'?'tools':'plant')}
-    <span class="newsWords"><span class="newsBrow">${icon(k==='help'?'HandHeart':k==='workshop'?'Hammer':'UsersRound',15)} ${cap} ${stampSample(x)}</span>
+    <span class="newsWords"><span class="newsBrow">${icon(k==='help'?'HandHeart':k==='workshop'?'Hammer':'UsersRound',15)} ${localTitle()} ${stampSample(x)}</span>
     <strong>${txt(head)}</strong><small>${where}${sub}</small></span>
     <span class="spotArrow">${icon('ChevronRight',20)}</span></button>
     ${newsShortcuts(asks,w,gs,k)}
   </section>`
 }
 function newsShortcuts(asks,w,gs,k){
-  return `<div class="newsAlong">${[['help','HandHeart',t('Szívességek','Pomoć'),asks.length],['workshop','Hammer',t('Műhelyek','Radionice'),w.length],['need','UsersRound',t('Csoportok','Grupe'),gs.length]].map(([name,ic,label,n])=>button('localTab',label+(n?`<small>${n}</small>`:''),ic,'newsNav',name)).join('')}</div>`
+  return `<div class="newsAlong">${[['help','HandHeart',t('Szívességek','Pomoć'),asks.length],['workshop','Hammer',trainingLabel(),w.length],['need','UsersRound',t('Csoportok','Grupe'),gs.length]].map(([name,ic,label,n])=>button('localTab',label+(n?`<small>${n}</small>`:''),ic,'newsNav',name)).join('')}</div>`
 }
 function newsTabs(tab){
-  const entries=[['help','HandHeart',t('Szívességek','Pomoć')],['workshop','Hammer',t('Műhelyek','Radionice')],['need','UsersRound',t('Csoportok','Grupe')]]
+  const entries=[['help','HandHeart',t('Szívességek','Pomoć')],['workshop','Hammer',trainingLabel()],['need','UsersRound',t('Csoportok','Grupe')]]
   return `<div class="newsTabs">${entries.map(([k,ic,label])=>button('localTab',label,ic,'newsTab'+(tab===k?' picked':''),k,`aria-pressed="${tab===k}"`)).join('')}</div>`
 }
 function story(x,k,body,buttons){
@@ -4261,24 +4767,33 @@ function helpStory(x){
     mainBtn('neighborShow',cta,mine?'Inbox':sent?'Clock':'HandHeart',x.id)+ib('share',t('Megosztás','Podeli'),'Share2',x.id))
 }
 function workStory(x){
-  const time=freeTimes(x)[0],m=own(x),pending=openAsks().some(a=>a.client===uid&&a.listing===x.id)
-  const full=!time&&x.slots.some(v=>v>now())
-  const label=m?t('Hirdetésem','Moj oglas'):pending?t('Válaszra vár','Čeka odgovor'):time?x.localKind==='help'?t('Segítséget kérek','Treba mi pomoć'):t('Helyet kérek','Želim mesto'):full?t('Várólista','Lista čekanja'):t('Egyeztetek','Dogovor')
-  return story(x,x.localKind,`<div class="newsTimes">${time?statusRow('CalendarClock',when(time)):''}${time&&x.capacity>1?statusRow('UsersRound',available(db,x,time)+t(' szabad hely',' slobodnih mesta')):''}${statusRow('Tag',listingCost(x))}</div><p>${txt(description(x))}</p>`,
-   mainBtn(!m&&full?'wait':'detail',label,!m&&full?'Bell':time?'CalendarPlus':'MessageCircle',x.id)+ib('share',t('Megosztás','Podeli'),'Share2',x.id))
+  const time=freeTimes(x)[0],mine=own(x),pending=openAsks().some(a=>a.client===uid&&a.listing===x.id)
+  const full=!time&&!flexible(x)
+  const label=mine?t('Hirdetésem','Moj oglas'):pending?t('Válaszra vár','Čeka odgovor'):full?t('Értesítést kérek','Želim obaveštenje'):training(x)?t('Tanulni szeretnék','Želim da učim'):t('Segítséget kérek','Treba mi pomoć')
+  const act=mine?'detail':pending?'chat':full?'wait':flexible(x)?'discuss':'detail'
+  const body=training(x)?tradeTasks(x):'<p>'+txt(description(x))+'</p>'
+  const whenNext=time?statusRow('CalendarClock',when(time)):statusRow(full?'Bell':'MessageCircle',full?t('Betelt','Popunjeno'):byAgreement())
+  return story(x,x.localKind,`<div class="newsTimes">${whenNext}${time&&x.capacity>1?statusRow('UsersRound',available(db,x,time)+t(' szabad hely',' slobodnih mesta')):''}${statusRow('Tag',listingCost(x))}</div>${body}`,
+    mainBtn(act,label,mine?'Store':full?'Bell':pending||!time?'MessageCircle':'CalendarPlus',x.id+(['discuss','chat'].includes(act)?'|'+x.owner:''))+ib('share',t('Megosztás','Podeli'),'Share2',x.id))
 }
+
+
+
+
+
+
 function showLocal(tab='help'){
   if(tab==='ready')tab='need'
   const isGroup=tab==='need',isWorkshop=tab==='workshop'
   const data=isGroup?needsHere().sort((a,b)=>Number(!!a.sample)-Number(!!b.sample)):isWorkshop?workHere():liveNeighbors()
-  const add=isGroup?ghost('newNeed',t('Csoportot indítok','Pokreni grupu'),'Plus'):isWorkshop?ghost('localOffer',t('Műhelyt tartok','Vodim radionicu'),'Plus','workshop'):ghost('neighborNew',t('Segítséget kérek','Tražim pomoć'),'Plus')+ghost('localOffer',t('Felajánlom az időm','Nudim pomoć'),'HandHeart','help')
-  const label=isGroup?t('Csatlakoznál?','Želiš da se priključiš?'):isWorkshop?t('Tanulj helyi mesterektől','Uči od lokalnih majstora'):t('Kinek segíthetsz?','Kome možeš pomoći?')
-  const emptyLabel=isGroup?t('Milyen foglalkozás hiányzik?','Koja aktivnost nedostaje?'):isWorkshop?t('Mutasd meg a szakmád!','Predstavi svoj zanat!'):t('Itt még senki sem kért segítséget.','Ovde još nema molbi.')
+  const add=isGroup?ghost('newNeed',t('Csoportot indítok','Pokreni grupu'),'Plus'):isWorkshop?ghost('localOffer',mentorPost(),'Plus','workshop'):ghost('neighborNew',t('Segítséget kérek','Tražim pomoć'),'Plus')+ghost('localOffer',t('Ingyen segítek','Nudim pomoć'),'HandHeart','help')
+  const label=isGroup?t('Csatlakoznál?','Želiš da se priključiš?'):isWorkshop?t('Tanulj egy mestertől','Uči od majstora'):t('Kinek segíthetsz?','Kome možeš pomoći?')
+  const emptyLabel=isGroup?t('Milyen foglalkozás hiányzik?','Koja aktivnost nedostaje?'):isWorkshop?t('Tanulót keresel magad mellé?','Tražiš učenika?'):t('Itt még senki sem kért segítséget.','Ovde još nema molbi.')
   const rows=data.map(x=>isGroup?groupStory(x):hand(x)?helpStory(x):workStory(x))
-  openPanel('localHub',localTitle(),newsTabs(tab)+`<div class="newsPane">
+  openPanel('localHub',communityHead(),newsTabs(tab)+`<div class="newsPane">
     <div class="newsTop"><h3>${label}</h3>${button('communityPlace',txt(regionText())+icon('ChevronDown',14),'MapPin','link')}</div>
-    ${rows[0]||`<div class="newsBlank">${leadArt(null,isGroup?'chess':isWorkshop?'tools':'plant')}<h3>${emptyLabel}</h3></div>`}
-    <div class="newsAdd">${add}</div>${rows.slice(1).join('')}
+    <div class="newsAdd">${add}</div>${rows[0]||`<div class="newsBlank">${leadArt(null,isGroup?'chess':isWorkshop?'tools':'plant')}<h3>${emptyLabel}</h3></div>`}
+    ${rows.slice(1).join('')}
   </div>`,tab)
 }
 function neighborForm(x){
@@ -4419,7 +4934,7 @@ function pushNews(state,to,x,type,fields={}){
   state.events.length=Math.min(1200,state.events.length)
 }
 function visibleWait(state,w,x){
-  return state.people[w.uid]&&x&&!x.hidden&&x.kind==='service'&&x.owner!==w.uid&&(!w.until||w.until>=datePlus(0))&&(!w.at||w.at>now())&&
+  return state.people[w.uid]&&x&&!x.hidden&&x.kind==='service'&&!flexible(x)&&x.owner!==w.uid&&(!w.until||w.until>=datePlus(0))&&(!w.at||w.at>now())&&
     !state.people[x.owner].blocked.includes(w.uid)&&!state.people[w.uid].blocked.includes(x.owner)
 }
 function fitsWait(w,at){
@@ -4494,25 +5009,26 @@ const waitSummary=w=>w.at?when(w.at):partName(w.part)+' · '+(w.until?t('Lejár 
 function waitButton(x){
   const w=waitOf(x.id)
   return `<button type="button" data-action="wait" data-id="${x.id}" class="waitLink">
-    <span class="alertIcon">${icon(w?'BellRing':'BellPlus',21)}</span><span class="grow">${w?t('Időpontot figyelsz','Pratiš termine'):t('Szólj, ha lesz másik időpont','Javi mi kad se otvori termin')}<small>${w?waitSummary(w):t('Várólista · napszak választása','Lista čekanja · izaberi deo dana')}</small></span>${icon('ChevronRight',18)}</button>`
+    <span class="alertIcon">${icon(w?'BellRing':'BellPlus',21)}</span><span class="grow">${w?txt(title(x)):freeTimes(x).length?t('Másik időpont érdekel','Želim drugi termin'):t('Szólj, ha lesz szabad hely','Javi kad se oslobodi mesto')}<small>${w?t('Figyelés','Praćenje')+' · '+waitSummary(w):t('Várólista · csak értesítést kérek','Lista čekanja · samo obaveštenje')}</small></span>${icon('ChevronRight',18)}</button>`
 }
 function waitEditor(i){
   const x=find(i),w=waitOf(i)
-  ensure(x&&!own(x),'expired')
+  ensure(x&&!own(x)&&!flexible(x)&&openItem(x),'expired')
   const specific=x.slots.filter(s=>s>now()&&s.slice(0,10)<=datePlus(29)&&available(db,x,s)<1)
   const radios=(name,entries,value)=>`<div class="preference">${entries.map(([n,label,sub])=>`<label><input type="radio" name="${name}" value="${n}" ${String(n)===String(value)?'checked':''}><span>${label}${sub?`<small>${sub}</small>`:''}</span></label>`).join('')}</div>`
   const length=w?Math.max(1,Math.round((Date.parse(w.until)-Date.parse(datePlus(0)))/86400000)+1):14
   const periods=[...new Set([7,14,30,length])].sort((a,b)=>a-b)
   openPanel('waitForm',t('Várólista','Lista čekanja'),`<form id="watchSlot" class="newsPane">
-    ${leadArt(x,'wait','shortArt')}<h2>${txt(title(x))}</h2>${spot(x,x.name)}
-    ${specific.length?field(t('Melyik időpontot figyeljem?','Koji termin da pratim?'),select('at',[['',t('Napszak szerint','Prema delu dana')],...specific.map(at=>[at,when(at)])],w?.at||'')):''}
+    <h2>${txt(title(x))}</h2>${spot(x,x.name)}
+    <div class="onlyAlert">${icon('BellRing',18)}${t('Az app jelez. Te döntöd el, kéred-e az időpontot.','Aplikacija javlja. Ti biraš da li želiš termin.')}</div>
+    ${specific.length?field(t('Melyik időpontot figyeljem?','Koji termin da pratim?'),select('at',[['',t('Bármely új hely','Svako slobodno mesto')],...specific.map(at=>[at,when(at)])],w?.at||'')):''}
     <div class="rangeFields" ${w?.at&&specific.includes(w.at)?'hidden':''}>
-      <h3>${t('Mikor érsz rá?','Kad imaš vremena?')}</h3>
+      <h3>${t('Melyik napszakban?','Kad imaš vremena?')}</h3>
       ${radios('part',[[0,partName(0)],[1,partName(1),t('12 előtt','pre 12 h')],[2,partName(2),'12–17 h'],[3,partName(3),t('17-től','od 17 h')]],w?.part||0)}
       <h3>${t('Meddig figyeljem?','Koliko dugo?')}</h3>
       ${radios('period',periods.map(n=>[n,n+t(' nap',n===1?' dan':' dana')]),length)}
     </div>
-    ${formButton(w?t('Figyelés mentése','Sačuvaj izmene'):t('Értesítést kérek az appban','Obavesti me u aplikaciji'),'BellRing')}
+    ${formButton(w?t('Figyelés mentése','Sačuvaj izmene'):t('Értesítést kérek','Želim obaveštenje'),'BellRing')}
     ${w?button('endWait',t('Leiratkozom a várólistáról','Napusti listu čekanja'),'BellOff','link center',i):''}
     ${smallGo('detail',t('Vissza a hirdetéshez','Nazad na oglas'),i)}
   </form>`,i)
@@ -4563,7 +5079,7 @@ function waitDesk(){
   const ownWatch=db.waiting.filter(w=>w.uid===uid)
   const items=[...new Set(queued.map(w=>w.listing))]
   const rows=openingRows()
-  const serviceUser=items.length||matched.length||db.listings.some(x=>own(x)&&x.kind==='service'&&!x.hidden)
+  const serviceUser=items.length||matched.length
   openPanel('waitDesk',t('Várólista','Lista čekanja'),`<div class="newsPane">
    ${rows.length?`<h3>${t('Most foglalható','Sada dostupno')}</h3>${rows.map(({x,m})=>rowAction('match','CalendarCheck',txt(title(x)),when(m.at),x.id+'|'+m.at)).join('')}`:''}
    ${serviceUser?`<div class="ledger">${leadArt(null,'wait')}<div><small>${t('Utolsó 30 nap','Poslednjih 30 dana')}</small>
@@ -4574,7 +5090,7 @@ function waitDesk(){
      return rowAction('offerSlot','CalendarPlus',txt(title(find(i)))+' · '+q.length,t('Időpont hozzáadása','Dodaj termin'),i)
    }).join('')}`:''}
    ${ownWatch.length?`<h3>${t('Ezeket figyelem','Pratim')}</h3>${ownWatch.map(w=>rowAction('wait','Bell',txt(title(find(w.listing))),waitSummary(w),w.listing)).join('')}`:''}
-   ${!ownWatch.length&&!items.length&&!matched.length?`<p>${t('Egy hirdetésnél a csengővel kérhetsz új időpontot.','Na oglasu izaberi zvonce za nove termine.')}</p>${mainBtn('home',t('Szolgáltatást keresek','Tražim uslugu'),'Search')}`:''}
+   ${!ownWatch.length&&!items.length&&!matched.length?`<p>${t('A hirdetésnél kérhetsz értesítést, ha felszabadul egy hely.','Na oglasu zatraži obaveštenje kada se oslobodi mesto.')}</p>${mainBtn('home',t('Szolgáltatást keresek','Tražim uslugu'),'Search')}`:''}
    ${waitPreview?button('exitSample',t('Kilépés a mintából','Izađi iz primera'),'','link center'):localMode&&!matched.length?`<a class="waitLink" target="_blank" rel="noopener" href="./?minta=varolista"><span class="printThumb">${painting('wait')}</span><span class="grow">${t('Mi történik lemondáskor?','Šta se dešava posle otkazivanja?')}<small>${t('Kipróbálom fodrászként','Isprobaj kao frizer')}</small></span>${icon('ChevronRight',18)}</a>`:''}</div>`)
 }
 function offerSlot(i){
@@ -4652,6 +5168,7 @@ document.addEventListener('change',e=>{
 
 function deepLink(){
   const route=new URLSearchParams(location.hash.slice(1))
+  if(route.has('visszajelzes'))return feedbackForm()
   const group=getNeed(route.get('csoport')),local=route.get('kozosseg')
   if(group)return showNeed(group.id)
   if(['help','workshop','need'].includes(local))return showLocal(local)
@@ -4674,6 +5191,7 @@ async function start(){
   render()
   if(memoryOnly&&!isolated)toast(t('Ideiglenes mód. A böngészőben le van tiltva a mentés.','Privremeni režim. Pregledač je blokirao čuvanje.'))
   deepLink()
+  if(ratingPreview&&!location.hash)sampleRating()
   if(waitPreview&&!location.hash)waitIntro(demoBooking)
   if(!isolated&&previewZone<0)firstRegion(new URLSearchParams(location.search).get('kezdes')==='1')
   if(chessPreview&&!location.hash)document.querySelector('.emptyWish')?.scrollIntoView({block:'center',behavior:'instant'})
