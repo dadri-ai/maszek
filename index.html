@@ -1665,28 +1665,31 @@ html,body{overscroll-behavior-y:none}
 /* A single continuous landscape with three real touch targets. */
 .communityBanner{
   width:min(100%,660px);margin-top:9px;position:relative;isolation:isolate;
-  background:linear-gradient(#f2f0fc,#f6f4ff 32%,#f0faf0 74%,#eefaf5);
-  color:#244d49;border:1px solid #c6e3d9;box-shadow:0 2px 8px #23483906
+  background:linear-gradient(#dbf8ef,#eaf8f4 32%,#eaf9ef 76%,#e2f8ef);
+  color:#163f36;border:1.5px solid #8acdb5;box-shadow:0 3px 12px #2348390b
 }
-.communityHeading{padding:1.25cqw 2cqw 0;min-height:30px;gap:1.6cqw}
-.communityHeading strong{font-size:clamp(1rem,4.95cqw,1.45rem);letter-spacing:-.03em;line-height:1.17}
-.communityHeading>.icon{height:5.9cqw;width:5.9cqw;max-width:29px;max-height:29px}
-.bannerSwallow{width:14cqw;max-width:66px;aspect-ratio:2.4;color:#466662;mix-blend-mode:normal}
+.communityHeading{position:absolute;inset:0 0 auto;min-height:44px;padding:1.6cqw 0 0 6cqw;gap:1.6cqw;align-items:flex-start}
+.communityHeading strong{font-size:clamp(1.02rem,5.28cqw,1.62rem);letter-spacing:-.036em;line-height:1.24}
+.communityHeading>.icon{height:6.4cqw;width:6.4cqw;max-width:32px;max-height:32px}
+.bannerSwallow{width:14cqw;max-width:69px;aspect-ratio:2.4;color:#245043;mix-blend-mode:normal}
 .bannerSwallow svg{display:block;width:100%;height:100%}
 .communityPicture{
-  aspect-ratio:2172/440;mask-image:linear-gradient(transparent,#000 20%,#000 81%,transparent);
-  -webkit-mask-image:linear-gradient(transparent,#000 20%,#000 81%,transparent)
+  aspect-ratio:2.86;mask-image:linear-gradient(#000 93%,transparent);
+  -webkit-mask-image:linear-gradient(#000 93%,transparent);
+  filter:saturate(.9) contrast(.94) brightness(1.025)
 }
-.communityPicture .trio{left:0;top:-39.3%;width:100%}
-.communityPicture .mill{left:32.14%;top:17.27%;width:6.55%}
-.communityChoices{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:-1.5cqw;gap:1cqw;padding:0 1.4cqw .3cqw}
-.communityChoices button{min-height:42px}
-.communityChoices button:before{top:24%}
-.communityChoices span{border:1px solid #c6e4d8;background:#ffffffde;box-shadow:0 1px 4px #265d4510;font-size:clamp(.75rem,3.54cqw,1rem);gap:.75cqw;min-height:clamp(32px,8.7cqw,39px);font-weight:690}
-.communityChoices .icon{width:clamp(14px,4.5cqw,20px)}
-.communityChoices .icon:last-child{width:clamp(10px,3cqw,14px);margin-left:0}
-@container(max-width:365px){.communityChoices .icon:last-child{display:none}}
-@container(max-width:300px){.communityChoices span{font-size:.7rem}}
+.communityPicture:before{content:"";position:absolute;inset:0 0 auto;height:3.45cqw;background:var(--scene) left top/100% auto no-repeat;transform:scaleY(-1)}
+.communityPicture:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 57% 32% at 55% -1%,#def9ed 60%,#e4faf2fa 74%,#e7faf300),linear-gradient(#e3f8ef55,transparent 24%)}
+.communityPicture .trio{left:0;top:3.3cqw;width:100%}
+.communityPicture .mill{left:32.1%;top:18.6%;width:7%}
+.communityChoices{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:-2.1cqw;gap:1cqw;padding:0 1.35cqw .5cqw}
+.communityChoices button{min-height:48px}
+.communityChoices button:before{top:26%}
+.communityChoices span{border:1px solid #96cfb7;background:#ffffffef;box-shadow:0 2px 5px #265d4515;font-size:clamp(.8rem,3.84cqw,1.08rem);gap:.65cqw;min-height:clamp(37px,10.5cqw,45px);font-weight:730}
+.communityChoices .icon{width:clamp(16px,4.85cqw,22px)}
+.communityChoices .icon:last-child{width:clamp(10px,2.92cqw,14px);margin-left:0}
+@container(max-width:357px){.communityChoices .icon:last-child{display:none}}
+@container(max-width:310px){.communityChoices span{font-size:.76rem}.communityHeading{padding-left:3cqw}}
 .term{position:relative;container-type:inline-size}
 .shortHint{display:none;pointer-events:none;position:absolute;left:33px;color:#77768e;font-size:.91rem;letter-spacing:-.015em}
 @container (max-width:325px){
@@ -1742,25 +1745,33 @@ html,body{overscroll-behavior-y:none}
   .searchDock~#results .sectionhead{margin-block:6px 5px}
   .roleTabs{margin-bottom:8px}
   .communityBanner{margin-top:6px}
-  .communityHeading{min-height:26px}
-  .communityPicture{aspect-ratio:2172/400}
-  .communityPicture .trio{top:-50%}
-  .communityPicture .mill{top:12.25%}
+  .communityChoices button{min-height:44px}
 }
 @media(max-width:575px) and (max-height:680px){
   .communityBanner{width:min(100%,320px)}
+  .roleTabs{margin-bottom:6px}
+  .roleTabs .seg{min-height:38px}
   .searchDock .search{padding-block:2px}
   .searchDock+.categories .cat{gap:3px}
   .searchDock~#results .sectionhead{margin-block:5px}
 }
+@media(max-width:350px) and (max-height:655px){
+  .village{min-height:122px}
+  .searchDock{padding-block:2px}
+  .roleTabs .segments{padding-block:2px}
+}
 dialog.localHub{height:min(86svh,780px)}
 @media(max-width:575px){
   dialog.localHub{height:92svh;max-height:94dvh}
-  dialog.localHub[open]{animation:communityRise .39s cubic-bezier(.2,.73,.18,1) both}
-  dialog.localHub[open]::backdrop{animation:shadeIn .27s ease both}
 }
-@keyframes communityRise{from{transform:translate3d(0,60%,0);opacity:.25}to{transform:translate3d(0,0,0);opacity:1}}
-@keyframes shadeIn{from{opacity:0}to{opacity:1}}
+dialog.slidePanel[open]{
+  --journey:60%;animation:none;transform:translate3d(0,0,0);opacity:1;
+  transition:transform .39s cubic-bezier(.2,.73,.18,1),opacity .31s ease
+}
+dialog.slidePanel[open]::backdrop{opacity:1;transition:opacity .33s ease}
+dialog.slidePanel[open].atRest{transform:translate3d(0,var(--journey),0);opacity:0;pointer-events:none}
+dialog.slidePanel[open].atRest::backdrop{opacity:0}
+@media(min-width:576px){dialog.slidePanel[open]{--journey:42px}}
 /* Only the route highlight moves. Its containing bar stays mounted across renders. */
 #bottom{--fab-slot:70px;gap:0;grid-template-columns:repeat(2,minmax(0,1fr)) var(--fab-slot) repeat(2,minmax(0,1fr));isolation:isolate}
 #bottom .navitem{transition:color .2s ease,transform .14s ease;position:relative;z-index:1}
@@ -2958,7 +2969,8 @@ function openPanel(name,heading,body,k='',more=''){
   panel=name
   key=k
   extra=more
-  dialog.className=name
+  const slide=!dialog.open&&['localHub','postform','editPlan'].includes(name)&&!reduced()
+  dialog.className=slide?name+' slidePanel atRest':name
   $('#window').innerHTML=`<div class="dialoghead"><h2>${heading}</h2>${ib('exit',closeWord(),'X','','iconbtn close')}</div><div class="inside">${body}</div>`
   if(!dialog.open)dialog.showModal()
   document.body.classList.add('locked')
@@ -2970,6 +2982,11 @@ function openPanel(name,heading,body,k='',more=''){
     label.tabIndex=-1
     label.focus({preventScroll:true})
   }else $('.close').focus({preventScroll:true})
+  if(slide){
+    // Establish a real starting position for both the sheet and its backdrop.
+    void dialog.offsetHeight
+    dialog.classList.remove('atRest')
+  }
 }
 function closePanel(){
   leaveEditor()
@@ -2981,6 +2998,14 @@ function closePanel(){
   $('#window').innerHTML=''
   photoList=[]
   draftSlots=[]
+}
+// Keep modal focus and the scroll lock until the closing motion finishes.
+async function dismissPanel(){
+  if(!dialog.open||!dialog.classList.contains('slidePanel')||reduced())return closePanel()
+  dialog.classList.add('atRest')
+  const motion=dialog.getAnimations?.().find(a=>a.transitionProperty==='transform')
+  if(motion)await motion.finished.catch(()=>{})
+  if(dialog.open&&dialog.classList.contains('atRest'))closePanel()
 }
 function showFilter(){
   const req=page==='requests'
@@ -4091,7 +4116,7 @@ async function action(name,i,element){
     case 'propose':
       ensure(x&&!own(x)&&openItem(x)&&flexible(x))
       openPanel('proposeTime',t('Időpontjavaslat','Predlog termina'),proposalForm(x),x.id);break
-    case 'exit':if(panel==='intro'){introDone();break}if(panel==='welcome')await startWay('skip');else closePanel();break
+    case 'exit':if(panel==='intro'){introDone();break}if(panel==='welcome')await startWay('skip');else await dismissPanel();break
     case 'home':case 'bookings':case 'messages':case 'favorites':case 'dashboard':case 'requests':
       if(name===page&&!panel&&element?.classList.contains('navitem')){
         document.activeElement?.blur?.()
@@ -5297,7 +5322,7 @@ function favorSymbol(x){
 }
 function localStrip(){
   // The approved painting is one shared WebP. Labels and hit areas stay native in both languages.
-  const art='./panorama/community-2.webp'
+  const art='./panorama/community-3.webp'
   return `<section class="communityBanner" aria-label="${localTitle()}">
     <button type="button" class="communityHeading" data-action="localTab" data-id="help">
       ${icon('HandHeart',26)}<strong>${localTitle()}</strong>
@@ -5306,8 +5331,8 @@ function localStrip(){
 <path fill="currentColor" d="M28 35Q55 28 64 18Q56 9 43 3Q63 5 74 13Q80 8 87 13L94 12L88 16Q87 22 78 24Q71 26 63 38Q65 30 71 23Q53 32 28 35Z"/>
 <path d="M51 7Q65 10 74 17M48 30Q68 25 75 18Q81 12 86 15Q81 20 75 20L69 29" stroke="white" stroke-width="1.7"/></svg></span>
     </button>
-    <div class="communityPicture" aria-hidden="true">
-      <img class="trio" src="${art}" width="1440" height="480" alt="">
+    <div class="communityPicture" style="--scene:url('${art}')" aria-hidden="true">
+      <img class="trio" src="${art}" width="1260" height="420" alt="">
       <svg class="mill" viewBox="0 0 100 100" aria-hidden="true">
         <defs><linearGradient id="skyMill" x2="0" y2="1"><stop stop-color="#efeafb"/><stop offset="1" stop-color="#fbf3ee"/></linearGradient>
           <radialGradient id="softRim"><stop offset=".76" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>

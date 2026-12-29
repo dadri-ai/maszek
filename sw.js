@@ -1,4 +1,4 @@
-const CACHE = 'voj-work-demo-v4.3.0'
+const CACHE = 'voj-work-demo-v4.4.0'
 const root = new URL('./', self.location.href)
 const shell = ['', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png']
 self.addEventListener('install', event=>{
@@ -21,7 +21,7 @@ self.addEventListener('fetch', event=>{
   if(event.request.method!=='GET'||!url.href.startsWith(root.href))return
   const path=url.pathname.slice(root.pathname.length)
   // Fetch one city on demand. Only versioned public artwork is cached here.
-  if(path==='panorama/community-2.webp'||/^panorama\/(?:topolya|obecse|zenta|ada|szabadka|together|neighbors)-1\.webp$/.test(path)){
+  if(path==='panorama/community-3.webp'||/^panorama\/(?:topolya|obecse|zenta|ada|szabadka|together|neighbors)-1\.webp$/.test(path)){
     event.respondWith((async()=>{
       const cache=await caches.open(CACHE)
       const key=new URL(path,root)
