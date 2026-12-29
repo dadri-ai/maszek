@@ -1555,6 +1555,50 @@ dialog :focus:not(:focus-visible){outline:none}
  #fixedFields,.addNote[open] textarea{animation:softIn .22s ease-out}
 }
 
+
+.newsShelf .newsSpot .newsPrint{width:43%;mask-image:linear-gradient(90deg,#000 65%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 65%,transparent)}
+.newsShelf .newsSpot .newsWords{margin-left:42%}
+.newsShelf .newsSpot .newsWords strong{font-size:clamp(1.3rem,5.6vw,1.68rem);letter-spacing:-.04em;line-height:1.08;font-weight:785}
+.passingBird{position:absolute;width:19px;left:28%;top:14%;pointer-events:none;transform:rotate(12deg)}
+.passingBird svg{width:100%;display:block;fill:#23534b}
+@media(prefers-reduced-motion:no-preference){
+ .newsSpot .newsArt.market{animation:neighborBreeze 11s ease-in-out infinite alternate}
+ .passingBird{animation:neighborGlide 8s ease-in-out infinite alternate}
+ @keyframes neighborBreeze{to{transform:translate(-50%,-50%) scale(1.067)}}
+ @keyframes neighborGlide{50%{transform:translate(6px,-4px) rotate(5deg)}to{transform:translate(11px,3px) rotate(17deg)}}
+}
+.localHub .newsPane{gap:8px}
+.neighborRow,.visitPreset{display:flex;align-items:center;gap:12px;text-align:left;width:100%;white-space:normal;padding:12px;background:linear-gradient(110deg,#f4fbf8,#fff 85%);border:1px solid #d6eae3;border-radius:18px;color:#22544a;transition:background-color .2s,transform .2s}
+.neighborRow>.icon,.visitPreset>.icon:last-child{margin-left:auto;flex:none;color:#38786a}
+.neighborText{flex:1;min-width:0;overflow-wrap:anywhere;display:grid;gap:4px}
+.neighborText strong{font-size:1.02rem;line-height:1.2;letter-spacing:-.02em;color:#153831}
+.neighborInfo,.neighborMeta,.neighborRole{font-size:.85rem;line-height:1.3;color:#096658;font-weight:650}
+.neighborInfo{display:flex;align-items:center;gap:5px}
+.neighborMeta{color:#516962;font-weight:520;font-size:.8125rem}
+.neighborMeta .tryLabel{display:inline-block;margin-left:3px;font-size:.72rem;color:#4e645e;background:#eaf2ee}
+.localHub .neighborRow .newsPrint,.favorIcon{display:grid;place-items:center;width:60px;height:60px;border-radius:16px;flex:none}
+.favorIcon{color:#146857;background:#ddf3e9}
+.favorIcon.visit{color:#944637;background:#ffe8dd}
+.favorIcon.read{color:#524493;background:#ece8ff}
+.visitPreset{color:#075f50;font-size:.93rem}
+.visitPreset[hidden]{display:none}
+@media(hover:hover){.neighborRow:hover,.visitPreset:hover{border-color:#82bfad;background:#e9f9f3}}
+@media(max-width:520px){
+ .neighborRow{gap:9px;padding:10px}
+ .localHub .neighborRow .newsPrint,.favorIcon{width:46px;height:48px;border-radius:13px}
+ .neighborText strong{font-size:.97rem}
+ .neighborText{gap:3px}
+ .newsShelf .newsSpot .newsWords strong{font-size:clamp(1.2rem,5.5vw,1.45rem)}
+ .newsShelf .newsSpot .newsWords{margin-left:40%}
+}
+@media(max-width:355px){
+ .newsShelf .newsSpot .newsWords strong{font-size:1.08rem}
+ .newsShelf .newsSpot .newsWords{margin-left:36%}
+ .newsShelf .newsSpot .newsPrint{width:38%}
+ .neighborRow>.icon{display:none}
+ .neighborRow{gap:7px}
+}
+
 </style></head><body>
 <header></header>
 <main class="wrap"><noscript>Voj.work · Kapcsold be a JavaScriptet a böngészőben.</noscript></main>
@@ -1868,8 +1912,8 @@ function apply(db,uid,a){
   upgrade(db)
   const user=db.people[uid]
   ensure(user,'unauthorized')
-  const find=key=>db.listings.find(x=>x.id===key)
-  const item=find(a.listing)
+  const find=key=>listingContext(db,key)
+  const item=find(a.listing);if(item?.archived)ensure(a.type==='message'&&db.messages.some(m=>m.listing===item.id&&((m.from===uid&&m.to===a.to)||(m.from===a.to&&m.to===uid))),'expired')
   const book=db.bookings.find(x=>x.id===a.booking)
   const mine=item&&item.owner===uid
   const stamp=Date.now()
@@ -2080,7 +2124,7 @@ function apply(db,uid,a){
       const old=book.at
       if(a.type==='done')ensure(old<=now(),'early')
       book.status=a.type==='cancel'?'canceled':'done'
-      if(x.kind==='request'&&book.status==='canceled'){
+      if(!x.archived&&x.kind==='request'&&book.status==='canceled'){
         x.closed=false
         x.accepted=''
         db.offers.find(o=>o.booking===book.id).status='canceled'
@@ -2145,7 +2189,7 @@ function apply(db,uid,a){
     }
     case 'accept':{
       const offer=db.offers.find(o=>o.id===a.offer)
-      ensure(mine&&!item.closed&&!item.hidden&&offer?.listing===item.id&&offer.status==='open'&&offer.at>now(),'expired')
+      ensure(mine&&item.deadline>=datePlus(0)&&!item.closed&&!item.hidden&&offer?.listing===item.id&&offer.status==='open'&&offer.at>now(),'expired')
       const duration=hand(item)?item.minutes:60
       ensure(!user.blocked.includes(offer.by)&&!db.people[offer.by].blocked.includes(uid),'blocked')
       if(hand(item))ensure(item.meet===offer.at&&offer.price===0)
@@ -2214,7 +2258,7 @@ const timeLabel=x=>x.minutes+' '+t('perc','min')
 const newFilters=()=>({zone:homeZone,mine:'all',area:-1,cat:0,q:'',day:'',max:0,sort:'default',onlyFav:false,group:false})
 let filters=newFilters(), page='home', panel='', key='', extra='', pending=false, bookingTab='upcoming', calendarDay=''
 let db,user,memoryOnly=false,photoList=[],draftSlots=[],photoBusy=false
-const find=i=>db.listings.find(x=>x.id===i)
+const find=i=>listingContext(db,i)
 const byId=i=>db.bookings.find(x=>x.id===i)
 const isFav=x=>user.favorites.includes(x.id)
 const own=x=>x.owner===uid
@@ -2275,14 +2319,39 @@ function localDatabase(){
 }
 let storage
 let uid=pref('testProfile')==='b'?'b':'a'
+function expiredRequest(x,at){
+  return x.kind==='request'&&(x.hidden||(hand(x)?x.meet<=at:x.deadline<at.slice(0,10)))
+}
+function sweepRequests(state){
+  const at=now(),completed=new Set(state.bookings.filter(b=>b.status==='done').map(b=>b.listing))
+  const retired=state.listings.filter(x=>expiredRequest(x,at)||x.kind==='request'&&completed.has(x.id))
+  if(!retired.length)return false
+  const ids=new Set(retired.map(x=>x.id))
+  const linked=new Set([...state.bookings,...state.messages].map(v=>v.listing))
+  // Keep just the context needed to open an existing conversation or booking.
+  for(const {id,title,sr,cat,owner,town,localKind,price} of retired){
+    if(linked.has(id))(state.requestRefs??=[]).push({id,title,sr,cat,owner,town,localKind,price})
+  }
+  state.listings=state.listings.filter(x=>!ids.has(x.id))
+  for(const k of ['offers','views','waiting'])state[k]=state[k].filter(o=>!ids.has(o.listing))
+  state.events=state.events.filter(e=>!ids.has(e.listing)||linked.has(e.listing)&&['chat','done','cancel','confirmed','booked','review'].includes(e.type))
+  for(const p of Object.values(state.people))p.favorites=p.favorites.filter(i=>!ids.has(i))
+  return true
+}
+function listingContext(state,i){
+  const x=state.listings.find(v=>v.id===i)
+  if(x||!i)return x
+  const ref=state.requestRefs?.find(v=>v.id===i)
+  if(ref)return {...ref,name:state.people[ref.owner]?.name,kind:'request',archived:true,closed:true,hidden:true,photos:[],slots:[]}
+}
 function refreshSamples(state){
   const migrated=regionMigration(state)
   for(const [id,p] of Object.entries(state.people))if(!p.favorites)state.people[id]={...member(p.name),...p}
   upgrade(state)
-  const seeded=communitySamples(state),refreshed=renewCommunity(state),cleaned=cleanWaiting(state)
+  const seeded=communitySamples(state),purged=sweepRequests(state),refreshed=renewCommunity(state),cleaned=cleanWaiting(state)
   const changed=updateQueue(state)
   for(const p of Object.values(state.people))p.alarmRead??=''
-  if(state.demoDay===datePlus(0))return changed||migrated||seeded||refreshed||cleaned
+  if(state.demoDay===datePlus(0))return purged||changed||migrated||seeded||refreshed||cleaned
   const samples=seed().listings
   for(const x of state.listings.filter(x=>x.demo)){
     const source=samples.find(s=>s.id===x.id)
@@ -2290,8 +2359,8 @@ function refreshSamples(state){
     if(x.kind==='service'){
       const future=x.slots.filter(at=>at>now())
       x.slots=[...new Set([...future,...source.slots])].sort()
-    }else if(!x.closed&&x.deadline<datePlus(0)){
-      x.deadline=source.deadline
+
+
     }
   }
   state.demoDay=datePlus(0)
@@ -3475,7 +3544,7 @@ function chat(k){
   const chips=training(x)?(own(x)?[t('Mikor tudnál kezdeni?','Kada možeš da počneš?'),t('Megbeszéltük!','Dogovoreno!')]:[t('Mikor kezdhetek?','Kada mogu da počnem?'),t('Mit vigyek magammal?','Šta da ponesem?')]):own(x)?[t('Megfelel ez az időpont?','Da li ti termin odgovara?'),t('Rendben, várlak!','U redu, čekam te!'),t('Köszönöm!','Hvala!')]:
     [t('Mikor van szabad időpontod?','Kada imaš slobodan termin?'),t('Mennyibe kerül?','Koliko košta?'),t('Köszönöm!','Hvala!')]
   openPanel('chat',`<span class="face">${initial(nameFor(other))}</span> ${txt(nameFor(other))}`,`<div class="chatwrap">
-    <div class="row anchor"><button class="row grow" data-action="detail" data-id="${listing}"><span class="tinyphoto">${photoMarkup(x)}</span><span class="grow">${txt(title(x))}<small>${townName(x.town)} · ${listingCost(x)}</small></span></button>
+    <div class="row anchor"><button class="row grow" ${x.archived?'disabled':'data-action="detail"'} data-id="${listing}"><span class="tinyphoto">${photoMarkup(x)}</span><span class="grow">${txt(title(x))}<small>${x.archived?t('Lezárt kérés','Završen zahtev'):townName(x.town)+' · '+listingCost(x)}</small></span></button>
     ${ib('pin',pinned?t('Rögzítés feloldása','Otkači'):t('Rögzítés','Zakači'),'Pin',k,'iconbtn '+(pinned?'purple':''),pinned?'currentColor':'none')}
     ${ib('chatOptions',t('Továbbiak','Više'),'MoreHorizontal',k)}</div>
     <div class="conversation" role="log" aria-live="polite">${conversation(k)}</div>
@@ -3711,7 +3780,7 @@ async function extras(name,i,el){
 
 
 function dashboard(){
-  const listings=db.listings.filter(x=>own(x)&&!x.hidden)
+  const listings=db.listings.filter(x=>own(x)&&!x.hidden&&!x.accepted)
   const recent=b=>b.at.slice(0,10)>=datePlus(-29)&&b.at<=now()
   const completed=db.bookings.filter(b=>b.provider===uid&&b.status==='done'&&recent(b))
   const revenue=completed.reduce((n,b)=>n+b.price,0)
@@ -4095,6 +4164,7 @@ try{
       if(pending||document.hidden||!db||memoryOnly)return
       try{
         await sync()
+        updateExpiredPanel()
         header()
         if(panel==='chat'){
           const el=$('.conversation'),latest=el.scrollHeight-el.scrollTop-el.clientHeight<40
@@ -4108,8 +4178,10 @@ try{
   }
 }catch{}
 document.addEventListener('visibilitychange',async()=>{
+  if(!document.hidden&&db&&!pending&&memoryOnly){await sync();updateExpiredPanel();if(!panel)render()}
   if(!document.hidden&&db&&!pending&&!memoryOnly){
     await sync()
+    updateExpiredPanel()
     if(!panel&&!document.activeElement.closest('input,select,textarea')&&!$('#fastTask [name=title]')?.value)render()
     if(panel==='chat'&&$('.conversation')){
       $('.conversation').innerHTML=conversation(key)
@@ -4314,6 +4386,7 @@ async function communityAction(action,item){
   switch(action){
     case 'communityPlace':communityPlace(key);break
     case 'neighborNew':neighborForm();break
+    case 'visitPreset':fillVisit();break
     case 'neighborShow':neighborDetail(item);break
     case 'neighborWithdraw':case 'neighborDecline':{
       const i=key
@@ -4637,7 +4710,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)storeWork()
 document.addEventListener('input',e=>{if(e.target.closest('#newNeed'))reflectNeed()})
 document.addEventListener('change',e=>{if(e.target.closest('#newNeed'))reflectNeed()})
 // Community content belongs to the same booking, messaging and profile model as the market.
-const localTitle=()=>t('Segítsünk egymásnak','Pomažemo jedni drugima')
+const localTitle=()=>t('Segítsünk egymáson','Pomažemo jedni drugima')
 const demandTitle=()=>t('Csoportot szervezünk','Okupljamo grupu')
 const freeLabel=()=>t('Ingyenes','Besplatno')
 const hand=x=>x?.localKind==='neighbor'
@@ -4657,7 +4730,7 @@ function kindBadge(x){
   return `<span class="localLabel ${x.localKind}">${icon(x.localKind==='workshop'?'Hammer':'HandHeart',15)}${localKindName(x.localKind)}</span>`
 }
 function communitySamples(state){
-  if(state.sampleGroups===4)return false
+  if(state.sampleGroups===5)return false
   // The sample tasks are always visibly marked. They do not overwrite existing members or bookings.
   const names=['Marika','Piroska','Erzsi','Rozi','Vera'],teachers=['Feri','Gábor','Ákos','Pál','Milan']
   const requests=[
@@ -4676,6 +4749,8 @@ function communitySamples(state){
     }
     const [title,sr,desc,descSr,minutes,time]=requests[z]
     make('client'+(300+z),names[z],{id:'neighbor'+z,kind:'request',localKind:'neighbor',cat:11,minutes,deadline:datePlus(1),meet:slot(1,time),title,sr,desc,descSr})
+    make('client'+(400+z),['Nóra','Mirjana','Réka','Viktor','Éva'][z],{id:'visit'+z,kind:'request',localKind:'neighbor',cat:11,minutes:20,deadline:datePlus(2),meet:slot(2,'16:30'),title:'Benéznél a nagymamámhoz?',sr:'Možeš li da obiđeš moju baku?',desc:'A nagymamám örülne egy kis társaságnak hetente párszor. Elsőre egy rövid beszélgetésre gondoltam.',descSr:'Mojoj baki bi prijalo društvo nekoliko puta nedeljno. Za početak bi bio dovoljan kratak razgovor.'})
+    make('client'+(500+z),['Ági','László','Ana','István','Lili'][z],{id:'read'+z,kind:'request',localKind:'neighbor',cat:11,minutes:15,deadline:datePlus(3),meet:slot(3,'14:00'),title:'Visszavinnél két könyvet a könyvtárba?',sr:'Možeš li da vratiš dve knjige u biblioteku?',desc:'Ha úgyis a könyvtárba mész, elvinnéd az én két könyvemet is? A téren átadom őket.',descSr:'Ako već ideš u biblioteku, možeš li da poneseš i moje dve knjige? Predaću ti ih na trgu.'})
     make('demo'+(300+z),teachers[z],{
       id:'workshop'+z,kind:'service',localKind:'workshop',cat:4,minutes:90,capacity:1,scheduleMode:z===0?'flex':'fixed',free:true,slots:z===0?[]:[slot(3,'16:00')],
       title:'Asztalos mellé keresek tanulót',sr:'Stolar traži učenika',
@@ -4690,15 +4765,15 @@ function communitySamples(state){
       state.needs.push({id:'chess'+z,town,topic:'Sakk gyerekeknek',cat:7,members:['demo1','demo2','demo3','demo4','demo5'],goal:6,sample:true})
     }
   }
-  state.sampleGroups=4
+  state.sampleGroups=5
   return true
 }
 function renewCommunity(state){
   let changed=false
   for(const x of state.listings.filter(x=>x.communitySample&&!x.hidden&&!x.closed)){
-    if(hand(x)&&x.meet<=now()&&!state.offers.some(o=>o.listing===x.id)){
-      x.meet=slot(1,x.meet.slice(11));x.deadline=x.meet.slice(0,10);changed=true
-    }
+
+
+
     if(x.localKind==='workshop'&&!flexible(x)&&!x.slots.some(s=>s>now())){
       x.slots=[slot(3,'16:00')];changed=true
     }
@@ -4729,53 +4804,110 @@ const ghost=(act,label,ic,k='')=>button(act,label,ic,'btn newsGhost',k)
 const mainBtn=(act,label,ic,k='')=>button(act,label,ic,'btn primary wide',k)
 const smallGo=(a,label,i='')=>button(a,label+icon('ChevronRight',15),'','link inlineGo',i)
 const compactTime=x=>when(x.meet)+' · '+timeLabel(x).replace(' ','\u00a0')
+function favorSymbol(x){
+  const str=x.title+' '+(x.desc||'')
+  const type=/nagymam|bak[auie]\b|látogat|poset/i.test(str)?'visit':/könyv|knjig/i.test(str)?'read':''
+  const book='<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/>'
+  return `<span class="favorIcon ${type}">${type==='read'?'<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">'+book+'</svg>':icon(type?'HousePlus':'HandHeart',24)}</span>`
+}
 function localStrip(){
-  const asks=liveNeighbors(),w=workHere(),gs=needsHere(true)
-  const active=asks[0]
-  let k=active?'help':w.length?'workshop':gs.length?'need':'help'
-  const g=gs[0],x=active||w[0]||g,showTask=hand(active)
-
-  const head=x?k==='need'?topicLabel(g):title(x):t('Kérj vagy ajánlj fel segítséget','Zatraži ili ponudi pomoć')
-  const sub=showTask?compactTime(x):k==='need'?wantCount(g):x?txt(x.name)+' · '+listingCost(x):t('Szívességek és betanítás','Pomoć i obuka')
-  const currentTown=showTask&&filters.zone>=0&&x.town===(filters.area<0?zoneOf.indexOf(filters.zone):filters.area)
-  const where=x?'<span class="'+(currentTown?'sameTown':'otherTown')+'">'+txt(plainTown(x.town))+' · </span>':''
-  return `<section class="newsShelf" aria-label="${localTitle()}"><button type="button" class="newsSpot" data-action="localTab" data-id="${k}">
-    ${leadArt(k==='need'?null:x,k==='need'?artOf(g.topic):k==='workshop'?'tools':'plant')}
-    <span class="newsWords"><span class="newsBrow">${icon(k==='help'?'HandHeart':k==='workshop'?'Hammer':'UsersRound',15)} ${localTitle()} ${stampSample(x)}</span>
-    <strong>${txt(head)}</strong><small>${where}${sub}</small></span>
-    <span class="spotArrow">${icon('ChevronRight',20)}</span></button>
-    ${newsShortcuts(asks,w,gs,k)}
+  return `<section class="newsShelf" aria-label="${localTitle()}">
+    <button type="button" class="newsSpot" data-action="localTab" data-id="help">
+      ${leadArt(null,'plant')}<span class="passingBird">${swallow}</span>
+      <span class="newsWords"><strong>${localTitle()}</strong></span>
+      <span class="spotArrow">${icon('ChevronRight',20)}</span>
+    </button>${newsShortcuts()}
   </section>`
 }
-function newsShortcuts(asks,w,gs,k){
-  return `<div class="newsAlong">${[['help','HandHeart',t('Szívességek','Pomoć'),asks.length],['workshop','Hammer',trainingLabel(),w.length],['need','UsersRound',t('Csoportok','Grupe'),gs.length]].map(([name,ic,label,n])=>button('localTab',label+(n?`<small>${n}</small>`:''),ic,'newsNav',name)).join('')}</div>`
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+function newsShortcuts(){
+  return `<div class="newsAlong">${communityTabs().map(([k,ic,label])=>button('localTab',label,ic,'newsNav',k)).join('')}</div>`
 }
+const communityTabs=()=>[['help','HandHeart',t('Szívességek','Pomoć')],['workshop','Hammer',trainingLabel()],['need','UsersRound',t('Csoportok','Grupe')]]
+
+
 function newsTabs(tab){
-  const entries=[['help','HandHeart',t('Szívességek','Pomoć')],['workshop','Hammer',trainingLabel()],['need','UsersRound',t('Csoportok','Grupe')]]
+  const entries=communityTabs()
   return `<div class="newsTabs">${entries.map(([k,ic,label])=>button('localTab',label,ic,'newsTab'+(tab===k?' picked':''),k,`aria-pressed="${tab===k}"`)).join('')}</div>`
 }
-function story(x,k,body,buttons){
-  return `<article class="newsStory">${leadArt(x,k)}<div class="newsBody">${spot(x,x.name)}
-    <h3>${txt(title(x))}</h3>${body}
-    <div class="newsButtons">${buttons}</div></div></article>`
+function communityRow(x,tab){
+  const group=tab==='need',ask=hand(x),trade=tab==='workshop'
+  const action=group?'needInfo':ask?'neighborShow':'detail'
+  const art=group?artOf(x.topic):trade?'tools':'plant'
+  const label=group?topicLabel(x):title(x)
+  const first=!group&&!ask&&freeTimes(x)[0]
+  const info=group?wantCount(x):ask?compactTime(x):first?when(first):flexible(x)?byAgreement():t('Betelt','Popunjeno')
+  const role=group?participating(x)?t('Tag vagy','Član grupe'):'':own(x)?t('Saját','Moje'):ask?offered(x)?t('Jelentkeztem','Prijava poslata'):'':trade?listingCost(x):t('Ingyen segít','Nudi pomoć')
+  return `<button type="button" class="neighborRow" data-action="${action}" data-id="${x.id}" ${group?'':'data-community-id="'+x.id+'"'}>
+    ${ask?favorSymbol(x):leadArt(x,art)}
+    <span class="neighborText">
+      <strong>${txt(label)}</strong>
+      <span class="neighborInfo">${icon(group?'UsersRound':ask||first?'CalendarClock':'MessageCircle',15)} ${info}</span>
+      <span class="neighborMeta">${txt(plainTown(x.town))}${!group?' · '+txt(x.name):''} ${stampSample(x)}</span>
+      ${role?'<span class="neighborRole">'+role+'</span>':''}
+    </span>${icon('ChevronRight',18)}
+  </button>`
 }
-function helpStory(x){
-  const mine=own(x),sent=offered(x)
-  const other=db.offers.filter(o=>o.listing===x.id&&o.status==='open').length
-  const cta=mine?other?other+t(' jelentkező',' prijava'):t('Kérésem kezelése','Uredi molbu'):sent?t('Válaszra vár','Čeka odgovor'):t('Tudok segíteni','Mogu da pomognem')
-  return story(x,'plant',`<div class="newsTimes">${statusRow('CalendarClock',when(x.meet))}${statusRow('Clock',timeLabel(x))}${statusRow('HandHeart',freeLabel())}</div><p>${txt(description(x))}</p>`,
-    mainBtn('neighborShow',cta,mine?'Inbox':sent?'Clock':'HandHeart',x.id)+ib('share',t('Megosztás','Podeli'),'Share2',x.id))
+const visitText=()=>({
+  title:t('Benéznél a nagymamámhoz?','Možeš li da obiđeš moju baku?'),
+  desc:t('A nagymamám egyedül él. Jólesne neki, ha hetente párszor valaki benézne hozzá egy kis beszélgetésre. Az első látogatásra keresek valakit, a többit üzenetben egyeztetjük.','Moja baka živi sama. Prijalo bi joj da je neko nekoliko puta nedeljno obiđe i malo popriča s njom. Tražim nekoga za prvu posetu, a za ostale ćemo se dogovoriti porukom.')
+})
+function fillVisit(){
+  const form=$('#neighborForm')
+  if(!form)return
+  const f=form.elements,s=visitText()
+  if(f.title.value.trim()||f.desc.value.trim())return
+  f.title.value=s.title
+  f.desc.value=s.desc
+  f.desc.rows=4
+  form.querySelector('.visitPreset').hidden=true
+  form.querySelector('.visitDay').textContent=t('Első látogatás','Prva poseta')
 }
-function workStory(x){
-  const time=freeTimes(x)[0],mine=own(x),pending=openAsks().some(a=>a.client===uid&&a.listing===x.id)
-  const full=!time&&!flexible(x)
-  const label=mine?t('Hirdetésem','Moj oglas'):pending?t('Válaszra vár','Čeka odgovor'):full?t('Értesítést kérek','Želim obaveštenje'):training(x)?t('Tanulni szeretnék','Želim da učim'):t('Segítséget kérek','Treba mi pomoć')
-  const act=mine?'detail':pending?'chat':full?'wait':flexible(x)?'discuss':'detail'
-  const body=training(x)?tradeTasks(x):'<p>'+txt(description(x))+'</p>'
-  const whenNext=time?statusRow('CalendarClock',when(time)):statusRow(full?'Bell':'MessageCircle',full?t('Betelt','Popunjeno'):byAgreement())
-  return story(x,x.localKind,`<div class="newsTimes">${whenNext}${time&&x.capacity>1?statusRow('UsersRound',available(db,x,time)+t(' szabad hely',' slobodnih mesta')):''}${statusRow('Tag',listingCost(x))}</div>${body}`,
-    mainBtn(act,label,mine?'Store':full?'Bell':pending||!time?'MessageCircle':'CalendarPlus',x.id+(['discuss','chat'].includes(act)?'|'+x.owner:''))+ib('share',t('Megosztás','Podeli'),'Share2',x.id))
-}
+document.addEventListener('input',e=>{
+  if(!e.target.matches('#neighborForm [name=title],#neighborForm [name=desc]'))return
+  const f=e.target.form,btn=f.querySelector('.visitPreset')
+  if(btn){
+    btn.hidden=!!(f.elements.title.value.trim()||f.elements.desc.value.trim())
+    if(!btn.hidden)f.querySelector('.visitDay').textContent=t('Melyik nap?','Dan')
+  }
+})
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -4789,7 +4921,7 @@ function showLocal(tab='help'){
   const add=isGroup?ghost('newNeed',t('Csoportot indítok','Pokreni grupu'),'Plus'):isWorkshop?ghost('localOffer',mentorPost(),'Plus','workshop'):ghost('neighborNew',t('Segítséget kérek','Tražim pomoć'),'Plus')+ghost('localOffer',t('Ingyen segítek','Nudim pomoć'),'HandHeart','help')
   const label=isGroup?t('Csatlakoznál?','Želiš da se priključiš?'):isWorkshop?t('Tanulj egy mestertől','Uči od majstora'):t('Kinek segíthetsz?','Kome možeš pomoći?')
   const emptyLabel=isGroup?t('Milyen foglalkozás hiányzik?','Koja aktivnost nedostaje?'):isWorkshop?t('Tanulót keresel magad mellé?','Tražiš učenika?'):t('Itt még senki sem kért segítséget.','Ovde još nema molbi.')
-  const rows=data.map(x=>isGroup?groupStory(x):hand(x)?helpStory(x):workStory(x))
+  const rows=data.map(x=>communityRow(x,tab))
   openPanel('localHub',communityHead(),newsTabs(tab)+`<div class="newsPane">
     <div class="newsTop"><h3>${label}</h3>${button('communityPlace',txt(regionText())+icon('ChevronDown',14),'MapPin','link')}</div>
     <div class="newsAdd">${add}</div>${rows[0]||`<div class="newsBlank">${leadArt(null,isGroup?'chess':isWorkshop?'tools':'plant')}<h3>${emptyLabel}</h3></div>`}
@@ -4799,10 +4931,11 @@ function showLocal(tab='help'){
 function neighborForm(x){
   const at=x?.meet||slot(1,'10:00')
   openPanel('helpForm',t('Szívességet kérek','Tražim pomoć'),`<form id="neighborForm" class="stack">
+  ${x?'':`<button type="button" class="visitPreset" data-action="visitPreset">${icon('HandHeart',21)}<span>${t('Sablon','Šablon')} · <b>${t('Nagymama meglátogatása','Poseta baki')}</b></span>${icon('Plus',18)}</button>`}
   ${field(t('Miben kell segítség?','Za šta treba pomoć?'),input('title',x?.title,'maxlength="72" required placeholder="'+t('Pl. Viráglocsolás hétvégén','Npr. Zalivanje cveća za vikend')+'"'))}
   ${field(t('Részletek','Detalji'),`<textarea name="desc" maxlength="420" required rows="2" placeholder="${t('Pl. Három virágládát kellene meglocsolni.','Npr. Treba zaliti tri žardinjere.')}">${txt(x?.desc)}</textarea>`)}
   ${editorPlace(x||{town:areaTown()})}
-  <div class="newsDates">${field(t('Melyik nap?','Dan'),input('day',at.slice(0,10),'type="date" required min="'+datePlus(0)+'"'))}${field(t('Kezdés','Početak'),input('time',at.slice(11),'type="time" required'))}</div>
+  <div class="newsDates">${field('<span class="visitDay">'+t('Melyik nap?','Dan')+'</span>', input('day',at.slice(0,10),'type="date" required min="'+datePlus(0)+'"'))}${field(t('Kezdés','Početak'),input('time',at.slice(11),'type="time" required'))}</div>
   ${field(t('Mennyi idő?','Trajanje'),select('minutes',[10,15,20,30,45,60,90,120].map(n=>[n,n+t(' perc',' min')]),x?.minutes||20))}
   <small class="privatePlace">${icon('Lock',16)}${t('Pontos címet csak privát üzenetben adj meg.','Tačnu adresu podeli samo u privatnoj poruci.')}</small>
   ${formButton(x?t('Mentés','Sačuvaj'):t('Ingyenes segítséget kérek','Tražim besplatnu pomoć'),'HandHeart')}${demoHint()}</form>`,x?.id)
@@ -4819,7 +4952,7 @@ function neighborDetail(i){
   openPanel('neighbor',t('Szomszédi segítség','Komšijska pomoć'),`<div class="newsPane">${leadArt(x,'plant','shortArt')}
     ${spot(x,x.name)}<h2>${txt(title(x))}</h2><div class="newsTimes">${statusRow('CalendarClock',when(x.meet))}${statusRow('Clock',timeLabel(x))}${statusRow('HandHeart',freeLabel())}</div><p>${txt(description(x))}</p>
     ${b?mainBtn('bookingInfo',t('Megbeszélt időpont','Dogovoreni termin'),'CalendarCheck',b.id):!live?`<strong>${t('Lezárt kérés','Završeno')}</strong>`:''}
-    ${ask}${smallGo('localTab',t('További szívességek','Još molbi'),'help')}${demoHint()}</div>`,i)
+    ${ask}${live?smallGo('share',t('Megosztás','Podeli'),x.id):''}${smallGo('localTab',t('További szívességek','Još molbi'),'help')}${demoHint()}</div>`,i)
 }
 
 function groupProgress(g){
@@ -4999,6 +5132,7 @@ function runChange(state,who,a){
   const changes=['addOpening','cancel','approve','publish','toggle','close','planSave','planDelete','complete','accept','defer','block']
   const before=changes.includes(a.type)&&state.waiting.length?waitSnapshot(state):null
   const result=apply(state,who,a)
+  if(['done','close','cancel'].includes(a.type))sweepRequests(state)
   updateQueue(state)
   fillOpenings(state,before,a)
   return result
@@ -5166,9 +5300,22 @@ document.addEventListener('change',e=>{
   if(e.target.matches('#watchSlot [name="at"]'))$('.rangeFields').hidden=!!e.target.value
 })
 
+function updateExpiredPanel(){
+  if(panel==='localHub'&&Array.from(dialog.querySelectorAll('[data-community-id]')).some(row=>!openItem(find(row.dataset.communityId)||{hidden:true}))){
+    const top=dialog.scrollTop
+    showLocal(key)
+    dialog.scrollTop=top
+  }
+  if(['neighbor','detail'].includes(panel)&&(!find(key)||find(key).archived)){
+    closePanel()
+    render()
+    toast(t('Ez a kérés lezárult.','Ovaj zahtev je završen.'))
+  }
+}
 function deepLink(){
   const route=new URLSearchParams(location.hash.slice(1))
   if(route.has('visszajelzes'))return feedbackForm()
+  if(route.has('latogatas')){neighborForm();fillVisit();return}
   const group=getNeed(route.get('csoport')),local=route.get('kozosseg')
   if(group)return showNeed(group.id)
   if(['help','workshop','need'].includes(local))return showLocal(local)
@@ -5196,17 +5343,21 @@ async function start(){
   if(!isolated&&previewZone<0)firstRegion(new URLSearchParams(location.search).get('kezdes')==='1')
   if(chessPreview&&!location.hash)document.querySelector('.emptyWish')?.scrollIntoView({block:'center',behavior:'instant'})
   addEventListener('hashchange',deepLink)
-  setInterval(async()=>{
+  async function clockTick(){
     if(document.hidden||pending||!db)return
     try{
-      if(db.demoDay!==datePlus(0)||db.asks.some(r=>r.status==='pending'&&r.at<=now()))await sync()
+      const at=now()
+      if(db.demoDay!==datePlus(0)||db.asks.some(r=>r.status==='pending'&&r.at<=now())||db.listings.some(x=>expiredRequest(x,at)))await sync()
+      updateExpiredPanel()
       if(!panel&&!document.activeElement.closest('input,select,textarea')&&!$('#fastTask [name=title]')?.value){
-        if(page==='bookings')render()
+        if(['bookings','dashboard'].includes(page))render()
         else if($('#results'))$('#results').innerHTML=results()
       }
       header()
     }catch{}
-  },60000)
+  }
+  setInterval(clockTick,60000)
+  addEventListener('pageshow',e=>{if(e.persisted)clockTick()})
 }
 if('serviceWorker' in navigator&&location.protocol==='https:'&&document.querySelector('link[rel="manifest"]')){
   navigator.serviceWorker.register('./sw.js').catch(()=>{})
