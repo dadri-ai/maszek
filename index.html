@@ -1660,19 +1660,138 @@ html,body{overscroll-behavior-y:none}
  input:not([type=checkbox],[type=radio]),textarea,select{font-size:max(16px,1rem)}
 }
 .communityChoices button:active:not(.stretched,.cat,.texttitle){transform:none}
-.pullRefresh{position:fixed;pointer-events:none;z-index:45;display:grid;place-items:center;width:42px;height:42px;left:50%;top:calc(env(safe-area-inset-top,0px) - 49px);margin-left:-21px;background:#fff;color:#5a40d7;border-radius:50%;box-shadow:0 4px 18px #28235322;opacity:0;transform:translateY(var(--pull,0));transition:transform .21s ease-out,opacity .2s}
-.pullRefresh.tracking{opacity:1;transition:none}
-.pullRefresh.ready{background:#e3fbef;color:#076453}
-.pullRefresh span{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;white-space:nowrap}
-.pullRefresh.busy svg{animation:syncing .78s linear infinite}
-@keyframes syncing{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.pullRefresh.busy svg{animation:none}}
+
+
+/* A single continuous landscape with three real touch targets. */
+.communityBanner{
+  width:min(100%,660px);margin-top:9px;position:relative;isolation:isolate;
+  background:linear-gradient(#f2f0fc,#f6f4ff 32%,#f0faf0 74%,#eefaf5);
+  color:#244d49;border:1px solid #c6e3d9;box-shadow:0 2px 8px #23483906
+}
+.communityHeading{padding:1.25cqw 2cqw 0;min-height:30px;gap:1.6cqw}
+.communityHeading strong{font-size:clamp(1rem,4.95cqw,1.45rem);letter-spacing:-.03em;line-height:1.17}
+.communityHeading>.icon{height:5.9cqw;width:5.9cqw;max-width:29px;max-height:29px}
+.bannerSwallow{width:14cqw;max-width:66px;aspect-ratio:2.4;color:#466662;mix-blend-mode:normal}
+.bannerSwallow svg{display:block;width:100%;height:100%}
+.communityPicture{
+  aspect-ratio:2172/440;mask-image:linear-gradient(transparent,#000 20%,#000 81%,transparent);
+  -webkit-mask-image:linear-gradient(transparent,#000 20%,#000 81%,transparent)
+}
+.communityPicture .trio{left:0;top:-39.3%;width:100%}
+.communityPicture .mill{left:32.14%;top:17.27%;width:6.55%}
+.communityChoices{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:-1.5cqw;gap:1cqw;padding:0 1.4cqw .3cqw}
+.communityChoices button{min-height:42px}
+.communityChoices button:before{top:24%}
+.communityChoices span{border:1px solid #c6e4d8;background:#ffffffde;box-shadow:0 1px 4px #265d4510;font-size:clamp(.75rem,3.54cqw,1rem);gap:.75cqw;min-height:clamp(32px,8.7cqw,39px);font-weight:690}
+.communityChoices .icon{width:clamp(14px,4.5cqw,20px)}
+.communityChoices .icon:last-child{width:clamp(10px,3cqw,14px);margin-left:0}
+@container(max-width:365px){.communityChoices .icon:last-child{display:none}}
+@container(max-width:300px){.communityChoices span{font-size:.7rem}}
+.term{position:relative;container-type:inline-size}
+.shortHint{display:none;pointer-events:none;position:absolute;left:33px;color:#77768e;font-size:.91rem;letter-spacing:-.015em}
+@container (max-width:325px){
+  .term input::placeholder{color:transparent}
+  .term input:placeholder-shown+.shortHint{display:block}
+}
+@media(min-width:951px){
+  header nav .navitem{isolation:isolate}
+  header nav .navitem.active:after{display:none}
+  .navMark{pointer-events:none;position:absolute;inset:auto -8px;height:44px;background:linear-gradient(135deg,#eeeaff,#f2eeff);border-radius:14px;z-index:-1;transform-origin:left center}
+}
+@media(min-width:951px) and (max-height:960px){
+  .bar{height:clamp(64px,8svh,76px)}
+  .village{min-height:clamp(185px,25svh,245px);padding-block:8px}
+  .vistaArt:before,.vistaArt:after{max-width:clamp(444px,60svh,588px)}
+  .searchDock+.categories{padding-block:10px 15px}
+  .searchDock~#results .sectionhead{margin-block:14px 11px}
+  .roleTabs{margin-bottom:12px}
+  .communityBanner{width:clamp(450px,64svh,600px)}
+}
+@media(max-width:575px){
+  .shortHint{left:0}
+  .searchDock:not(.pinned) .term input::placeholder{color:#77768e;font-size:clamp(.72rem,3.57vw,.93rem);letter-spacing:-.016em}
+  .searchDock:not(.pinned) .term input:placeholder-shown+.shortHint{display:none}
+}
+@media(max-width:575px){
+  .bar,body:has(main .village) .bar{height:58px}
+  .village{padding-top:8px;min-height:clamp(144px,min(46vw,22.5svh),225px)}
+  .vistaCopy h1{font-size:clamp(1.48rem,7.1vw,2rem)}
+  .vistaArt:before,.vistaArt:after{inset:auto 0 0;width:100%;max-width:none}
+  .scopePill{margin-top:6px}
+  .searchDock{padding-block:4px}
+  .searchDock+.categories{padding-block:8px 10px}
+  .searchDock+.categories .cat{gap:5px}
+  .searchDock+.categories .cat span{width:46px;height:46px;border-radius:15px}
+  .searchDock~#results .sectionhead{margin-block:10px 8px}
+  .roleTabs{margin-bottom:12px}
+  .communityBanner{margin-top:8px}
+}
+@media(max-width:575px) and (min-height:756px) and (max-height:801px){
+  .village{min-height:min(45vw,21.7svh)}
+  .searchDock+.categories{padding-block:6px 8px}
+  .searchDock~#results .sectionhead{margin-block:7px 6px}
+  .roleTabs{margin-bottom:9px}
+}
+@media(max-width:575px) and (max-height:755px){
+  .bar,body:has(main .village) .bar{height:52px}
+  .village{min-height:clamp(125px,21svh,158px);padding-top:6px}
+  .vistaCopy h1{font-size:1.46rem}
+  .vistaArt:before,.vistaArt:after{height:min(41.66vw,21svh);background-size:100% 100%}
+  .searchDock+.categories{padding-block:5px 6px}
+  .searchDock+.categories .cat span{width:42px;height:42px}
+  .searchDock~#results .sectionhead{margin-block:6px 5px}
+  .roleTabs{margin-bottom:8px}
+  .communityBanner{margin-top:6px}
+  .communityHeading{min-height:26px}
+  .communityPicture{aspect-ratio:2172/400}
+  .communityPicture .trio{top:-50%}
+  .communityPicture .mill{top:12.25%}
+}
+@media(max-width:575px) and (max-height:680px){
+  .communityBanner{width:min(100%,320px)}
+  .searchDock .search{padding-block:2px}
+  .searchDock+.categories .cat{gap:3px}
+  .searchDock~#results .sectionhead{margin-block:5px}
+}
+dialog.localHub{height:min(86svh,780px)}
+@media(max-width:575px){
+  dialog.localHub{height:92svh;max-height:94dvh}
+  dialog.localHub[open]{animation:communityRise .39s cubic-bezier(.2,.73,.18,1) both}
+  dialog.localHub[open]::backdrop{animation:shadeIn .27s ease both}
+}
+@keyframes communityRise{from{transform:translate3d(0,60%,0);opacity:.25}to{transform:translate3d(0,0,0);opacity:1}}
+@keyframes shadeIn{from{opacity:0}to{opacity:1}}
+/* Only the route highlight moves. Its containing bar stays mounted across renders. */
+#bottom{--fab-slot:70px;gap:0;grid-template-columns:repeat(2,minmax(0,1fr)) var(--fab-slot) repeat(2,minmax(0,1fr));isolation:isolate}
+#bottom .navitem{transition:color .2s ease,transform .14s ease;position:relative;z-index:1}
+#bottom .fab{z-index:1}
+#bottom .navitem:after{display:none}
+#bottom:before{
+  content:"";position:absolute;pointer-events:none;top:6px;left:6px;height:56px;
+  width:calc((100% - 12px - var(--fab-slot)) / 4);border-radius:17px;
+  background:linear-gradient(135deg,#eeeaff,#f2eeff);opacity:0;
+  transition:transform .256s cubic-bezier(.24,.74,.22,1),opacity .15s ease;
+}
+#bottom:has(.navitem.active):before{opacity:1}
+#bottom:has(.active[data-action=requests]):before{transform:translate3d(100%,0,0)}
+#bottom:has(.active[data-action=bookings]):before{transform:translate3d(calc(200% + var(--fab-slot)),0,0)}
+#bottom:has(.active[data-action=messages]):before{transform:translate3d(calc(300% + var(--fab-slot)),0,0)}
+@media(max-width:575px){#bottom{--fab-slot:56px}}
+#surface{display:flow-root;transition:transform .33s cubic-bezier(.22,.77,.21,1)}
+@media(max-width:950px){#surface{min-height:calc(100svh - 74px - env(safe-area-inset-bottom))}}
+.pullHint{opacity:0;position:fixed;left:50%;top:env(safe-area-inset-top,0px);width:40px;height:40px;margin-left:-20px;display:grid;place-items:center;pointer-events:none;color:var(--accent);z-index:33;transition:transform .33s cubic-bezier(.22,.77,.21,1),opacity .23s ease}
+.pullHint svg{stroke-width:2.4;transform:rotate(var(--angle,0deg))}
+.pullHint span{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;white-space:nowrap}
+#surface.pulling,.pullHint.pulling{transition:none}
+.pullHint.syncing svg{animation:pullSpin .64s linear infinite}
+@keyframes pullSpin{from{transform:rotate(var(--angle))}to{transform:rotate(calc(var(--angle) + 360deg))}}
+@media(prefers-reduced-motion:reduce){dialog.localHub[open],dialog.localHub[open]::backdrop,.pullHint.syncing svg{animation:none!important}#bottom:before,#surface,.pullHint{transition:none!important}}
 
 
 </style></head><body>
-<header></header>
+<div id="surface"><header></header>
 <main class="wrap"><noscript>Voj.work · Kapcsold be a JavaScriptet a böngészőben.</noscript></main>
-<footer class="wrap"></footer>
+<footer class="wrap"></footer></div>
 <nav id="bottom" aria-label="Menü"></nav>
 <dialog id="dialog"><div id="window"></div></dialog>
 <div id="toast" role="status" aria-live="polite" class="toast"></div>
@@ -2484,6 +2603,7 @@ function navButton([route,ic,label]){
 function header(){
   const nav=navEntries().map(navButton)
   const unread=!user.quiet&&(myEvents().some(e=>e.stamp>user.read)||duePlans().some(p=>addTime(p.day+'T'+(p.start||'09:00'),-p.alarm)>user.alarmRead))
+  const prevMark=innerWidth>950&&!reduced()?$('header .navMark')?.getBoundingClientRect():null
   $('header').innerHTML=`<div class="wrap bar">${brand}<nav>${nav.join('')}</nav>
     <div class="actions">
       ${button('post',t('Hirdetésfeladás','Dodaj oglas'),'Plus','btn primary post')}
@@ -2496,11 +2616,29 @@ function header(){
   if(chessPreview)$('header').innerHTML+='<a class="sampleBar" href="./">'+t('Sakk · mintaadatok · Kilépés','Šah · probni podaci · Izađi')+icon('X',16)+'</a>'
   if(waitPreview)$('header').innerHTML+='<a class="sampleBar" href="./">'+t('Várólista · Próba · Kilépés','Lista čekanja · Primer · Izađi')+icon('X',16)+'</a>'
   if(ratingPreview)$('header').innerHTML+='<a class="sampleBar" href="./">'+t('Pontozás · Kilépés a mintából','Ocena · Izađi iz primera')+icon('X',17)+'</a>'
-  $('#bottom').innerHTML=nav[0]+nav[1]+ib(page==='bookings'?'quickNewTask':page==='messages'?'write':'post',page==='bookings'?t('Új teendő','Novi zadatak'):page==='messages'?t('Új üzenet','Nova poruka'):t('Hirdetésfeladás','Dodaj oglas'),'Plus','','fab')+nav[2]+nav[3]
+  const selected=$('header nav .navitem.active')
+  if(selected){
+    const mark=document.createElement('span')
+    mark.className='navMark'
+    mark.setAttribute('aria-hidden','true')
+    selected.append(mark)
+    selected.setAttribute('aria-current','page')
+    if(prevMark?.width){
+      const now=mark.getBoundingClientRect()
+      const dx=prevMark.x-now.x
+      if(now.width&&Math.abs(dx)>1)mark.animate?.([{transform:'translateX('+dx+'px) scaleX('+prevMark.width/now.width+')'},{transform:'none'}],{duration:256,easing:'cubic-bezier(.24,.74,.22,1)'})
+    }
+  }
+  const dock=$('#bottom'),markup=nav[0]+nav[1]+ib(page==='bookings'?'quickNewTask':'post',page==='bookings'?t('Új teendő','Novi zadatak'):t('Hirdetésfeladás','Dodaj oglas'),'Plus','','fab')+nav[2]+nav[3]
+  if(dock._markup!==markup){
+    dock.innerHTML=markup
+    dock.querySelector('.navitem.active')?.setAttribute('aria-current','page')
+    dock._markup=markup
+  }
 }
 function searchForm(){
   return `<form id="search" class="search">
-    <label class="term">${icon('Search',22)}<input type="search" name="q" aria-label="${t('Keresés','Pretraga')}" placeholder="${innerWidth<600?t('Mit keresel?','Šta tražiš?'):t('Mit keresel? Pl. fodrász, matektanár…','Pretraži usluge, npr. frizer…')}" value="${txt(filters.q)}" autocomplete="off"></label>
+    <label class="term">${icon('Search',22)}<input type="search" name="q" aria-label="${t('Keresés','Pretraga')}" placeholder="${t('Mit keresel? Pl. fodrász, személyi edző','Šta tražiš? Npr. frizer, personalni trener')}" value="${txt(filters.q)}" autocomplete="off"><span class="shortHint" aria-hidden="true">${t('Mit keresel?','Šta tražiš?')}</span></label>
     ${pickButton()}
     <button class="submitsearch primary" aria-label="${t('Keresés','Traži')}">${icon('Search',21)}<span>${t('Keresés','Traži')}</span></button></form>`
 }
@@ -2775,7 +2913,7 @@ function go(next){
   bookingTab='upcoming'
   if(next==='messages'){mailFilter='all';mailString=''}
   render()
-  motion($('main'))
+  softReveal($('main'))
   window.scrollTo({top:0,behavior:'instant'})
 }
 function refreshResults(){
@@ -3601,7 +3739,7 @@ function threads(){
   return items||(list.length?`<p class="softEmpty">${t('Nincs találat','Nema rezultata')}</p>`:empty('MessagesSquare',t('Még nincs beszélgetésed','Nema poruka'),'','home',t('Szolgáltatások','Usluge')))
 }
 function messagePage(){
-  return `<div class="mailbox"><div class="pagehead"><h1>${t('Üzenetek','Poruke')}</h1>${ib('write',t('Új üzenet','Nova poruka'),'SquarePen','','iconbtn lilac')}</div>
+  return `<div class="mailbox"><div class="pagehead"><h1>${t('Üzenetek','Poruke')}</h1></div>
     ${lookup('mailQuery',mailString,t('Név, hirdetés vagy üzenet','Ime, oglas ili poruka'))}
     ${tabs([['all',t('Összes','Sve')],['unread',t('Olvasatlan','Nepročitano')],['pin',t('Rögzített','Zakačeno')]],mailFilter,'mailFilter')}
     <div id="threads">${threads()}</div></div>`
@@ -3665,9 +3803,9 @@ function chatOptions(k){
     ${user.blocked.includes(other)?rowAction('toggleBlock','Undo2',t('Tiltás feloldása','Odblokiraj'),'',k):rowAction('blockConfirm','ShieldCheck',t('Felhasználó tiltása','Blokiraj korisnika'),'',k,'danger')}
     ${localMode&&x.demo&&x.owner===other?rowAction('testChat','UsersRound',t('Válasz a mintaprofilból','Odgovori sa probnog profila'),'',k):''}</div>`)
 }
-function writeMessage(){
-  openPanel('write',t('Új üzenet','Nova poruka'),`<div class="menu">${db.listings.filter(x=>!own(x)&&openItem(x)).sort((a,b)=>+isFav(b)-+isFav(a)).map(x=>rowAction('chat',categories[x.cat][0],txt(x.name),txt(title(x)),x.id+'|'+x.owner)).join('')}</div>`)
-}
+
+
+
 
 // Navigation and gesture feedback
 let returnProfile='',activeChannel
@@ -3848,7 +3986,7 @@ async function extras(name,i,el){
     }
     case 'pin':await sync({type:'pin',key:i});render();chat(i);break
     case 'chatOptions':chatOptions(i);break
-    case 'write':writeMessage();break
+
     case 'mailFilter':mailFilter=i;render();break
     case 'quickReply':{
       const input=$('#chat textarea')
@@ -3955,9 +4093,9 @@ async function action(name,i,element){
       openPanel('proposeTime',t('Időpontjavaslat','Predlog termina'),proposalForm(x),x.id);break
     case 'exit':if(panel==='intro'){introDone();break}if(panel==='welcome')await startWay('skip');else closePanel();break
     case 'home':case 'bookings':case 'messages':case 'favorites':case 'dashboard':case 'requests':
-      if(name==='home'&&page==='home'&&!panel&&element?.classList.contains('navitem')){
+      if(name===page&&!panel&&element?.classList.contains('navitem')){
         document.activeElement?.blur?.()
-        endCoach()
+        if(page==='home')endCoach()
         window.scrollTo({top:0,behavior:reduced()?'instant':'smooth'})
       }else go(name)
       break
@@ -4273,83 +4411,181 @@ function installMobileControls(){
     if(e.cancelable)e.preventDefault()
     if(!p||e.touches.length||panel||!target.isConnected||Math.hypot(p.clientX-x,p.clientY-y)>14)return
     const name=target.dataset.action
-    if(name!=='home'||page!=='home')window.scrollTo({top:window.scrollY,behavior:'instant'})
+    if(window.scrollY>0)window.scrollTo({top:window.scrollY,behavior:'instant'})
     perform(()=>action(name,target.dataset.id||'',target))
   },{passive:false})
 
-  const indicator=document.createElement('div')
-  indicator.className='pullRefresh'
+  const surface=$('#surface'),indicator=document.createElement('div')
+  indicator.className='pullHint'
   indicator.setAttribute('role','status')
-  indicator.innerHTML=icon('RefreshCw',22)+'<span></span>'
+  indicator.innerHTML=icon('RefreshCw',27)+'<span></span>'
   document.body.append(indicator)
-  const mark=indicator.querySelector('.icon'),caption=indicator.querySelector('span')
-  let pull=null,busy=false
-  function clearPull(){
-    document.removeEventListener('touchmove',trackPull);pull=null
-    if(busy)return
-    indicator.classList.remove('busy','ready','tracking')
-    indicator.style.removeProperty('--pull')
-    caption.textContent=''
+  const caption=indicator.querySelector('span')
+  let pull=null,flight=0,resetTimerPull=0
+  function shift(distance,progress,dragging){
+    surface.classList.toggle('pulling',dragging)
+    indicator.classList.toggle('pulling',dragging)
+    surface.style.transform=distance?'translate3d(0,'+distance+'px,0)':''
+    indicator.style.transform='translate3d(0,'+(distance/2-20)+'px,0)'
+    indicator.style.opacity=String(Math.min(1,progress*1.9))
+    indicator.style.setProperty('--angle',Math.round(progress*230)+'deg')
   }
-  async function reloadData(){
+  function settle(){
+    clearTimeout(resetTimerPull)
+    indicator.classList.remove('syncing')
+    caption.textContent=''
+    shift(0,0,false)
+  }
+  function cancelPull(){
+    if(pull?.vertical)settle()
+    pull=null
+  }
+  async function updatePage(){
+    if(pending||panel)return
     const where=page
-    busy=true
-    indicator.classList.add('busy')
-    caption.textContent=t('Frissítés…','Osvežavanje…')
-    indicator.style.setProperty('--pull','60px')
-    try{
-      await perform(async()=>{
-        await sync()
-        if(panel||page!==where||textFocused())return
+    await perform(async()=>{
+      await sync()
+      if(panel||page!==where||textFocused())return
+      if($('#results')){
+        refreshLiveResults()
+        header()
+      }else{
         const draft=$('#fastTask [name=title]')?.value
-        const offsets=all('main .categories,main .sectbar').map(el=>el.scrollLeft)
+        const positions=all('main .tabs,main .sectbar').map(el=>el.scrollLeft)
         render()
         if(draft&&$('#fastTask [name=title]'))$('#fastTask [name=title]').value=draft
-        all('main .categories,main .sectbar').forEach((el,i)=>el.scrollLeft=offsets[i]||0)
-        mark.innerHTML=icons.Check
-        caption.textContent=t('Frissítve','Osveženo')
-      })
-    }finally{
-      indicator.classList.remove('busy')
-      setTimeout(()=>{busy=false;clearPull()},550)
+        all('main .tabs,main .sectbar').forEach((el,i)=>el.scrollLeft=positions[i]||0)
+      }
+    })
+  }
+  async function reloadData(){
+    const current=++flight,start=performance.now()
+    shift(64,1,false)
+    indicator.classList.add('syncing')
+    caption.textContent=t('Frissítés…','Osvežavanje…')
+    try{await updatePage()}
+    finally{
+      if(current===flight)resetTimerPull=setTimeout(settle,Math.max(0,340-(performance.now()-start)))
     }
   }
+  // An in-progress return animation never locks out a new gesture.
   document.addEventListener('touchstart',e=>{
-    if(busy)return
-    clearPull()
-    if(tap||pending||panel||e.touches.length!==1||window.scrollY>0||viewport?.scale>1.05||textFocused()||
-      e.target.closest('dialog,#bottom,select,input,textarea,[contenteditable],.categories,.weekline,.sectbar,.segments,.calendar,.dayheader'))return
+    cancelPull()
+    if(tap||panel||e.touches.length!==1||window.scrollY>1||viewport?.scale>1.05||
+      e.target.closest('dialog,#bottom,select,textarea,[contenteditable],input[type=range]'))return
     const p=e.touches[0]
-    document.addEventListener('touchmove',trackPull,{passive:false})
     pull={x:p.clientX,y:p.clientY,armed:false,vertical:false}
   },{passive:true})
   function trackPull(e){
     if(!pull)return
-    if(panel||e.touches.length!==1||window.scrollY>0||busy||pending)return clearPull()
+    if(panel||e.touches.length!==1||window.scrollY>1||viewport?.scale>1.05)return cancelPull()
     const p=e.touches[0],dy=p.clientY-pull.y,dx=Math.abs(p.clientX-pull.x)
     if(!pull.vertical){
-      if(dy<0||dx>Math.max(5,dy*.8))return clearPull()
-      if(dy<5)return
+      if(dy<0||dx>Math.max(6,dy*.9))return cancelPull()
+      if(dy<=0)return
+      if(e.cancelable)e.preventDefault()
+      if(dy<4)return
+      if(textFocused())document.activeElement.blur()
       pull.vertical=true
-      indicator.classList.add('tracking')
-      mark.innerHTML=icons.RefreshCw
+      flight++
+      clearTimeout(resetTimerPull)
+      indicator.classList.remove('syncing')
+      pull.start=Math.max(0,surface.getBoundingClientRect().top+window.scrollY)
     }
     if(e.cancelable)e.preventDefault()
-    const amount=Math.max(0,Math.min(1,dy/90))
-    pull.armed=amount===1
-    indicator.classList.toggle('ready',pull.armed)
-    indicator.style.setProperty('--pull',Math.round(amount*70)+'px')
-    mark.style.transform=reduced()?'none':'rotate('+Math.round(amount*220)+'deg)'
+    const amount=Math.max(0,dy-3)
+    pull.armed=amount>=75
+    const distance=92-(92-pull.start)*Math.exp(-amount/75)
+    shift(distance,Math.min(1,amount/75),true)
   }
-  document.addEventListener('touchcancel',clearPull)
+  // Register once. WebKit can commit the gesture to native scrolling before
+  // a listener dynamically attached in touchstart receives its first move.
+  surface.addEventListener('touchmove',trackPull,{passive:false})
+  document.addEventListener('touchcancel',cancelPull,{passive:true})
   document.addEventListener('touchend',e=>{
     if(!pull)return
-    const reload=pull.armed&&!panel&&!pending&&!e.touches.length
-    if(pull.vertical&&e.cancelable)e.preventDefault()
-    document.removeEventListener('touchmove',trackPull);pull=null
-    if(reload)reloadData()
-    else clearPull()
+    const gesture=pull
+    pull=null
+    if(!gesture.vertical)return
+    if(e.cancelable)e.preventDefault()
+    if(gesture.armed&&!e.touches.length&&!panel)reloadData()
+    else settle()
   },{passive:false})
+  window.addEventListener('pagehide',()=>{flight++;pull=null;settle()})
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){flight++;pull=null;settle()}})
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 document.addEventListener('click',event=>{
   if(event.target===dialog){perform(()=>action('exit'));return}
@@ -5061,25 +5297,28 @@ function favorSymbol(x){
 }
 function localStrip(){
   // The approved painting is one shared WebP. Labels and hit areas stay native in both languages.
-  const art='./panorama/community-1.webp'
+  const art='./panorama/community-2.webp'
   return `<section class="communityBanner" aria-label="${localTitle()}">
     <button type="button" class="communityHeading" data-action="localTab" data-id="help">
       ${icon('HandHeart',26)}<strong>${localTitle()}</strong>
-      <span class="bannerSwallow" aria-hidden="true"><img src="${art}" width="1837" height="856" alt=""></span>
+      <span class="bannerSwallow" aria-hidden="true"><svg viewBox="0 0 96 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M2 29Q18 17 43 19" opacity=".68"/>
+<path fill="currentColor" d="M28 35Q55 28 64 18Q56 9 43 3Q63 5 74 13Q80 8 87 13L94 12L88 16Q87 22 78 24Q71 26 63 38Q65 30 71 23Q53 32 28 35Z"/>
+<path d="M51 7Q65 10 74 17M48 30Q68 25 75 18Q81 12 86 15Q81 20 75 20L69 29" stroke="white" stroke-width="1.7"/></svg></span>
     </button>
     <div class="communityPicture" aria-hidden="true">
-      <img class="trio" src="${art}" width="1837" height="856" alt="">
+      <img class="trio" src="${art}" width="1440" height="480" alt="">
       <svg class="mill" viewBox="0 0 100 100" aria-hidden="true">
-        <defs><linearGradient id="skyMill" x2="0" y2="1"><stop stop-color="#f3eaff"/><stop offset="1" stop-color="#fff3d1"/></linearGradient>
+        <defs><linearGradient id="skyMill" x2="0" y2="1"><stop stop-color="#efeafb"/><stop offset="1" stop-color="#fbf3ee"/></linearGradient>
           <radialGradient id="softRim"><stop offset=".76" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
           <mask id="rimMill"><circle cx="50" cy="50" r="50" fill="url(#softRim)"/></mask></defs>
         <g mask="url(#rimMill)"><circle cx="50" cy="50" r="50" fill="url(#skyMill)"/>
-          <path d="M0 75 Q20 61 28 71 T70 67 T100 74 V100 H0" fill="#98af37"/>
+          <path d="M0 75 Q20 61 28 71 T70 67 T100 74 V100 H0" fill="#b5c682"/>
           <path d="M32 100 L39 51 H61 L68 100" fill="#fff4db" stroke="#775534" stroke-width="2"/>
           <path d="M52 52 L61 52 L68 100 L54 100" fill="#cca87c"/>
           <path d="M48 64h5v8h-5z M48 84h6v13h-6z" fill="#53392c"/>
           <path d="M34 52 L50 35 L66 52Z" fill="#8a512c" stroke="#503022" stroke-width="2"/></g>
-        <g class="sails" fill="#eab784" stroke="#552c1c" stroke-width="2.4">
+        <g class="sails" fill="#f3dfbf" stroke="#79543e" stroke-width="2.4">
         ${[0,90,180,270].map(angle=>`<path transform="rotate(${angle} 50 50)" d="M50 50 V8 h8v27h-8 M50 14h8m-8 7h8m-8 7h8"/>`).join('')}
         <circle cx="50" cy="50" r="4" fill="#6a3723"/></g>
       </svg>
