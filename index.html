@@ -1998,9 +1998,34 @@ const pad = n=>String(n).padStart(2,'0')
 const now = ()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Belgrade',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date()).replace(' ','T')
 const datePlus = (days,from=now().slice(0,10))=>new Date(Date.parse(from+'T12:00:00Z')+days*86400000).toISOString().slice(0,10)
 const slot = (days,time)=>datePlus(days)+'T'+time
+const civilTime=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Belgrade',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})
+const localStamp=ms=>civilTime.format(new Date(ms)).replace(' ','T')
+const localCache=new Map()
+function momentAt(wall){
+  if(localCache.has(wall))return localCache.get(wall)
+  const nominal=Date.parse(wall+'Z')
+  if(!Number.isFinite(nominal))return NaN
+  const offsets=new Set([-12,12].map(h=>{
+    const near=nominal+h*3600000
+    return Date.parse(localStamp(near)+'Z')-near
+  }))
+  const candidates=Array.from(offsets,offset=>nominal-offset).filter(ms=>localStamp(ms)===wall)
+  const result=candidates.length===1?candidates[0]:NaN
+  if(localCache.size>2048)localCache.clear()
+  localCache.set(wall,result)
+  return result
+}
+function elapsedStamp(wall){
+  const ms=momentAt(wall)
+  return Number.isFinite(ms)?ms:Date.parse(wall+'Z')
+}
+function validSlot(at){
+  if(!validDate(at))throw new Error('localTime')
+  return true
+}
 function validDate(value){
   return typeof value==='string' && /^\d{4}-\d\d-\d\dT([01]\d|2[0-3]):[0-5]\d$/.test(value) &&
-    Number.isFinite(Date.parse(value+'Z')) && new Date(value+'Z').toISOString().slice(0,16)===value
+    Number.isFinite(Date.parse(value+'Z')) && new Date(value+'Z').toISOString().slice(0,16)===value && Number.isFinite(momentAt(value))
 }
 function seed(){
   const people = {
@@ -2067,7 +2092,7 @@ const trainingLabel=()=>t('Betanítás','Obuka')
 const mentorPost=()=>t('Tanulót keresek','Tražim učenika')
 const bookingSearch=()=>t('Keresés a foglalások és teendők között','Pretraži termine i zadatke')
 const conflict=(db,person,at,minutes)=>db.plans?.some(p=>p.owner===person&&p.busy&&p.day&&
-    overlap(at,minutes,p.day+'T'+(p.start||'00:00'),p.start?p.minutes:1440))
+    overlap(at,minutes,p.day+'T'+(p.start||'00:00'),p.start?p.minutes:dayMinutes(p.day)))
 function available(db,x,at,except){
   if(conflict(db,x.owner,at,x.minutes))return 0
   let left=x.capacity
@@ -2084,7 +2109,8 @@ const addMonth=(day,n)=>{
   return d.toISOString().slice(0,8)+pad(Math.min(+day.slice(-2),d.getUTCDate()))
 }
 const timeNum=s=>(+s.slice(0,2))*60+(+s.slice(-2))
-const addTime=(at,n)=>new Date(Date.parse(at+'Z')+n*60000).toISOString().slice(0,16)
+const addTime=(at,n)=>localStamp(elapsedStamp(at)+n*60000)
+const dayMinutes=d=>(momentAt(datePlus(1,d)+'T00:00')-momentAt(d+'T00:00'))/60000
 function plannerAction(db,uid,a){
   const p=db.plans.find(x=>x.id===a.plan&&x.owner===uid)
   if(a.plan)ensure(p)
@@ -2100,7 +2126,7 @@ function plannerAction(db,uid,a){
     return
   }
   if(a.type==='defer'){
-    ensure(p?.kind==='task'&&validDate(a.day+'T00:00'))
+    ensure(p?.kind==='task'&&validDate(a.day+'T'+(p.start||'00:00')))
     p.day=a.day
     p.done=false
     return
@@ -2110,7 +2136,7 @@ function plannerAction(db,uid,a){
   const day=a.day||'',start=day?a.start||'':'',end=start?a.end||'':''
   ensure(day?validDate(day+'T'+(start||'00:00'))&&+day.slice(0,4)>=1900&&+day.slice(0,4)<=9998:task,'date')
   ensure(!end||validDate(day+'T'+end)&&end>start,'end')
-  const minutes=end?timeNum(end)-timeNum(start):0
+  const minutes=end?(momentAt(day+'T'+end)-momentAt(day+'T'+start))/60000:0
   const repeat=p||!day?'once':a.repeat||'once'
   ensure(['once','daily','weekly','monthly','workdays'].includes(repeat))
   const n=repeat==='once'?1:num(a.count,2,52)
@@ -2125,10 +2151,15 @@ function plannerAction(db,uid,a){
   for(let j=0;j<n;j++){
     if(j)d=repeat==='monthly'?addMonth(day,j):datePlus(repeat==='weekly'?7:1,d)
     if(repeat==='workdays')while([0,6].includes(new Date(d+'T12:00Z').getUTCDay()))d=datePlus(1,d)
-    if(d)ensure(validDate(d+'T00:00'),'date')
+    if(d){
+      const first=d+'T'+(start||'00:00')
+      ensure(validSlot(first),'date')
+      if(end)ensure(validSlot(d+'T'+end),'date')
+      template.minutes=end?(momentAt(d+'T'+end)-momentAt(first))/60000:0
+    }
     if(template.busy){
       const at=d+'T'+(start||'00:00')
-      ensure(!db.bookings.some(b=>active(b)&&[b.client,b.provider].includes(uid)&&overlap(at,start?minutes:1440,b.at,b.minutes)),'collision')
+      ensure(!db.bookings.some(b=>active(b)&&[b.client,b.provider].includes(uid)&&overlap(at,start?template.minutes:dayMinutes(d),b.at,b.minutes)),'collision')
     }
     rows.push({...template,steps:template.steps.map(s=>({...s})),day:d,id:p?.id||id()})
   }
@@ -2136,13 +2167,34 @@ function plannerAction(db,uid,a){
   db.plans.push(...rows)
   return rows[0].id
 }
+function isEligibleOffer(x,o,at){
+  return x&&x.kind==='request'&&o.at>at&&o.at.slice(0,10)<=x.deadline&&validDate(o.at)&&(!hand(x)||o.at===x.meet)
+}
+function retireOffers(state){
+  const at=now()
+  let changed=false
+  for(const o of state.offers){
+    if(o.status!=='open')continue
+    const x=state.listings.find(x=>x.id===o.listing)
+    const blocked=x&&contactBlocked(state,o.by,x.owner)
+    if(!blocked&&isEligibleOffer(x,o,at))continue
+    changed=true
+    o.status=blocked?'closed':'expired'
+    o.resolved=true
+    if(x&&!blocked&&o.at>at)pushNews(state,o.by,x,'offerExpired',{at:o.at})
+  }
+  return changed
+}
+function contactBlocked(state,a,b){
+  return !state.people[a]||!state.people[b]||state.people[a].blocked.includes(b)||state.people[b].blocked.includes(a)
+}
 function updateQueue(db){
   let changed=false
   for(const r of db.asks){
     if(r.status!=='pending')continue
     const x=db.listings.find(x=>x.id===r.listing)
     const prev=r.prev&&db.bookings.find(b=>b.id===r.prev)
-    const unavailable=!x||x.closed||x.hidden||!allowsTime(x,r.at,r.proposal)||r.price!==x.price||r.minutes!==x.minutes||
+    const unavailable=!x||x.closed||x.hidden||!allowsTime(x,r.at,r.proposal)||contactBlocked(db,r.provider,r.client)||r.price!==(r.prev?prev?.price:x.price)||r.minutes!==x.minutes||
       r.prev&&(!prev||!active(prev)||prev.at<=now()||prev.at!==r.old)
     const status=r.at<=now()?'expired':unavailable?'closed':available(db,x,r.at,r.prev)<=0?'full':
       db.bookings.some(b=>active(b)&&b.id!==r.prev&&(b.client===r.client||b.provider===r.client)&&overlap(b.at,b.minutes,r.at,r.minutes))||conflict(db,r.client,r.at,r.minutes)?'clash':''
@@ -2166,7 +2218,7 @@ const commitChange=runChange
 
 
 const overlap = (at,duration,other,minutes)=>{
-  const diff=(Date.parse(at+'Z')-Date.parse(other+'Z'))/60000
+  const diff=(elapsedStamp(at)-elapsedStamp(other))/60000
   return diff<Math.max(1,minutes||0)&&diff> -Math.max(1,duration||0)
 }
 const id = ()=>[...crypto.getRandomValues(new Uint8Array(12))].map(v=>v.toString(16).padStart(2,'0')).join('')
@@ -2206,7 +2258,7 @@ function apply(db,uid,a){
 
 
   function checkTime(x,at,client,except,proposal=false){
-    ensure(allowsTime(x,at,proposal)&&at>now()&&validDate(at),'expired')
+    ensure(allowsTime(x,at,proposal)&&at>now()&&validSlot(at),'expired')
     ensure(available(db,x,at,except)>0,'full')
     ensure(!db.bookings.some(b=>b.id!==except&&active(b)&&b.listing===x.id&&b.client===client&&b.at===at),'duplicate')
     const collision=db.bookings.some(b=>b.id!==except&&active(b)&&
@@ -2227,7 +2279,7 @@ function apply(db,uid,a){
     case 'addOpening':{
       ensure(mine&&item.kind==='service'&&!item.hidden&&!item.closed)
       ensure(!flexible(item))
-      ensure(validDate(a.at)&&a.at>now(),'expired')
+      ensure(validSlot(a.at)&&a.at>now(),'expired')
       ensure(available(db,item,a.at)>0&&!item.slots.some(at=>at>now()&&overlap(at,item.minutes,a.at,item.minutes)),'collision')
       const slots=item.slots.filter(at=>at>now())
       ensure(slots.length<90,'slots')
@@ -2284,10 +2336,11 @@ function apply(db,uid,a){
         if(flexible(listing)){ensure(!listing.slots.length);listing.capacity=1}
         else ensure(listing.slots.some(at=>at>now()),'expired')
         for(const at of listing.slots){
-          ensure(validDate(at)&&(at>now()||item?.slots.includes(at)),'expired')
+          ensure((at>now()?validSlot(at):item?.slots.includes(at)),'expired')
           ensure(db.bookings.filter(b=>active(b)&&b.listing===listing.id&&b.at===at).length<=listing.capacity,'occupied')
         }
         for(const b of db.bookings.filter(b=>b.listing===listing.id&&active(b)&&b.at>now())){
+          if(flexible(listing))ensure(db.bookings.filter(other=>other.listing===listing.id&&active(other)&&other.at===b.at).length<=listing.capacity,'occupied')
           ensure((flexible(listing)||listing.slots.includes(b.at))&&listing.minutes===b.minutes,'occupied')
         }
         const near=listing.slots.filter(at=>at>now())
@@ -2298,7 +2351,12 @@ function apply(db,uid,a){
       }
       connectOffer(db,listing,item,a)
       user.name=listing.name
-      if(flexible(listing))db.waiting=db.waiting.filter(w=>w.listing!==listing.id)
+        if(item&&kind==='service'){
+          for(const w of db.waiting.filter(w=>w.listing===item.id&&w.at&&w.at>now()&&!listing.slots.includes(w.at))){
+            db.events=db.events.filter(e=>!(e.to===w.uid&&e.type==='opening'&&e.listing===item.id&&e.at===w.at))
+            pushNews(db,w.uid,listing,'waitRemoved',{at:w.at})
+          }
+        }
       db.listings.filter(x=>x.owner===uid).forEach(x=>x.name=user.name)
       if(!item)db.listings.unshift(listing)
       else db.listings[db.listings.indexOf(item)]=listing
@@ -2332,9 +2390,9 @@ function apply(db,uid,a){
       user.blocked=user.blocked.filter(v=>v!==a.other)
       if(a.value){
         user.blocked.push(a.other)
-        for(const r of db.asks.filter(r=>r.provider===uid&&r.client===a.other&&isOpen(r))){
-          r.status='declined'
-          requestMessage(db,r,uid,r.client,r.status)
+        for(const r of db.asks.filter(r=>isOpen(r)&&((r.provider===uid&&r.client===a.other)||(r.provider===a.other&&r.client===uid)))){
+          r.status=r.provider===uid?'declined':'withdrawn'
+          requestMessage(db,r,uid,a.other,r.status)
         }
       }
       break
@@ -2352,7 +2410,7 @@ function apply(db,uid,a){
       ensure(!open.some(r=>r.at===a.at||prev&&prev===r.prev),'duplicate')
       ensure(open.length<2&&sent.filter(r=>stamp-r.created<600000).length<6,'limit')
       const r={id:id(),listing:item.id,client:uid,provider,at:a.at,prev,old:prev?book.at:'',created:stamp,
-         proposal,price:item.price,minutes:item.minutes,note:clean(a.note||'',320,0),status:'pending'}
+         proposal,price:prev?book.price:item.price,minutes:item.minutes,note:clean(a.note||'',320,0),status:'pending'}
       if(a.fromWait){
         ensure(!proposal)
         const w=db.waiting.find(w=>w.uid===uid&&w.listing===item.id)
@@ -2371,7 +2429,9 @@ function apply(db,uid,a){
       const incoming=a.type!=='withdraw'
       ensure((incoming?r.provider:r.client)===uid&&x&&x.owner===r.provider)
       if(a.type==='approve'){
-        ensure(!x.hidden&&!x.closed&&x.price===r.price&&x.minutes===r.minutes&&!user.blocked.includes(r.client),'expired')
+        ensure(!contactBlocked(db,uid,r.client),'blocked')
+        const price=r.prev?db.bookings.find(b=>b.id===r.prev)?.price:x.price
+        ensure(!x.hidden&&!x.closed&&price===r.price&&x.minutes===r.minutes,'expired')
         checkTime(x,r.at,r.client,r.prev,r.proposal)
         if(r.prev){
           const b=db.bookings.find(b=>b.id===r.prev)
@@ -2454,7 +2514,7 @@ function apply(db,uid,a){
         ensure(!conflict(db,uid,a.at,item.minutes)&&!db.bookings.some(b=>active(b)&&[b.client,b.provider].includes(uid)&&overlap(b.at,b.minutes,a.at,item.minutes)),'collision')
       }
       ensure(!db.offers.some(o=>o.by===uid&&o.listing===item.id&&o.status==='open'),'duplicate')
-      ensure(validDate(a.at)&&a.at>now()&&a.at.slice(0,10)<=item.deadline,'expired')
+      ensure(validSlot(a.at)&&a.at>now()&&a.at.slice(0,10)<=item.deadline,'expired')
       const offer={id:id(),listing:item.id,by:uid,at:a.at,price:num(a.price,0,9999999),body:clean(a.body,500),status:'open'}
       db.offers.push(offer)
       tell(item.owner,item,offer.body+' · '+(hand(item)?freeLabel():offer.price+' RSD')+' · '+offer.at.replace('T',' '))
@@ -2462,7 +2522,7 @@ function apply(db,uid,a){
     }
     case 'accept':{
       const offer=db.offers.find(o=>o.id===a.offer)
-      ensure(mine&&item.deadline>=datePlus(0)&&!item.closed&&!item.hidden&&offer?.listing===item.id&&offer.status==='open'&&offer.at>now(),'expired')
+      ensure(mine&&item.deadline>=datePlus(0)&&!item.closed&&!item.hidden&&offer?.listing===item.id&&offer.status==='open'&&isEligibleOffer(item,offer,now()),'expired')
       const duration=hand(item)?item.minutes:60
       ensure(!user.blocked.includes(offer.by)&&!db.people[offer.by].blocked.includes(uid),'blocked')
       if(hand(item))ensure(item.meet===offer.at&&offer.price===0)
@@ -2570,6 +2630,7 @@ function problem(error){
     limit:t('Legfeljebb két nyitott kérésed lehet egy szolgáltatónál. Sűrű próbálkozásnál várj 10 percet.','Najviše dva otvorena zahteva po pružaocu. Ako često pokušavaš, sačekaj 10 minuta.'),
     full:t('Közben betelt az időpont. Válassz másikat!','Termin je popunjen. Izaberi drugi.'),
     duplicate:t('Már jelentkeztél.','Već si se prijavio/la.'),
+    localTime:t('Ez a helyi időpont nem egyértelmű vagy nem létezik. Válassz másik időpontot.','Termin nije jednoznačan ili ne postoji. Izaberi drugi termin.'),
     expired:t('Ellenőrizd a kiválasztott időpontot és a határidőt.','Proveri izabrani termin i rok.'),
     occupied:t('Foglalt időpontot csak a foglalás rendezése után módosíthatsz.','Prvo izmeni postojeće rezervacije.'),
     collision:t('Időpontütközés. Válassz másik időpontot!','Termini se preklapaju. Izaberi drugi termin.'),
@@ -2622,7 +2683,7 @@ function refreshSamples(state){
   for(const [id,p] of Object.entries(state.people))if(!p.favorites)state.people[id]={...member(p.name),...p}
   upgrade(state)
   const seeded=communitySamples(state),purged=sweepRequests(state),refreshed=renewCommunity(state),cleaned=cleanWaiting(state)
-  const changed=updateQueue(state)
+  const retired=retireOffers(state),changed=updateQueue(state)||retired
   for(const p of Object.values(state.people))p.alarmRead??=''
   if(state.demoDay===datePlus(0))return purged||changed||migrated||seeded||refreshed||cleaned
   const samples=seed().listings
@@ -3209,7 +3270,7 @@ function drawSlots(add=false){
 function addDate(){
   const e=$('#editor').elements
   const at=e.slotday.value+'T'+e.time.value
-  ensure(validDate(at)&&at>now(),'expired')
+  ensure(validSlot(at)&&at>now(),'expired')
   const adding=Array.from({length:e.repeat.checked?4:1},(_,n)=>datePlus(7*n,e.slotday.value)+'T'+e.time.value)
   const next=[...new Set([...draftSlots,...adding])].sort()
   ensure(next.length<=90,'slots')
@@ -3304,9 +3365,11 @@ function showAlerts(){
   const labels={booked:t('Új foglalás','Nova rezervacija'),confirmed:t('Sikeres foglalás','Rezervisano'),cancel:t('Foglalás lemondva','Rezervacija otkazana'),chat:t('Új üzenet','Nova poruka'),review:t('Új értékelés','Nova ocena'),free:t('Felszabadult időpont','Oslobođen termin'),newtime:t('Új időpont','Novi termin'),service:t('Új szolgáltatás','Nova usluga'),request:t('Új kérés','Novi zahtev'),move:t('Átfoglalás','Promena termina'),done:t('Teljesített foglalás','Završeno')}
   labels.ready=t('Meghirdették, ami érdekelt','Objavljena je tražena usluga')
   labels.opening=t('Szabad időpont a várólistáról','Slobodan termin sa liste')
-  const soon=db.bookings.filter(b=>myBooking(b)&&active(b)&&b.at>now()&&Date.parse(b.at+'Z')-Date.parse(now()+'Z')<=86400000)
+  labels.waitRemoved=t('A figyelt időpont megszűnt','Praćeni termin je uklonjen')
+  labels.offerExpired=t('A határidő változott, új ajánlatot tehetsz','Rok je promenjen, pošalji novu ponudu')
+  const soon=db.bookings.filter(b=>myBooking(b)&&active(b)&&b.at>now()&&elapsedStamp(b.at)-Date.now()<=86400000)
   const rows=duePlans().map(p=>rowAction('planEdit','BellRing',txt(p.title),dayTime(p),p.id)).join('')+soon.map(b=>rowAction('bookings','CalendarClock',txt(title(find(b.listing))),when(b.at))).join('')+
-     myEvents().slice(0,60).map(e=>e.type==='opening'?rowAction('match','BellRing',labels.opening+' · '+txt(title(e)),when(e.at),e.listing+'|'+e.at):rowAction(e.type==='chat'?'chat':(['ready','review','free','newtime','service','request'].includes(e.type)?'detail':'bookings'),e.type==='chat'?'MessageCircle':'Bell',labels[e.type]+' · '+txt(title(e)),e.at?when(e.at):fmtTime(e.stamp),e.listing+(e.other?'|'+e.other:''))).join('')
+     myEvents().slice(0,60).map(e=>e.type==='opening'?rowAction('match','BellRing',labels.opening+' · '+txt(title(e)),when(e.at),e.listing+'|'+e.at):rowAction(e.type==='chat'?'chat':(['waitRemoved','offerExpired','ready','review','free','newtime','service','request'].includes(e.type)?'detail':'bookings'),e.type==='chat'?'MessageCircle':'Bell',labels[e.type]+' · '+txt(title(e)),e.at?when(e.at):fmtTime(e.stamp),e.listing+(e.other?'|'+e.other:''))).join('')
   openPanel('alerts',t('Értesítések','Obaveštenja'),`<div class="menu">${rowAction('watch','Settings2',t('Kategóriák figyelése','Prati kategorije'))}${rows||empty('Bell',t('Nincs új értesítés','Nema novih obaveštenja'),t('Itt követheted a foglalásaidat és a figyelt kategóriákat.','Ovde prati rezervacije i odabrane kategorije.'))}</div>`)
 }
 function bookingForm(x,b){
@@ -3371,13 +3434,13 @@ function contactBar(x,byMessage){
 
 function requestOffers(x){
   const offers=db.offers.filter(o=>o.listing===x.id&&(o.by===uid||own(x)))
-  const status={accepted:t('Elfogadva','Prihvaćeno'),closed:t('Lezárva','Zatvoreno'),canceled:t('Lemondva','Otkazano'),open:t('Elküldve','Poslato')}
-  const rows=offers.map(o=>`<div class="offer stack"><div class="row split"><strong>${txt(nameFor(o.by))} · ${money(o.price)}</strong><small>${status[o.status]}</small></div>
+  const status={expired:t('Lejárt','Isteklo'),accepted:t('Elfogadva','Prihvaćeno'),closed:t('Lezárva','Zatvoreno'),canceled:t('Lemondva','Otkazano'),open:t('Elküldve','Poslato')}
+  const rows=offers.map(o=>`<div class="offer stack" data-offer="${o.id}" data-state="${o.status}"><div class="row split"><strong>${txt(nameFor(o.by))} · ${money(o.price)}</strong><small>${status[o.status]}</small></div>
     <div>${when(o.at)}</div><p>${txt(o.body)}</p>
     <div class="dual">${button('chat',t('Üzenet','Poruka'),'MessageCircle','btn',x.id+'|'+(own(x)?o.by:x.owner))}
-    ${own(x)&&o.status==='open'&&openItem(x)&&o.at>now()?button('accept',t('Elfogadom','Prihvati'),'Check','btn primary',o.id):''}</div></div>`).join('')
+    ${own(x)&&o.status==='open'&&openItem(x)&&isEligibleOffer(x,o,now())?button('accept',t('Elfogadom','Prihvati'),'Check','btn primary',o.id):''}</div></div>`).join('')
   if(own(x))return `<h3>${t('Beérkezett ajánlatok','Dobijene ponude')}</h3>${rows||'<p>'+t('Még nincs ajánlat.','Još nema ponuda.')+'</p>'}`
-  if(!openItem(x)||offers.some(o=>o.status==='open'))return rows
+  if(contactBlocked(db,uid,x.owner)||!openItem(x)||offers.some(o=>o.status==='open'))return rows
   return rows+`<form id="offer" class="stack"><h3>${t('Ajánlatot teszek','Pošalji ponudu')}</h3>
     <div class="cols">${field(t('Ajánlott ár (RSD)','Cena (RSD)'),input('price',x.price||'','required type="number" min="0" max="9999999"'))}
     ${field(t('Javasolt kezdés','Predloženi termin'),input('at','','required type="datetime-local" min="'+now()+'" max="'+x.deadline+'T23:59"'))}</div>
@@ -3500,6 +3563,7 @@ function chatStatus(m,day,time){
   return `<div class="chatStatus ${m.kind}">
     <strong>${icon(m.kind==='approved'?'CircleCheck':'Clock',17)} ${requestLabel(m.kind)}</strong>
     ${at?`<div><span>${t('Időpont','Termin')}</span><b>${dateLabel(at,true)} · ${at.slice(11)}</b></div>`:''}
+    ${m.kind==='approved'&&b?'<div><span>'+t('Foglalási ár','Cena rezervacije')+'</span><b>'+(freeKind(find(b.listing))?freeLabel():money(b.price))+'</b></div>':''}
     <div><span>${action}</span><span>${dateLabel(day)} · ${time}</span></div>
     ${canOpen?button('bookingInfo',t('Foglalás megnyitása','Otvori rezervaciju'),'CalendarCheck','btn sm openBooking',b.id):''}
   </div>`
@@ -3686,6 +3750,7 @@ function requestCardMini(r,inChat=false){
     ${r.fromWait?`<span class="localLabel">${icon('BellRing',15)}${t('Várólistáról','Sa liste čekanja')}</span>`:''}
     ${!inChat?`<span class="relation ${provider?'sent':'own'}">${provider?t('Hozzám érkezett','Primljeno'):t('Én kértem','Moj zahtev')}</span><strong>${txt(nameFor(other))} · ${txt(title(x))}</strong>`:''}
     <div class="reqdate">${r.prev?`<small>${t('Eredeti időpont','Prvobitni termin')} · ${when(r.old)}</small>`:''}<span>${r.prev?t('Kért időpont','Traženi termin'):t('Időpont','Termin')}</span><strong>${dateLabel(r.at,true)} · ${r.at.slice(11)}${r.minutes?' · '+timeLabel(r):''}</strong></div>
+    ${x.kind==='service'?'<small>'+t('Ár','Cena')+' · '+(freeKind(x)?freeLabel():money(r.price))+'</small>':''}
     ${r.note?'<p>'+txt(r.note)+'</p>':''}
     <div class="row wraprow">
     ${isOpen(r)?provider?
@@ -3795,13 +3860,15 @@ function jumpForm(p){
 }
 const duePlans=()=>minePlans().filter(p=>!p.done&&p.alarm>=0&&p.day&&p.day>=datePlus(0)&&addTime(p.day+'T'+(p.start||'09:00'),-p.alarm)<=now())
 function calendarDownload(p){
-  const stamp=s=>s.replace(/[-:]/g,'')+'00'
+  const stamp=ms=>new Date(ms).toISOString().replace(/[-:]/g,'').split('.')[0]+'Z'
   const safe=s=>s.replace(/[\\,;]/g,'\\$&').replace(/\r?\n/g,'\\n')
   const start=p.day+'T'+p.start
   const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Voj.work//Topolya//HU','BEGIN:VEVENT','UID:'+p.id+'@voj.work','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z']
   if(p.start){
-    lines.push('DTSTART;TZID=Europe/Belgrade:'+stamp(start))
-    if(p.minutes)lines.push('DTEND;TZID=Europe/Belgrade:'+stamp(addTime(start,p.minutes)))
+    const instant=momentAt(start)
+    if(!Number.isFinite(instant))return problem(new Error('localTime'))
+    lines.push('DTSTART:'+stamp(instant))
+    if(p.minutes)lines.push('DTEND:'+stamp(instant+p.minutes*60000))
   }else lines.push('DTSTART;VALUE=DATE:'+p.day.replaceAll('-',''),'DTEND;VALUE=DATE:'+datePlus(1,p.day).replaceAll('-',''))
   lines.push('SUMMARY:'+safe(p.title),'LOCATION:'+safe(p.place||''),'DESCRIPTION:'+safe([p.note,...(p.steps||[]).map(s=>(s.done?'✓ ':'○ ')+s.text)].filter(Boolean).join('\n')))
   if(p.alarm>=0){
@@ -3905,11 +3972,11 @@ function chat(k){
   const chips=training(x)?(own(x)?[t('Mikor tudnál kezdeni?','Kada možeš da počneš?'),t('Megbeszéltük!','Dogovoreno!')]:[t('Mikor kezdhetek?','Kada mogu da počnem?'),t('Mit vigyek magammal?','Šta da ponesem?')]):own(x)?[t('Megfelel ez az időpont?','Da li ti termin odgovara?'),t('Rendben, várlak!','U redu, čekam te!'),t('Köszönöm!','Hvala!')]:
     [t('Mikor van szabad időpontod?','Kada imaš slobodan termin?'),t('Mennyibe kerül?','Koliko košta?'),t('Köszönöm!','Hvala!')]
   openPanel('chat',`<span class="face">${initial(nameFor(other))}</span> ${txt(nameFor(other))}`,`<div class="chatwrap">
-    <div class="row anchor"><button class="row grow" ${x.archived?'disabled':'data-action="detail"'} data-id="${listing}"><span class="tinyphoto">${photoMarkup(x)}</span><span class="grow">${txt(title(x))}<small>${x.archived?t('Lezárt kérés','Završen zahtev'):townName(x.town)+' · '+listingCost(x)}</small></span></button>
+    <div class="row anchor"><button class="row grow" ${x.archived?'disabled':'data-action="detail"'} data-id="${listing}"><span class="tinyphoto">${photoMarkup(x)}</span><span class="grow">${txt(title(x))}<small>${x.archived?t('Lezárt kérés','Završen zahtev'):townName(x.town)+(x.kind==='service'?'':' · '+listingCost(x))}</small></span></button>
     ${ib('pin',pinned?t('Rögzítés feloldása','Otkači'):t('Rögzítés','Zakači'),'Pin',k,'iconbtn '+(pinned?'purple':''),pinned?'currentColor':'none')}
     ${ib('chatOptions',t('Továbbiak','Više'),'MoreHorizontal',k)}</div>
     <div class="conversation" role="log" aria-live="polite">${conversation(k)}</div>
-    ${blocked?button('toggleBlock',t('Tiltás feloldása','Odblokiraj'),'Undo2','btn',k):`<div class="quickReplies">${chatAppointment(x,other,blocked)}${chips.map(v=>button('quickReply',v,'','chip',v)).join('')}</div>
+    ${blocked?button('toggleBlock',t('Tiltás feloldása','Odblokiraj'),'Undo2','btn',k):db.people[other]?.blocked.includes(uid)?'<p class="softEmpty">'+t('A beszélgetés lezárult.','Razgovor je završen.')+'</p>':`<div class="quickReplies">${chatAppointment(x,other,blocked)}${chips.map(v=>button('quickReply',v,'','chip',v)).join('')}</div>
     <form id="chat" class="row"><textarea name="body" rows="1" maxlength="1200" required autocomplete="off" placeholder="${t('Üzenet írása…','Napiši poruku…')}" aria-label="${t('Üzenet','Poruka')}">${txt(drafts.get(draftKey(k)))}</textarea>
       <button class="btn primary" aria-label="${t('Küldés','Pošalji')}">${icon('Send',20)}</button></form>`}
     </div>`,k)
@@ -4115,7 +4182,7 @@ async function extras(name,i,el){
       input.focus();break
     }
     case 'blockConfirm':
-      openPanel('confirm',t('Letiltod a felhasználót?','Blokirati korisnika?'),`<div class="stack"><p>${t('A beérkezett kéréseit elutasítod. A már elfogadott időpontok megmaradnak.','Otvoreni zahtevi se odbijaju. Potvrđeni termini ostaju.')}</p>
+      openPanel('confirm',t('Letiltod a felhasználót?','Blokirati korisnika?'),`<div class="stack"><p>${t('A függő kérések mindkét irányban megszűnnek. A már elfogadott időpontok megmaradnak.','Otvoreni zahtevi se zatvaraju u oba smera. Potvrđeni termini ostaju.')}</p>
         <div class="dual">${button('chat',t('Mégse','Nazad'),'','btn',i)}${button('toggleBlock',t('Tiltás','Blokiraj'),'ShieldCheck','btn primary',i)}</div></div>`);break
     case 'toggleBlock':{
       const other=i.split('|')[1]
@@ -4355,7 +4422,7 @@ async function action(name,i,element){
     case 'cancel':confirmAction('cancel',i,t('Lemondod az időpontot?','Otkazati termin?'),title(find(byId(i).listing))+' · '+when(byId(i).at),t('Lemondás','Otkaži'));break
     case 'move':{
       const b=byId(i)
-      openPanel('move',t('Másik időpont','Promeni termin'),bookingForm(find(b.listing),b),b.listing)
+      openPanel('move',t('Másik időpont','Promeni termin'),'<p class="meta">'+t('Eredeti ár','Prvobitna cena')+' · '+(freeKind(find(b.listing))?freeLabel():money(b.price))+'</p>'+bookingForm(find(b.listing),b),b.listing)
       break
     }
     case 'ical':calendarFile(byId(i));break
@@ -5694,7 +5761,7 @@ function contactGuard(s){
 function communityChange(state,who,a,x){
   if(a.type==='neighborNew'){
     const town=num(a.town,0,towns.length-1)
-    ensure(town!==23&&eligible(a.zone,town)&&validDate(a.meet)&&a.meet>now(),'expired')
+    ensure(town!==23&&eligible(a.zone,town)&&validSlot(a.meet)&&a.meet>now(),'expired')
     const name=state.people[who].name,title=clean(a.title,72,2),desc=clean(a.desc,420,2)
     contactGuard(title);contactGuard(desc)
     if(a.listing)ensure(x&&x.owner===who&&hand(x)&&!x.closed&&!x.hidden&&!state.offers.some(o=>o.listing===x.id&&o.status==='open'),'occupied')
@@ -5735,7 +5802,7 @@ function pushNews(state,to,x,type,fields={}){
   state.events.length=Math.min(1200,state.events.length)
 }
 function visibleWait(state,w,x){
-  return state.people[w.uid]&&x&&!x.hidden&&x.kind==='service'&&!flexible(x)&&x.owner!==w.uid&&(!w.until||w.until>=datePlus(0))&&(!w.at||w.at>now())&&
+  return state.people[w.uid]&&x&&!x.hidden&&x.kind==='service'&&!flexible(x)&&x.owner!==w.uid&&(!w.until||w.until>=datePlus(0))&&(!w.at||w.at>now()&&x.slots.includes(w.at))&&
     !state.people[x.owner].blocked.includes(w.uid)&&!state.people[w.uid].blocked.includes(x.owner)
 }
 function fitsWait(w,at){
@@ -5799,8 +5866,10 @@ function runChange(state,who,a){
   upgrade(state)
   const changes=['addOpening','cancel','approve','publish','toggle','close','planSave','planDelete','complete','accept','defer','block']
   const before=changes.includes(a.type)&&state.waiting.length?waitSnapshot(state):null
+  retireOffers(state)
   const result=apply(state,who,a)
   if(['done','close','cancel'].includes(a.type))sweepRequests(state)
+  retireOffers(state)
   updateQueue(state)
   fillOpenings(state,before,a)
   return result
@@ -5976,6 +6045,13 @@ function updateExpiredPanel(){
 
 
   }
+  if(panel==='detail'&&!dialog.querySelector('#offer')&&find(key)&&!find(key).archived&&
+      Array.from(dialog.querySelectorAll('[data-offer]')).some(row=>db.offers.find(o=>o.id===row.dataset.offer)?.status!==row.dataset.state)){
+    const top=dialog.querySelector('.inside')?.scrollTop||0
+    detail(key)
+    const inside=dialog.querySelector('.inside')
+    if(inside)inside.scrollTop=top
+  }
   if(['neighbor','detail'].includes(panel)&&(!find(key)||find(key).archived)){
     closePanel()
     render()
@@ -5991,7 +6067,7 @@ function deepLink(){
   if(['help','workshop','need'].includes(local))return showLocal(local)
   if(route.has('meghivo')&&invitation(route))return
   const i=new URLSearchParams(location.hash.slice(1)).get('item')
-  if(i&&find(i))detail(i)
+  if(i){if(find(i)&&!find(i).hidden)detail(i);else setTimeout(()=>toast(t('A hirdetés ezen az eszközön nem érhető el.','Oglas nije dostupan na ovom uređaju.')),100)}
 }
 async function start(){
   if(isolated)memoryOnly=true;else try{storage=await localDatabase()}catch{memoryOnly=true}
@@ -6018,7 +6094,7 @@ async function start(){
     if(document.hidden||pending||!db)return
     try{
       const at=now()
-      if(db.demoDay!==datePlus(0)||db.asks.some(r=>r.status==='pending'&&r.at<=now())||db.listings.some(x=>expiredRequest(x,at)))await sync()
+      if(db.demoDay!==datePlus(0)||db.asks.some(r=>r.status==='pending'&&r.at<=now())||db.offers.some(o=>o.status==='open'&&o.at<=at)||db.listings.some(x=>expiredRequest(x,at)))await sync()
       updateExpiredPanel()
       if(!panel&&!document.activeElement.closest('input,select,textarea')&&!$('#fastTask [name=title]')?.value){
         if(['bookings','dashboard'].includes(page))render()
