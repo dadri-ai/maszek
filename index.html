@@ -1599,6 +1599,76 @@ dialog :focus:not(:focus-visible){outline:none}
  .neighborRow{gap:7px}
 }
 
+
+
+.communityBanner{
+  color:#103823;position:relative;isolation:isolate;container-type:inline-size;
+  width:min(100%,630px);margin:clamp(10px,1.2vw,18px) auto 0;border-radius:22px;overflow:hidden;
+  border:1.5px solid #62c69c;background:linear-gradient(#ccfae7,#f2f8ff 35%,#ecfbee 80%,#e2faeb);
+  box-shadow:0 4px 15px #144c3e0b
+}
+.communityHeading{width:100%;display:flex;align-items:center;justify-content:center;gap:1.7cqw;padding:2.1cqw 2cqw .8cqw;position:relative;z-index:1}
+.communityHeading strong{font-size:clamp(1.09rem,5.25cqw,1.65rem);letter-spacing:-.042em;line-height:1.14;font-weight:790}
+.communityHeading>.icon{width:6.8cqw;height:6.8cqw;flex:none;stroke-width:2}
+.bannerSwallow{position:relative;width:17cqw;aspect-ratio:2.45;mix-blend-mode:multiply;overflow:hidden;flex:none}
+.bannerSwallow img{display:block;position:absolute;width:571%;max-width:none;height:auto;left:-442%;top:-31%;pointer-events:none}
+.communityPicture{position:relative;aspect-ratio:1803/513;overflow:hidden;mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent)}
+.communityPicture .trio{display:block;position:absolute;max-width:none;width:101.89%;height:auto;left:-.94%;top:-34.5%}
+.communityPicture .mill{position:absolute;left:28.65%;top:10.85%;width:5.73%;height:auto}
+.sails{transform-origin:50% 50%;transform:rotate(42deg)}
+.communityChoices{display:grid;grid-template-columns:1.08fr .98fr 1fr;gap:1.2cqw;padding:0 1.8cqw .8cqw;margin-top:-1.25cqw}
+.communityChoices button{display:flex;align-items:center;padding:0;min-width:0;min-height:46px;touch-action:manipulation}
+.communityChoices button::before{position:absolute;top:20%;bottom:0;width:33.333%;content:""}
+.communityChoices button:first-child::before{left:0}
+.communityChoices button:nth-child(2)::before{left:33.333%}
+.communityChoices button:last-child::before{right:0}
+.communityChoices span{position:relative;pointer-events:none;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:1cqw;width:100%;min-height:clamp(35px,9.6cqw,44px);background:#fffffff5;border:1px solid #81cfa5;box-shadow:0 3px 7px #36885820;border-radius:99px;font-size:clamp(.76rem,3.58cqw,1.03rem);font-weight:735;letter-spacing:-.033em;line-height:1.15;padding:5px 1px;transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
+.communityChoices .icon{flex:none;width:clamp(15px,4.7cqw,21px);height:auto;stroke-width:2}
+.communityChoices .icon:last-child{width:clamp(11px,3.35cqw,15px);margin-left:-.6cqw;stroke-width:2.6}
+.communityChoices button:active span{transform:scale(.962);background:#ddf9ea;box-shadow:0 1px 3px #26884d25}
+@media(hover:hover){.communityChoices button:hover span{background:#f4fff9;border-color:#319769}}
+@container(max-width:340px){.communityChoices .icon:last-child{display:none}.communityChoices span{gap:.7cqw}.communityHeading strong{font-size:1rem}}
+@container(max-width:283px){.communityChoices span{flex-direction:column}.communityHeading strong{font-size:.93rem}}
+@media(prefers-reduced-motion:no-preference){
+ .bannerSwallow{animation:swiftWing 9s ease-in-out infinite alternate}
+ .sails{animation:gentleWind 36s linear infinite}
+ @keyframes swiftWing{0%,28%{transform:translate(0,0)}63%{transform:translate(3%, -7%) rotate(-4deg)}100%{transform:translate(7%,1%) rotate(3deg)}}
+ @keyframes gentleWind{to{transform:rotate(402deg)}}
+}
+dialog.localHub{height:min(75vh,650px);height:min(75svh,650px);overflow:hidden}
+.localHub #window{height:100%;max-height:100%}
+.localHub .inside{flex:1;overscroll-behavior:contain;overflow-anchor:none;scrollbar-width:none}
+.localHub .inside::-webkit-scrollbar{display:none}
+.localHub .newsTabs{isolation:isolate}
+.localHub .newsTab{transition:background-color .18s,color .18s,box-shadow .18s;touch-action:manipulation}
+@media(max-width:575px){
+ dialog.localHub{height:min(86vh,660px);height:min(86svh,660px)}
+ .communityBanner{border-radius:18px}
+}
+@media(max-height:530px){dialog.localHub{height:90vh;height:90svh}}
+.scopeContent{overflow-anchor:none}
+
+
+/* Leave the layout viewport stable while the software keyboard animates. */
+html,body{overscroll-behavior-y:none}
+#bottom{z-index:30;transform:translateZ(0);backface-visibility:hidden;touch-action:manipulation}
+#bottom button{touch-action:none;user-select:none;-webkit-user-select:none}
+#bottom .tapDown{transform:scale(.94);transition-duration:80ms}
+@media(pointer:coarse) and (max-width:950px){
+ #bottom{transition:opacity .14s ease}
+ .typingNow #bottom{opacity:0;pointer-events:none;visibility:hidden}
+ input:not([type=checkbox],[type=radio]),textarea,select{font-size:max(16px,1rem)}
+}
+.communityChoices button:active:not(.stretched,.cat,.texttitle){transform:none}
+.pullRefresh{position:fixed;pointer-events:none;z-index:45;display:grid;place-items:center;width:42px;height:42px;left:50%;top:calc(env(safe-area-inset-top,0px) - 49px);margin-left:-21px;background:#fff;color:#5a40d7;border-radius:50%;box-shadow:0 4px 18px #28235322;opacity:0;transform:translateY(var(--pull,0));transition:transform .21s ease-out,opacity .2s}
+.pullRefresh.tracking{opacity:1;transition:none}
+.pullRefresh.ready{background:#e3fbef;color:#076453}
+.pullRefresh span{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;white-space:nowrap}
+.pullRefresh.busy svg{animation:syncing .78s linear infinite}
+@keyframes syncing{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.pullRefresh.busy svg{animation:none}}
+
+
 </style></head><body>
 <header></header>
 <main class="wrap"><noscript>Voj.work · Kapcsold be a JavaScriptet a böngészőben.</noscript></main>
@@ -2652,18 +2722,29 @@ function results(){
   if(!hasFilter&&page==='favorites')none=empty('Heart',t('Itt lesznek a kedvenceid','Ovde će biti omiljeni oglasi'),t('Koppints a szívre egy hirdetésen, hogy később könnyen megtaláld.','Dodirni srce na oglasu da ga sačuvaš.'),'home',t('Felfedezés','Istraži'))
   const wish=!numHits?wishCallout():''
   if(wish)none=wish
-  return `${page==='home'&&!filters.q&&!filters.cat&&filters.mine==='all'&&!filters.onlyFav&&!filters.group&&!filters.day&&!filters.max&&!coachSearch?localStrip():''}<div class="sectionhead"><h2>${heading}${hasFilter?' <small>('+numHits+')</small>':''}</h2>
+  return `${page==='home'&&!filters.q&&!filters.cat&&!filters.onlyFav&&!filters.group&&!filters.day&&!filters.max&&!coachSearch?localStrip():''}<div class="sectionhead"><h2>${heading}${hasFilter?' <small>('+numHits+')</small>':''}</h2>
      <div class="tools">${isReq?button('createRequest',t('Kérés feladása','Dodaj zahtev'),'Plus','btn primary sm'):button('today',t('Ma elérhető','Danas slobodno'),'CalendarCheck','btn sm today '+(today?'selected':''))}
        ${button('filters',t('Szűrők','Filteri'),'SlidersHorizontal','btn sm '+(filterLabels.length?'selected':''))}
        <label class="sort">${icon('ArrowUpDown',17)}${select('sort',choices,filters.sort)}</label>
      </div></div>
-    ${roleTabs()}
+    ${roleTabs()}<div class="scopeContent">
     ${hasFilter?`<div class="chips">${filterLabels.map(s=>`<span>${txt(s)}</span>`).join('')}${button('clear',t('Törlés','Obriši'),'X','link')}</div>`:''}
     ${numHits?'':none}
     ${services.length?'<div class="grid">'+services.map(card).join('')+'</div>':''}
     ${requests.length?'<div class="requestgrid">'+requests.map(requestCard).join('')+'</div>':''}
     ${page==='home'&&!wish?`<div class="callout"><div><h2>${t('Inkább kérnél ajánlatot?','Želiš da dobiješ ponudu?')}</h2>
-    <p>${t('Írd le, miben kell segítség. A környékbeli szolgáltatók jelentkezhetnek rá.','Opiši šta ti treba i lokalni pružaoci usluga mogu da se jave.')}</p></div>${button('createRequest',t('Kérés feladása','Dodaj zahtev'),'Plus','btn primary')}</div>`:''}`
+    <p>${t('Írd le, miben kell segítség. A környékbeli szolgáltatók jelentkezhetnek rá.','Opiši šta ti treba i lokalni pružaoci usluga mogu da se jave.')}</p></div>${button('createRequest',t('Kérés feladása','Dodaj zahtev'),'Plus','btn primary')}</div>`:''}</div>`
+}
+function refreshLiveResults(){
+  const old=$('#results')
+  const update=document.createElement('template')
+  update.innerHTML=results()
+  const list=update.content.querySelector('.scopeContent')
+  const current=old.querySelector('.scopeContent')
+  if(current&&list)list.style.minHeight=current.style.minHeight
+  const banner=old.querySelector('.communityBanner')
+  if(banner)update.content.querySelector('.communityBanner')?.replaceWith(banner)
+  old.replaceChildren(update.content)
 }
 function render(){
   document.documentElement.lang=language
@@ -2703,6 +2784,28 @@ function refreshResults(){
   scroller.outerHTML=categoriesBar()
   $('.categories').scrollLeft=offset
   $('#results').innerHTML=results()
+
+}
+function softReveal(node){
+  if(!reduced())node?.animate?.([{opacity:.55},{opacity:1}],{duration:165,easing:'ease-out'})
+}
+function switchScope(value){
+  if(filters.mine===value)return
+  const list=$('#results .scopeContent')
+  filters.mine=value
+  if(!list)return refreshResults()
+  const next=document.createElement('template')
+  next.innerHTML=results()
+  // Hold the viewport in place even when the new list only has one row.
+  const min=Math.max(0,Math.ceil(innerHeight-list.getBoundingClientRect().top))
+  list.style.minHeight=min+'px'
+  list.replaceChildren(...next.content.querySelector('.scopeContent').childNodes)
+  for(const btn of all('.roleTabs .seg')){
+    const selected=btn.dataset.id===value
+    btn.classList.toggle('on',selected)
+    btn.setAttribute('aria-pressed',String(selected))
+  }
+  softReveal(list)
 }
 const dialog=$('#dialog')
 const field=(label,contents,hint='')=>`<label class="field"><span>${label}</span>${contents}${hint?'<small>'+hint+'</small>':''}</label>`
@@ -3692,7 +3795,7 @@ async function extras(name,i,el){
     case 'chooseZone':
       startCard(+i)
       break
-    case 'scopeMine':filters.mine=i;refreshResults();break
+    case 'scopeMine':switchScope(i);break
     case 'section':bookingTab=i;render();motion($('.planner').lastElementChild);break
     case 'changeView':viewMode=i;render();motion($('#daylist'));break
     case 'monthToggle':monthOpen=!monthOpen;render();motion($('.calendar'));break
@@ -3851,7 +3954,13 @@ async function action(name,i,element){
       ensure(x&&!own(x)&&openItem(x)&&flexible(x))
       openPanel('proposeTime',t('Időpontjavaslat','Predlog termina'),proposalForm(x),x.id);break
     case 'exit':if(panel==='intro'){introDone();break}if(panel==='welcome')await startWay('skip');else closePanel();break
-    case 'home':case 'bookings':case 'messages':case 'favorites':case 'dashboard':case 'requests':go(name);break
+    case 'home':case 'bookings':case 'messages':case 'favorites':case 'dashboard':case 'requests':
+      if(name==='home'&&page==='home'&&!panel&&element?.classList.contains('navitem')){
+        document.activeElement?.blur?.()
+        endCoach()
+        window.scrollTo({top:0,behavior:reduced()?'instant':'smooth'})
+      }else go(name)
+      break
     case 'language':openPanel('language','Magyar / Srpski',rowAction('lang','Languages','Magyar','','hu')+rowAction('lang','Languages','Srpski','','sr'));break
     case 'lang':language=i;pref('lang',i);finish();break
     case 'account':showAccount();break
@@ -4101,6 +4210,146 @@ async function perform(run){
   if(pending)return
   pending=true
   try{await run()}catch(e){problem(e)}finally{pending=false}
+}
+// The fixed bar owns taps on its buttons, even while the document is coasting.
+function installMobileControls(){
+  const bar=$('#bottom'),root=document.documentElement
+  const viewport=window.visualViewport
+  const typing='textarea,input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=button],[type=submit],[type=hidden]),[contenteditable=true]'
+  let tap=null,restoreTimer,expandedHeight=0,seenKeyboard=false
+  function textFocused(){return document.activeElement?.matches(typing)}
+  function showMenu(){
+    root.classList.remove('typingNow')
+    seenKeyboard=false
+  }
+  function updateKeyboard(){
+    clearTimeout(restoreTimer)
+    if(!matchMedia('(pointer:coarse)').matches)return
+    const h=viewport?.height||innerHeight
+    if(!textFocused()){
+      restoreTimer=setTimeout(()=>{if(!textFocused())showMenu()},180)
+      return
+    }
+    if(viewport?.scale>1.05)return
+    if(expandedHeight-h>110||innerHeight-h>110){
+      seenKeyboard=true
+      root.classList.add('typingNow')
+    }else if(seenKeyboard)showMenu()
+  }
+  document.addEventListener('focusin',e=>{
+    if(!e.target.matches(typing)||!matchMedia('(pointer:coarse)').matches)return
+    clearTimeout(restoreTimer)
+    if(!seenKeyboard)expandedHeight=Math.max(innerHeight,viewport?.height||0)
+    root.classList.add('typingNow')
+    // A hardware keyboard may leave the visual viewport unchanged.
+    restoreTimer=setTimeout(()=>{if(!seenKeyboard)showMenu()},650)
+  })
+  document.addEventListener('focusout',()=>{clearTimeout(restoreTimer);restoreTimer=setTimeout(()=>{if(!textFocused())showMenu()},220)})
+  viewport?.addEventListener('resize',updateKeyboard,{passive:true})
+  if(!viewport)window.addEventListener('resize',updateKeyboard,{passive:true})
+  bar.addEventListener('touchstart',e=>{
+    abortTap()
+    const target=e.target.closest('#bottom button[data-action]')
+    if(!target||e.touches.length!==1||panel)return
+    const point=e.touches[0]
+    tap={target,x:point.clientX,y:point.clientY}
+    target.classList.add('tapDown')
+    if(e.cancelable)e.preventDefault()
+  },{passive:false})
+  function abortTap(){
+    tap?.target.classList.remove('tapDown')
+    tap=null
+  }
+  document.addEventListener('touchmove',e=>{
+    if(!tap)return
+    const p=e.touches[0]
+    if(e.touches.length!==1||Math.hypot(p.clientX-tap.x,p.clientY-tap.y)>14)abortTap()
+  },{passive:true})
+  document.addEventListener('touchcancel',abortTap)
+  document.addEventListener('touchend',e=>{
+    if(!tap)return
+    const {target,x,y}=tap,p=e.changedTouches[0]
+    abortTap()
+    if(e.cancelable)e.preventDefault()
+    if(!p||e.touches.length||panel||!target.isConnected||Math.hypot(p.clientX-x,p.clientY-y)>14)return
+    const name=target.dataset.action
+    if(name!=='home'||page!=='home')window.scrollTo({top:window.scrollY,behavior:'instant'})
+    perform(()=>action(name,target.dataset.id||'',target))
+  },{passive:false})
+
+  const indicator=document.createElement('div')
+  indicator.className='pullRefresh'
+  indicator.setAttribute('role','status')
+  indicator.innerHTML=icon('RefreshCw',22)+'<span></span>'
+  document.body.append(indicator)
+  const mark=indicator.querySelector('.icon'),caption=indicator.querySelector('span')
+  let pull=null,busy=false
+  function clearPull(){
+    document.removeEventListener('touchmove',trackPull);pull=null
+    if(busy)return
+    indicator.classList.remove('busy','ready','tracking')
+    indicator.style.removeProperty('--pull')
+    caption.textContent=''
+  }
+  async function reloadData(){
+    const where=page
+    busy=true
+    indicator.classList.add('busy')
+    caption.textContent=t('Frissítés…','Osvežavanje…')
+    indicator.style.setProperty('--pull','60px')
+    try{
+      await perform(async()=>{
+        await sync()
+        if(panel||page!==where||textFocused())return
+        const draft=$('#fastTask [name=title]')?.value
+        const offsets=all('main .categories,main .sectbar').map(el=>el.scrollLeft)
+        render()
+        if(draft&&$('#fastTask [name=title]'))$('#fastTask [name=title]').value=draft
+        all('main .categories,main .sectbar').forEach((el,i)=>el.scrollLeft=offsets[i]||0)
+        mark.innerHTML=icons.Check
+        caption.textContent=t('Frissítve','Osveženo')
+      })
+    }finally{
+      indicator.classList.remove('busy')
+      setTimeout(()=>{busy=false;clearPull()},550)
+    }
+  }
+  document.addEventListener('touchstart',e=>{
+    if(busy)return
+    clearPull()
+    if(tap||pending||panel||e.touches.length!==1||window.scrollY>0||viewport?.scale>1.05||textFocused()||
+      e.target.closest('dialog,#bottom,select,input,textarea,[contenteditable],.categories,.weekline,.sectbar,.segments,.calendar,.dayheader'))return
+    const p=e.touches[0]
+    document.addEventListener('touchmove',trackPull,{passive:false})
+    pull={x:p.clientX,y:p.clientY,armed:false,vertical:false}
+  },{passive:true})
+  function trackPull(e){
+    if(!pull)return
+    if(panel||e.touches.length!==1||window.scrollY>0||busy||pending)return clearPull()
+    const p=e.touches[0],dy=p.clientY-pull.y,dx=Math.abs(p.clientX-pull.x)
+    if(!pull.vertical){
+      if(dy<0||dx>Math.max(5,dy*.8))return clearPull()
+      if(dy<5)return
+      pull.vertical=true
+      indicator.classList.add('tracking')
+      mark.innerHTML=icons.RefreshCw
+    }
+    if(e.cancelable)e.preventDefault()
+    const amount=Math.max(0,Math.min(1,dy/90))
+    pull.armed=amount===1
+    indicator.classList.toggle('ready',pull.armed)
+    indicator.style.setProperty('--pull',Math.round(amount*70)+'px')
+    mark.style.transform=reduced()?'none':'rotate('+Math.round(amount*220)+'deg)'
+  }
+  document.addEventListener('touchcancel',clearPull)
+  document.addEventListener('touchend',e=>{
+    if(!pull)return
+    const reload=pull.armed&&!panel&&!pending&&!e.touches.length
+    if(pull.vertical&&e.cancelable)e.preventDefault()
+    document.removeEventListener('touchmove',trackPull);pull=null
+    if(reload)reloadData()
+    else clearPull()
+  },{passive:false})
 }
 document.addEventListener('click',event=>{
   if(event.target===dialog){perform(()=>action('exit'));return}
@@ -4811,12 +5060,31 @@ function favorSymbol(x){
   return `<span class="favorIcon ${type}">${type==='read'?'<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">'+book+'</svg>':icon(type?'HousePlus':'HandHeart',24)}</span>`
 }
 function localStrip(){
-  return `<section class="newsShelf" aria-label="${localTitle()}">
-    <button type="button" class="newsSpot" data-action="localTab" data-id="help">
-      ${leadArt(null,'plant')}<span class="passingBird">${swallow}</span>
-      <span class="newsWords"><strong>${localTitle()}</strong></span>
-      <span class="spotArrow">${icon('ChevronRight',20)}</span>
-    </button>${newsShortcuts()}
+  // The approved painting is one shared WebP. Labels and hit areas stay native in both languages.
+  const art='./panorama/community-1.webp'
+  return `<section class="communityBanner" aria-label="${localTitle()}">
+    <button type="button" class="communityHeading" data-action="localTab" data-id="help">
+      ${icon('HandHeart',26)}<strong>${localTitle()}</strong>
+      <span class="bannerSwallow" aria-hidden="true"><img src="${art}" width="1837" height="856" alt=""></span>
+    </button>
+    <div class="communityPicture" aria-hidden="true">
+      <img class="trio" src="${art}" width="1837" height="856" alt="">
+      <svg class="mill" viewBox="0 0 100 100" aria-hidden="true">
+        <defs><linearGradient id="skyMill" x2="0" y2="1"><stop stop-color="#f3eaff"/><stop offset="1" stop-color="#fff3d1"/></linearGradient>
+          <radialGradient id="softRim"><stop offset=".76" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+          <mask id="rimMill"><circle cx="50" cy="50" r="50" fill="url(#softRim)"/></mask></defs>
+        <g mask="url(#rimMill)"><circle cx="50" cy="50" r="50" fill="url(#skyMill)"/>
+          <path d="M0 75 Q20 61 28 71 T70 67 T100 74 V100 H0" fill="#98af37"/>
+          <path d="M32 100 L39 51 H61 L68 100" fill="#fff4db" stroke="#775534" stroke-width="2"/>
+          <path d="M52 52 L61 52 L68 100 L54 100" fill="#cca87c"/>
+          <path d="M48 64h5v8h-5z M48 84h6v13h-6z" fill="#53392c"/>
+          <path d="M34 52 L50 35 L66 52Z" fill="#8a512c" stroke="#503022" stroke-width="2"/></g>
+        <g class="sails" fill="#eab784" stroke="#552c1c" stroke-width="2.4">
+        ${[0,90,180,270].map(angle=>`<path transform="rotate(${angle} 50 50)" d="M50 50 V8 h8v27h-8 M50 14h8m-8 7h8m-8 7h8"/>`).join('')}
+        <circle cx="50" cy="50" r="4" fill="#6a3723"/></g>
+      </svg>
+    </div>
+    <div class="communityChoices">${communityTabs().map(([k,ic,label])=>`<button type="button" data-action="localTab" data-id="${k}"><span>${icon(ic)}${label}${icon('ChevronRight',15)}</span></button>`).join('')}</div>
   </section>`
 }
 
@@ -4836,9 +5104,17 @@ function localStrip(){
 
 
 
-function newsShortcuts(){
-  return `<div class="newsAlong">${communityTabs().map(([k,ic,label])=>button('localTab',label,ic,'newsNav',k)).join('')}</div>`
-}
+
+
+
+
+
+
+
+
+
+
+
 const communityTabs=()=>[['help','HandHeart',t('Szívességek','Pomoć')],['workshop','Hammer',trainingLabel()],['need','UsersRound',t('Csoportok','Grupe')]]
 
 
@@ -4922,11 +5198,25 @@ function showLocal(tab='help'){
   const label=isGroup?t('Csatlakoznál?','Želiš da se priključiš?'):isWorkshop?t('Tanulj egy mestertől','Uči od majstora'):t('Kinek segíthetsz?','Kome možeš pomoći?')
   const emptyLabel=isGroup?t('Milyen foglalkozás hiányzik?','Koja aktivnost nedostaje?'):isWorkshop?t('Tanulót keresel magad mellé?','Tražiš učenika?'):t('Itt még senki sem kért segítséget.','Ovde još nema molbi.')
   const rows=data.map(x=>communityRow(x,tab))
-  openPanel('localHub',communityHead(),newsTabs(tab)+`<div class="newsPane">
+  const pane=`<div class="newsPane">
     <div class="newsTop"><h3>${label}</h3>${button('communityPlace',txt(regionText())+icon('ChevronDown',14),'MapPin','link')}</div>
     <div class="newsAdd">${add}</div>${rows[0]||`<div class="newsBlank">${leadArt(null,isGroup?'chess':isWorkshop?'tools':'plant')}<h3>${emptyLabel}</h3></div>`}
     ${rows.slice(1).join('')}
-  </div>`,tab)
+  </div>`
+  if(panel==='localHub'&&dialog.open){
+    const inside=$('.localHub .inside')
+    for(const btn of inside.querySelectorAll('.newsTab')){
+      const selected=btn.dataset.id===tab
+      btn.classList.toggle('picked',selected)
+      btn.setAttribute('aria-pressed',String(selected))
+    }
+    const change=tab!==key
+    key=tab
+    inside.querySelector('.newsPane').outerHTML=pane
+    if(change){inside.scrollTop=0;softReveal(inside.querySelector('.newsPane'))}
+    return
+  }
+  openPanel('localHub',communityHead(),newsTabs(tab)+pane,tab)
 }
 function neighborForm(x){
   const at=x?.meet||slot(1,'10:00')
@@ -5302,9 +5592,11 @@ document.addEventListener('change',e=>{
 
 function updateExpiredPanel(){
   if(panel==='localHub'&&Array.from(dialog.querySelectorAll('[data-community-id]')).some(row=>!openItem(find(row.dataset.communityId)||{hidden:true}))){
-    const top=dialog.scrollTop
+    const inside=$('.localHub .inside'),top=inside.scrollTop
     showLocal(key)
-    dialog.scrollTop=top
+    inside.scrollTop=top
+
+
   }
   if(['neighbor','detail'].includes(panel)&&(!find(key)||find(key).archived)){
     closePanel()
@@ -5336,6 +5628,7 @@ async function start(){
   if(chessPreview)exampleNeeds()
   const demoBooking=waitPreview&&launchWaitDemo()
   render()
+  installMobileControls()
   if(memoryOnly&&!isolated)toast(t('Ideiglenes mód. A böngészőben le van tiltva a mentés.','Privremeni režim. Pregledač je blokirao čuvanje.'))
   deepLink()
   if(ratingPreview&&!location.hash)sampleRating()
@@ -5351,7 +5644,7 @@ async function start(){
       updateExpiredPanel()
       if(!panel&&!document.activeElement.closest('input,select,textarea')&&!$('#fastTask [name=title]')?.value){
         if(['bookings','dashboard'].includes(page))render()
-        else if($('#results'))$('#results').innerHTML=results()
+        else if($('#results'))refreshLiveResults()
       }
       header()
     }catch{}
